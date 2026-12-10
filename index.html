@@ -170,6 +170,71 @@
       <article class="page" id="projects">
         <h2 class="page-title">Projects</h2>
         <div class="projects">
+          <a class="project" href="https://github.com/abhinyaay/intellidocs-rag" target="_blank" rel="noopener">
+            <figure class="demo">
+              <video poster="demos/intellidocs.jpg" preload="none" muted loop playsinline
+                     aria-label="Asking four documents a question, and watching it refuse the fifth">
+                <source src="demos/intellidocs.mp4" type="video/mp4" />
+              </video>
+              <span class="demo-play" aria-hidden="true">▶</span>
+              <figcaption>Asking four documents a question, and watching it refuse the fifth</figcaption>
+            </figure>
+            <h4>IntelliDocs <span class="lang">AI / RAG</span></h4>
+            <p>Document Q&amp;A where every answer carries the page it came from, and the honest answer to a question the documents do not cover is that they do not cover it. Hybrid retrieval over pgvector, reranked, with a grounding gate before anything is said out loud.</p>
+            <span class="tools">Python · FastAPI · LangChain · pgvector · React · Docker</span>
+          </a>
+          <a class="project" href="https://github.com/abhinyaay/opsmesh-multi-agent" target="_blank" rel="noopener">
+            <figure class="demo">
+              <video poster="demos/opsmesh.jpg" preload="none" muted loop playsinline
+                     aria-label="One support email moving through five agents, live">
+                <source src="demos/opsmesh.mp4" type="video/mp4" />
+              </video>
+              <span class="demo-play" aria-hidden="true">▶</span>
+              <figcaption>One support email moving through five agents, live</figcaption>
+            </figure>
+            <h4>OpsMesh <span class="lang">Multi-Agent</span></h4>
+            <p>Five specialised agents split one support email — one reads it, one looks up the records, one decides what the business allows, one drafts, one waits for a person. Least privilege is enforced by the systems layer: no agent in the mesh can move a penny.</p>
+            <span class="tools">Python · FastAPI · WebSockets · Pydantic · Claude API · Docker</span>
+          </a>
+          <a class="project" href="https://github.com/abhinyaay/sitewise-chatbot" target="_blank" rel="noopener">
+            <figure class="demo">
+              <video poster="demos/sitewise.jpg" preload="none" muted loop playsinline
+                     aria-label="Two answers from the site, then an honest handoff">
+                <source src="demos/sitewise.mp4" type="video/mp4" />
+              </video>
+              <span class="demo-play" aria-hidden="true">▶</span>
+              <figcaption>Two answers from the site, then an honest handoff</figcaption>
+            </figure>
+            <h4>Sitewise <span class="lang">AI / Support</span></h4>
+            <p>A support chatbot trained on a company's own site and docs. Crawls, chunks and embeds the content, then answers from it — and escalates to a human when the question is off-topic or the source genuinely does not answer it, rather than inventing a policy.</p>
+            <span class="tools">Next.js · TypeScript · Claude API · pgvector · Postgres · Docker</span>
+          </a>
+          <a class="project" href="https://github.com/abhinyaay/prospector-agent" target="_blank" rel="noopener">
+            <figure class="demo">
+              <video poster="demos/prospector.jpg" preload="none" muted loop playsinline
+                     aria-label="A clean run, then the same run with a fabricated claim injected">
+                <source src="demos/prospector.mp4" type="video/mp4" />
+              </video>
+              <span class="demo-play" aria-hidden="true">▶</span>
+              <figcaption>A clean run, then the same run with a fabricated claim injected</figcaption>
+            </figure>
+            <h4>Prospector <span class="lang">AI Agent</span></h4>
+            <p>Reads a prospect's website with a real browser, pulls out facts with the quote and URL attached, then drafts outreach — and refuses to queue a draft containing a number or a name the research does not support. It has no send route at all, by design.</p>
+            <span class="tools">Python · Playwright · Claude API · FastAPI · HubSpot · Docker</span>
+          </a>
+          <a class="project" href="https://github.com/abhinyaay/n8n-automation-hub" target="_blank" rel="noopener">
+            <figure class="demo">
+              <video poster="demos/n8nhub.jpg" preload="none" muted loop playsinline
+                     aria-label="Six records through five systems, then the payment provider goes down">
+                <source src="demos/n8nhub.mp4" type="video/mp4" />
+              </video>
+              <span class="demo-play" aria-hidden="true">▶</span>
+              <figcaption>Six records through five systems, then the payment provider goes down</figcaption>
+            </figure>
+            <h4>Automation Hub <span class="lang">Workflow / Integration</span></h4>
+            <p>One n8n workflow moving records between five systems with an LLM making the routing call in the middle — webhooks in, enrichment, classification, CRM and spreadsheet out, with retries and a dead-letter path for the ones that fail.</p>
+            <span class="tools">n8n · Claude API · Webhooks · Google Sheets · HubSpot · Docker</span>
+          </a>
           <a class="project" href="https://github.com/abhinyaay/orbitlearn" target="_blank" rel="noopener">
             <h4>Orbit Learn <span class="lang">Full Stack</span></h4>
             <p>A social learning platform for tech students. Spring Boot services, a React client and a .NET microservice behind a shared gateway, with real-time rooms and WebRTC calls.</p>
@@ -179,11 +244,6 @@
             <h4>FixGuard <span class="lang">DevTools / Security</span></h4>
             <p>A verifiable, local-first CLI that scans, fixes and hardens your code with AI-assisted healing, OWASP checks and instant rollback. Speed is not the enemy — blind confidence is.</p>
             <span class="tools">TypeScript · Node.js · OWASP · AST · CLI</span>
-          </a>
-          <a class="project" href="https://github.com/abhinyaay/IntelliDocs" target="_blank" rel="noopener">
-            <h4>IntelliDocs <span class="lang">AI / NLP</span></h4>
-            <p>A document intelligence pipeline that parses regulatory PDFs and categorises them semantically using local LLMs through Ollama — no documents leaving the machine.</p>
-            <span class="tools">Python · pypdf · Ollama · FastAPI · NLP</span>
           </a>
           <a class="project" href="https://github.com/abhinyaay/AR-Fitness-Trainer" target="_blank" rel="noopener">
             <h4>AR Fitness Trainer <span class="lang">Computer Vision</span></h4>

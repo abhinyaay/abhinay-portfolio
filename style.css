@@ -264,6 +264,67 @@ main {
 
 .project p { font-size: 14px; color: var(--text-dim); margin: 0; }
 
+/* ---------------------------------------------------------------- demos --
+   Each project card carries a silent clip of the thing actually running.
+   preload="none" means the page costs nothing extra until someone looks:
+   only the poster loads, and the video is fetched on hover or when the
+   card scrolls into view on a touch screen. Ten megabytes of demo should
+   never be ten megabytes of page load.                                    */
+.demo {
+  position: relative;
+  margin: -4px 0 16px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  line-height: 0;
+}
+
+.demo video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.demo figcaption {
+  line-height: 1.5;
+  font-size: 11.5px;
+  color: var(--text-dim);
+  padding: 8px 11px 9px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+/* A play affordance, so a still frame does not read as a screenshot. */
+.demo-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(18, 18, 18, 0.72);
+  border: 1px solid rgba(250, 250, 250, 0.35);
+  color: #fafafa;
+  font-size: 15px;
+  padding-left: 3px;
+  line-height: 1;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.demo.playing .demo-play { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Nothing autoplays. The poster and the caption still tell the story. */
+  .demo video { display: block; }
+}
+
 .tools {
   display: block;
   margin-top: 12px;
