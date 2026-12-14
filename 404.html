@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>404 · Abhinay Kumar · On Call</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0d0f14" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <style>
+    :root{--bg:#0d0f14;--ink:#e7e2d4;--ink-2:#a9a497;--ink-3:#6b675e;--accent:#f2b544;--screen:#8fe3c0;--hand-r:14px 3px 12px 4px / 4px 12px 3px 14px;color-scheme:dark}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+    body{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(90% 70% at 50% 0,#f2b5440d,#0000 60%),var(--bg)}
+    main{max-width:560px}
+    .k{margin:0 0 14px;font:500 11px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
+    h1{margin:0 0 12px;font:400 clamp(48px,12vw,84px)/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.03em}
+    pre{margin:18px 0;padding:14px 16px;border:1px solid #6b675e8c;border-radius:8px;background:#0a0c11;color:var(--screen);font:400 12.5px/1.6 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap}
+    pre span{color:var(--ink-2)}
+    p{color:var(--ink-2)}
+    .hand{font:500 22px/1.2 "Caveat",cursive;transform:rotate(-2deg);display:inline-block}
+    a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #f2b54499;border-radius:var(--hand-r);background:#f2b54414;color:var(--accent);font:500 11.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+    a:hover{background:#f2b54424}
+    a:focus-visible{outline:1.5px dashed var(--accent);outline-offset:3px}
+  </style>
+</head>
+<body>
+  <main>
+    <p class="k">404 · Page not found</p>
+    <h1>Nothing on this route.</h1>
+    <pre><span>abhinay@oncall:~$</span> curl -I this-page
+HTTP/1.1 404 Not Found
+<span># checked the logs, checked the services. it was never here.</span></pre>
+    <p class="hand">pod-01 looked everywhere.</p>
+    <p><a href="/">Back to the room</a></p>
+  </main>
+</body>
+</html>

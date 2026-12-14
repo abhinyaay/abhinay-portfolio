@@ -1,283 +1,404 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="no-js">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Abhinay Kumar — Portfolio</title>
-  <meta name="description" content="Abhinay Kumar — full-stack developer with a bent for AI, automation, and DevOps. Based in Agra, India." />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Abhinay Kumar · Full-Stack &amp; Cloud Engineer · On Call</title>
+  <meta name="description" content="Abhinay Kumar: full-stack and cloud engineer in Pune, India. Application Support Engineer for 1.5 years, now a PG-DAC graduate from C-DAC ACTS Pune. I build across Java/Spring Boot, Python and React, ship with Docker, Kubernetes, Jenkins and AWS, and build AI agents that know when to stop." />
+  <meta name="author" content="Abhinay Kumar" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0d0f14" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:type" content="profile" />
+  <meta property="profile:first_name" content="Abhinay" />
+  <meta property="profile:last_name" content="Kumar" />
+  <meta property="og:site_name" content="Abhinay Kumar · On Call" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="Abhinay Kumar · I keep systems up. Now I build them end to end." />
+  <meta property="og:description" content="A pencil-drawn workshop at night. Every object is a door: production support, Orbit Learn, IntelliDocs, a lab of AI agents with clips of them running, and a real terminal. Full-Stack &amp; Cloud Engineer in Pune, India." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Abhinay Kumar · Full-Stack &amp; Cloud Engineer" />
+  <meta name="twitter:description" content="I keep systems up. Now I build them end to end. Application Support Engineer turned full-stack and cloud builder, Pune, India." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <link rel="me" href="https://github.com/abhinyaay" />
+  <link rel="me" href="https://www.linkedin.com/in/abhinyaay" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Abhinay Kumar","jobTitle":"Full-Stack & Cloud Engineer","description":"Computer Science graduate and PG-DAC trainee with 1.5 years of experience as an Application Support Engineer, now focused on full-stack development, cloud infrastructure, and AI-integrated applications. Builds end-to-end systems across Java/Spring Boot, Python, and React, with hands-on Linux automation, shell scripting, and deployment via Docker, Kubernetes, Jenkins, and AWS.","email":"mailto:abhinyaay@gmail.com","telephone":"+91-9119754354","address":{"@type":"PostalAddress","addressLocality":"Pune","addressRegion":"Maharashtra","addressCountry":"IN"},"sameAs":["https://github.com/abhinyaay","https://www.linkedin.com/in/abhinyaay"],"alumniOf":[{"@type":"EducationalOrganization","name":"C-DAC Advanced Computing Training School (ACTS)","address":{"@type":"PostalAddress","addressLocality":"Pune","addressCountry":"IN"}},{"@type":"EducationalOrganization","name":"Faculty of Engineering and Technology, Agra College","address":{"@type":"PostalAddress","addressLocality":"Agra","addressCountry":"IN"}}],"knowsAbout":["Java","Spring Boot","Python","FastAPI","React","ASP.NET Core","Docker","Kubernetes","Jenkins","AWS","Linux","Shell Scripting","LangChain","Retrieval-Augmented Generation","Claude API","AI agents","Playwright","n8n","pgvector"]}</script>
+
+  <!-- Boot: pick room (3D) vs page mode before first paint. Behaviour lives in js/app.js. -->
+  <script>
+    (function () {
+      var d = document.documentElement, m = '3d', stored = null;
+      d.className = d.className.replace(/\bno-js\b/, '') + ' js';
+      try { stored = localStorage.getItem('ak-mode'); } catch (e) {}
+      try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) m = 'page'; } catch (e) {}
+      if (window.innerWidth < 720) m = 'page';
+      if (stored === 'page') m = 'page';
+      else if (stored === '3d') m = '3d';
+      if (/[?&]page(=|&|$)/.test(location.search)) m = 'page';
+      d.classList.add('mode-' + m);
+      // Safety net: if the app never signals ready, fall back to the readable page.
+      setTimeout(function () {
+        if (d.classList.contains('mode-3d') && !d.classList.contains('is-ready')) {
+          d.classList.remove('mode-3d'); d.classList.add('mode-page', 'boot-failed');
+        }
+      }, 15000);
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="./css/site.css" />
+  <link rel="stylesheet" href="./css/room.css" />
+  <link rel="stylesheet" href="./css/ui.css" />
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+  <script type="module" src="./js/app.js"></script>
 </head>
 <body>
+  <a class="skip" href="#page">Skip to content</a>
 
-  <main>
-    <!-- ===== Sidebar ===== -->
-    <aside class="sidebar">
-      <div class="avatar" aria-hidden="true">AK</div>
+  <div id="loader" aria-hidden="true"><p class="loader-text">sharpening pencil…</p></div>
 
-      <h1 class="name">Abhinay Kumar</h1>
-      <span class="role">Full-Stack Developer</span>
+  <div id="room" aria-label="Interactive room"></div>
 
-      <div class="separator"></div>
+  <div class="grain" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
 
-      <ul class="contacts">
-        <li>
-          <div class="icon-box">
-            <!-- mail icon -->
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          </div>
-          <div class="contact-info">
-            <span class="contact-label">Email</span>
-            <a href="mailto:abhinyaay@gmail.com">abhinyaay@gmail.com</a>
-          </div>
-        </li>
-        <li>
-          <div class="icon-box">
-            <!-- location icon -->
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          </div>
-          <div class="contact-info">
-            <span class="contact-label">Location</span>
-            <span class="contact-text">Agra, India</span>
-          </div>
-        </li>
-        <li>
-          <div class="icon-box">
-            <!-- github icon -->
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          </div>
-          <div class="contact-info">
-            <span class="contact-label">GitHub</span>
-            <a href="https://github.com/abhinyaay" target="_blank" rel="noopener">github.com/abhinyaay</a>
-          </div>
-        </li>
-        <li>
-          <div class="icon-box">
-            <!-- linkedin icon -->
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z"/></svg>
-          </div>
-          <div class="contact-info">
-            <span class="contact-label">LinkedIn</span>
-            <a href="https://www.linkedin.com/in/abhinyaay/" target="_blank" rel="noopener">in/abhinyaay</a>
-          </div>
-        </li>
-      </ul>
-    </aside>
-
-    <!-- ===== Main panel ===== -->
-    <section class="panel">
-      <nav class="tabs" aria-label="Sections">
-        <button class="tab active" data-tab="about">About</button>
-        <button class="tab" data-tab="resume">Resume</button>
-        <button class="tab" data-tab="projects">Projects</button>
-        <button class="tab" data-tab="contact">Contact</button>
+  <!-- Room chrome (visible in 3D mode) -->
+  <header id="chrome">
+    <div class="chrome-top">
+      <a class="brand" href="#/" aria-label="Abhinay Kumar, back to the room overview">ABHINAY KUMAR<span class="brand-sub">Full-Stack &amp; Cloud Engineer · Pune, India</span></a>
+      <div class="chrome-actions">
+        <button type="button" id="btn-mode" class="pill">Read as a page</button>
+        <button type="button" id="btn-sound" class="pill" aria-pressed="false">Sound: off</button>
+        <button type="button" id="btn-cmdk" class="pill" aria-label="Open command palette" aria-keyshortcuts="Meta+K Control+K"><kbd>⌘K</kbd></button>
+      </div>
+    </div>
+    <div class="chrome-bottom">
+      <p id="hud-hint" class="hud-hint">DRAG TO LOOK AROUND · SCROLL TO ZOOM · TAB TO WALK THE ROOM</p>
+      <p class="hud-clocks" aria-live="off">PUNE <b id="clock-local">--:--</b> · UTC <b id="clock-utc">--:--</b></p>
+      <nav class="hud-links" aria-label="Elsewhere">
+        <a href="https://github.com/abhinyaay" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://www.linkedin.com/in/abhinyaay" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="mailto:abhinyaay@gmail.com?subject=Hello%20from%20your%20on-call%20portfolio">Email</a>
+        <a href="./assets/Abhinay_Kumar_Resume.pdf" download="Abhinay_Kumar_Resume.pdf" type="application/pdf">Résumé</a>
       </nav>
+    </div>
+  </header>
 
-      <!-- About -->
-      <article class="page active" id="about">
-        <h2 class="page-title">About Me</h2>
-        <p>
-          I build products end to end, from schema to screen — Spring Boot services,
-          React front-ends, and .NET pieces stitched together behind one gateway.
-          I care about the parts nobody demos: migrations, auth, error states, the
-          second deploy.
-        </p>
-        <p>
-          On the side I build systems that do the boring work for me — local-first
-          LLM pipelines, document parsers, computer-vision trainers, and bots that
-          click the things I don't want to click. And once it's built, I ship it:
-          Docker images, Jenkins pipelines, and AWS deploys.
-        </p>
+  <!-- Page nav (visible in page mode) -->
+  <nav id="pagenav" aria-label="Sections">
+    <a class="pn-name" href="#top">Abhinay Kumar</a>
+    <div class="pn-links"><a href="#about" data-nav="about">About</a><a href="#now" data-nav="now">Now</a><a href="#skills" data-nav="skills">Skills</a><a href="#experience" data-nav="experience">Experience</a><a href="#projects" data-nav="projects">Projects</a><a href="#orbitlearn" data-nav="orbitlearn">Orbit Learn</a><a href="#intellidocs" data-nav="intellidocs">IntelliDocs</a><a href="#lab" data-nav="lab">Lab</a><a href="#career" data-nav="career">Career</a><a href="#education" data-nav="education">School</a><a href="#honours" data-nav="honours">Honours</a><a href="#contact" data-nav="contact">Contact</a></div>
+    <div class="pn-actions">
+      <button type="button" id="btn-room" class="pn-chip pn-room js-only" aria-label="Back to the room"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V9l8-5.5L20 9v11"/><path d="M9.5 20v-6h5v6M2.5 20h19"/></svg><span>Back to the room</span></button>
+      <button type="button" class="pn-chip btn-cmdk-2 js-only" aria-label="Open command palette" aria-keyshortcuts="Meta+K Control+K">⌘K</button>
+    </div>
+  </nav>
 
-        <h3 class="section-title">What I'm Doing</h3>
-        <div class="cards">
-          <div class="card">
-            <h4>Full-Stack</h4>
-            <p>Products end to end, from schema to screen — Java, Spring Boot, React, Node.js, .NET, MySQL, PostgreSQL, MongoDB.</p>
-          </div>
-          <div class="card">
-            <h4>AI &amp; Automation</h4>
-            <p>Local-first LLM pipelines, NLP, OpenCV, FastAPI, Selenium — Python doing the boring work, models running on my own machine.</p>
-          </div>
-          <div class="card">
-            <h4>DevOps &amp; Data</h4>
-            <p>Docker, Jenkins, AWS, Linux, CI/CD — plus enough SQL tuning to know the right index beats a bigger instance.</p>
-          </div>
-        </div>
-
-        <h3 class="section-title">Tech Stack</h3>
-        <ul class="skills">
-          <li>Java</li><li>Spring Boot</li><li>Hibernate</li><li>Python</li>
-          <li>JavaScript</li><li>TypeScript</li><li>C++</li><li>C</li>
-          <li>C#</li><li>HTML</li>
-          <li>CSS</li><li>React</li>
-          <li>Node.js</li><li>.NET</li><li>Django</li><li>FastAPI</li>
-          <li>Flask</li><li>SQL</li><li>MySQL</li><li>PostgreSQL</li>
-          <li>MongoDB</li>
-          <li>Redis</li><li>Docker</li><li>Kubernetes</li><li>Terraform</li><li>Ansible</li>
-          <li>Jenkins</li><li>GitHub Actions</li><li>Nginx</li><li>AWS</li>
-          <li>Linux</li><li>Bash</li><li>Git</li><li>GitHub</li>
-          <li>Pandas</li>
-          <li>NumPy</li><li>Matplotlib</li><li>Scikit-learn</li><li>OpenCV</li>
-          <li>TensorFlow</li><li>LangChain</li><li>Google Gemini</li><li>ChromaDB</li>
-          <li>Selenium</li><li>Jupyter</li><li>Tableau</li><li>Microsoft Excel</li>
-          <li>Tailwind</li>
-          <li>Bootstrap</li><li>Vite</li><li>Postman</li><li>VS Code</li>
-          <li>Vim</li><li>Vercel</li><li>Figma</li>
-        </ul>
-      </article>
-
-      <!-- Resume -->
-      <article class="page" id="resume">
-        <h2 class="page-title">Resume</h2>
-        <ol class="timeline">
-          <li>
-            <span class="tl-year">Now</span>
-            <h4>Building in Public <span class="tl-org">Orbit Learn · FixGuard</span></h4>
-            <p>Shipping a social learning platform for tech students and a local-first CLI that keeps fast code from becoming a 2 AM incident. Both in the open, bugs and all.</p>
-          </li>
-          <li>
-            <span class="tl-year">2026</span>
-            <h4>PG-CP in Advanced Computing <span class="tl-org">C-DAC, Pune</span></h4>
-            <p>Java, Spring Boot, .NET, DBMS, web technologies and operating system internals — the fundamentals, taught the hard way and on a deadline.</p>
-          </li>
-          <li>
-            <span class="tl-year">2025</span>
-            <h4>Full-Stack &amp; DevOps <span class="tl-org">Self-driven</span></h4>
-            <p>Spring Boot services, React clients, Docker images, Jenkins pipelines and AWS deploys. Learned that Lambda plus S3 plus CloudWatch changes how you think about servers.</p>
-          </li>
-          <li>
-            <span class="tl-year">2024</span>
-            <h4>Automation &amp; Backend <span class="tl-org">Projects</span></h4>
-            <p>A Django restaurant POS with live table management, a cold-email engine, document parsers and booking bots. Python quietly doing the boring work.</p>
-          </li>
-          <li>
-            <span class="tl-year">2023</span>
-            <h4>Web Development <span class="tl-org">Projects</span></h4>
-            <p>MERN stack, React apps and REST APIs — and a first real sense of what the word full-stack actually costs you.</p>
-          </li>
-          <li>
-            <span class="tl-year">2022</span>
-            <h4>Data Science &amp; ML <span class="tl-org">Foundations</span></h4>
-            <p>First models: house-price prediction, a chatbot, facial-expression song suggestion, and diabetic retinopathy detection as a college mini-project.</p>
-          </li>
-        </ol>
-      </article>
-
-      <!-- Projects -->
-      <article class="page" id="projects">
-        <h2 class="page-title">Projects</h2>
-        <div class="projects">
-          <a class="project" href="https://github.com/abhinyaay/intellidocs-rag" target="_blank" rel="noopener">
-            <figure class="demo">
-              <video poster="demos/intellidocs.jpg" preload="none" muted loop playsinline
-                     aria-label="Asking four documents a question, and watching it refuse the fifth">
-                <source src="demos/intellidocs.mp4" type="video/mp4" />
-              </video>
-              <span class="demo-play" aria-hidden="true">▶</span>
-              <figcaption>Asking four documents a question, and watching it refuse the fifth</figcaption>
-            </figure>
-            <h4>IntelliDocs <span class="lang">AI / RAG</span></h4>
-            <p>Document Q&amp;A where every answer carries the page it came from, and the honest answer to a question the documents do not cover is that they do not cover it. Hybrid retrieval over pgvector, reranked, with a grounding gate before anything is said out loud.</p>
-            <span class="tools">Python · FastAPI · LangChain · pgvector · React · Docker</span>
-          </a>
-          <a class="project" href="https://github.com/abhinyaay/opsmesh-multi-agent" target="_blank" rel="noopener">
-            <figure class="demo">
-              <video poster="demos/opsmesh.jpg" preload="none" muted loop playsinline
-                     aria-label="One support email moving through five agents, live">
-                <source src="demos/opsmesh.mp4" type="video/mp4" />
-              </video>
-              <span class="demo-play" aria-hidden="true">▶</span>
-              <figcaption>One support email moving through five agents, live</figcaption>
-            </figure>
-            <h4>OpsMesh <span class="lang">Multi-Agent</span></h4>
-            <p>Five specialised agents split one support email — one reads it, one looks up the records, one decides what the business allows, one drafts, one waits for a person. Least privilege is enforced by the systems layer: no agent in the mesh can move a penny.</p>
-            <span class="tools">Python · FastAPI · WebSockets · Pydantic · Claude API · Docker</span>
-          </a>
-          <a class="project" href="https://github.com/abhinyaay/sitewise-chatbot" target="_blank" rel="noopener">
-            <figure class="demo">
-              <video poster="demos/sitewise.jpg" preload="none" muted loop playsinline
-                     aria-label="Two answers from the site, then an honest handoff">
-                <source src="demos/sitewise.mp4" type="video/mp4" />
-              </video>
-              <span class="demo-play" aria-hidden="true">▶</span>
-              <figcaption>Two answers from the site, then an honest handoff</figcaption>
-            </figure>
-            <h4>Sitewise <span class="lang">AI / Support</span></h4>
-            <p>A support chatbot trained on a company's own site and docs. Crawls, chunks and embeds the content, then answers from it — and escalates to a human when the question is off-topic or the source genuinely does not answer it, rather than inventing a policy.</p>
-            <span class="tools">Next.js · TypeScript · Claude API · pgvector · Postgres · Docker</span>
-          </a>
-          <a class="project" href="https://github.com/abhinyaay/prospector-agent" target="_blank" rel="noopener">
-            <figure class="demo">
-              <video poster="demos/prospector.jpg" preload="none" muted loop playsinline
-                     aria-label="A clean run, then the same run with a fabricated claim injected">
-                <source src="demos/prospector.mp4" type="video/mp4" />
-              </video>
-              <span class="demo-play" aria-hidden="true">▶</span>
-              <figcaption>A clean run, then the same run with a fabricated claim injected</figcaption>
-            </figure>
-            <h4>Prospector <span class="lang">AI Agent</span></h4>
-            <p>Reads a prospect's website with a real browser, pulls out facts with the quote and URL attached, then drafts outreach — and refuses to queue a draft containing a number or a name the research does not support. It has no send route at all, by design.</p>
-            <span class="tools">Python · Playwright · Claude API · FastAPI · HubSpot · Docker</span>
-          </a>
-          <a class="project" href="https://github.com/abhinyaay/n8n-automation-hub" target="_blank" rel="noopener">
-            <figure class="demo">
-              <video poster="demos/n8nhub.jpg" preload="none" muted loop playsinline
-                     aria-label="Six records through five systems, then the payment provider goes down">
-                <source src="demos/n8nhub.mp4" type="video/mp4" />
-              </video>
-              <span class="demo-play" aria-hidden="true">▶</span>
-              <figcaption>Six records through five systems, then the payment provider goes down</figcaption>
-            </figure>
-            <h4>Automation Hub <span class="lang">Workflow / Integration</span></h4>
-            <p>One n8n workflow moving records between five systems with an LLM making the routing call in the middle — webhooks in, enrichment, classification, CRM and spreadsheet out, with retries and a dead-letter path for the ones that fail.</p>
-            <span class="tools">n8n · Claude API · Webhooks · Google Sheets · HubSpot · Docker</span>
-          </a>
-          <a class="project" href="https://github.com/abhinyaay/orbitlearn" target="_blank" rel="noopener">
-            <h4>Orbit Learn <span class="lang">Full Stack</span></h4>
-            <p>A social learning platform for tech students. Spring Boot services, a React client and a .NET microservice behind a shared gateway, with real-time rooms and WebRTC calls.</p>
-            <span class="tools">Spring Boot · React · .NET · MySQL · Docker · WebRTC · JWT</span>
-          </a>
-          <a class="project" href="https://fixgaurd.online" target="_blank" rel="noopener">
-            <h4>FixGuard <span class="lang">DevTools / Security</span></h4>
-            <p>A verifiable, local-first CLI that scans, fixes and hardens your code with AI-assisted healing, OWASP checks and instant rollback. Speed is not the enemy — blind confidence is.</p>
-            <span class="tools">TypeScript · Node.js · OWASP · AST · CLI</span>
-          </a>
-          <a class="project" href="https://github.com/abhinyaay/AR-Fitness-Trainer" target="_blank" rel="noopener">
-            <h4>AR Fitness Trainer <span class="lang">Computer Vision</span></h4>
-            <p>A pose-tracking trainer that watches your form through the webcam, counts reps and calls out bad technique before it becomes an injury.</p>
-            <span class="tools">JavaScript · MediaPipe · TensorFlow.js · Canvas</span>
-          </a>
-          <a class="project" href="https://github.com/abhinyaay/restaurant-pos-system" target="_blank" rel="noopener">
-            <h4>Restaurant POS <span class="lang">Full Stack</span></h4>
-            <p>A Django point-of-sale built for an actual restaurant floor: live table state, order workflow, kitchen hand-off and billing that has to survive a Friday night.</p>
-            <span class="tools">Django · Python · PostgreSQL · WebSockets · Bootstrap</span>
-          </a>
-          <a class="project" href="https://github.com/abhinyaay/playback-speed-extension" target="_blank" rel="noopener">
-            <h4>Playback Speed <span class="lang">Browser Extension</span></h4>
-            <p>A lightweight extension that lifts YouTube's 2x ceiling to 4x, with keyboard control and per-site memory. Small tool, used every single day.</p>
-            <span class="tools">JavaScript · Chrome APIs · Manifest V3</span>
-          </a>
-        </div>
-      </article>
-
-      <!-- Contact -->
-      <article class="page" id="contact">
-        <h2 class="page-title">Contact</h2>
-        <p>Want to work together or just say hi? Reach me here:</p>
-        <div class="contact-links">
-          <a class="btn" href="mailto:abhinyaay@gmail.com">✉ &nbsp;Email me</a>
-          <a class="btn" href="https://github.com/abhinyaay" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/abhinyaay/" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-      </article>
-
-      <footer>© 2026 Abhinay Kumar</footer>
-    </section>
+  <main id="page" tabindex="-1">
+<header class="hero" id="top">
+  <div class="hero-text">
+    <p class="kicker">On call · Pune, India</p>
+    <h1>Abhinay Kumar</h1>
+    <p class="hero-role">Full-Stack &amp; Cloud Engineer</p>
+    <p class="hero-lede">I keep systems up. Now I build them end to end.</p>
+    <p class="hero-sub">Application Support Engineer for 1.5 years, now a PG-DAC graduate from C-DAC ACTS Pune. I build across Java/Spring Boot, Python and React, and ship with Docker, Kubernetes, Jenkins and AWS.</p>
+    <p class="hero-links"><a href="https://github.com/abhinyaay" target="_blank" rel="noopener">GitHub<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> <a href="https://www.linkedin.com/in/abhinyaay" target="_blank" rel="noopener">LinkedIn<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> <a href="mailto:abhinyaay@gmail.com?subject=Hello%20from%20your%20on-call%20portfolio">abhinyaay@gmail.com</a> <a href="./assets/Abhinay_Kumar_Resume.pdf" download="Abhinay_Kumar_Resume.pdf" type="application/pdf">Résumé (PDF)<span class="ext-arrow" aria-hidden="true">↓</span></a></p>
+  </div>
+  <figure class="hero-robot"><svg class="robot-sketch" viewBox="0 0 170 190" role="img" aria-label="pod-01, a small line-drawn robot, holding up a stack of two shipping containers" focusable="false">
+<path class="rb-ink" d="M38.8 29.4Q71.6 29.8 105.1 30.4M104.1 28.9Q103.8 54.8 104.6 80.5M104.7 80.4Q72.2 80.4 39 80.2M40.2 80.3Q39.7 55 40.4 28.6M47.4 42Q72.2 42 96.4 41.7M96.2 41.2Q96.1 51.7 95.9 63.1M97.4 61.8Q71.9 62.5 46.4 61.8M47.7 63.5Q48.4 52 48.2 40.7M71.7 31.8Q71.6 22.2 71.4 11.5M71.8 79.3Q72.1 83.4 72.4 87M44.6 86.1Q72 86.5 99.3 85.4M98.9 85.1Q98.9 115.1 99 144.8M99.3 144.1Q72.1 143.7 45 144.1M44.9 145.1Q44.9 114.5 44.7 84.9M53.1 131.8Q71.7 131.8 90.8 131.5M47.5 94.2Q38.5 107.7 30.6 119.7M31.1 117.5Q31.5 129.2 33.5 140.3M98 96.6Q109.7 90.7 122.1 84.3M120.2 84.4Q127.6 72.9 133.7 62M60.6 144.1Q58.6 160.8 57.9 178.9M83.5 142.9Q86.3 160.3 87.5 178.8M46.4 180.1Q55.6 180.2 65.4 179.7M79.4 179.7Q90.9 179.8 101.8 179.7M114.5 42.6Q135.8 42.7 156.4 42.9M156.2 41.9Q156.4 52 156.1 62.1M157.4 61.3Q135.6 61.1 113.6 60.6M115.1 62Q114.7 52.4 114.9 42.5M123.1 44.9Q123.1 52 123.1 59.3M130.8 45Q131 51.7 131 59.2M138.7 44.8Q139.2 52 139.1 59.2M147.2 44.6Q147.1 52.3 147.1 59.3M118.3 25.4Q136.3 24.7 153.7 24.8M152.5 24.3Q152.5 33.7 151.6 43.8M153.3 43.5Q136.5 43.2 118.8 42.6M120 43.4Q120 34.4 119.8 23.8M128.1 26.5Q127.9 33.7 128.1 41.2M136.2 27Q136.2 33.7 136 40.9M144.1 26.8Q143.7 33.8 144 41"/><path class="rb-ink p2" d="M38.8 30.6Q71.8 29.5 105.2 29.9M103.8 28.9Q103.8 54.9 103.8 80.6M105.1 79.8Q72.7 80.3 38.5 79.6M40.1 82Q40.7 54.3 39.9 28.6M46.7 42.2Q71.8 41.6 97.8 41.5M96.4 40.5Q96.2 51.6 95.9 63.2M96.8 61.9Q71.6 62 47.2 61.7M48.1 63.2Q48.2 51.9 48.3 40.8M71.3 31.3Q72.1 22.2 71.8 12.8M72 79.7Q72.1 83.2 72 86.8M44.8 86.3Q72 86.3 99.9 86.5M98.6 84Q99.1 114.2 99.7 145.5M99.4 144.6Q72.5 143.9 44 143.5M45.7 145.5Q44.3 115 44.3 84.3M52.7 131.7Q71.9 132.4 91.1 131.7M46.6 94.9Q37.7 107.8 30.7 119M31 116.3Q32.3 129.1 33.5 141.8M97.3 96.8Q109.1 89.7 122.4 83.2M119.9 85Q126.6 73.3 133.9 62.4M60.7 142.1Q59.8 161.1 58.4 179.4M83.9 143.3Q85 160.7 86.8 179.3M45.7 180.2Q56.3 179.5 65.7 180.4M78.9 180.3Q91 180.1 102 180M114.8 43.4Q135.2 42.9 157 43.2M155.7 41.9Q156.5 52.2 156.1 62.9M157.8 60.6Q135.2 60.6 113.7 61M115 62.3Q115 52.4 114.7 42.3M122.9 44.9Q123.2 51.9 123.1 59M131 45Q131.3 52 130.8 59.3M138.8 45.1Q138.7 51.9 139.1 59.2M147.2 45Q147 51.8 146.9 58.9M118.6 24.8Q136.2 25.2 154.1 25.4M151.8 23.8Q151.9 33.5 152.4 44.5M153.2 43.4Q135.9 43.4 119.6 43.3M119.7 43.7Q119.7 34.4 120.2 24M128.1 26.9Q128.3 33.7 127.9 41.5M136.1 26.8Q135.9 33.7 136.3 41.3M144.1 26.6Q144 33.8 143.8 41"/>
+<circle class="rb-bulb" cx="72" cy="10" r="4.2"/>
+<circle class="rb-eye" cx="62" cy="52" r="2.6"/><circle class="rb-eye" cx="82" cy="52" r="2.6"/>
+<circle class="rb-led" cx="90" cy="95" r="1.8"/>
+<text class="rb-num" x="72" y="118" text-anchor="middle">01</text>
+<path class="rb-ink p2" d="M22 120c-3-3-7-3-9 0M150 72c3 2 6 2 8 0"/>
+</svg><figcaption>pod-01 keeps the containers up.</figcaption></figure>
+</header>
+<section id="about" class="sec reveal" data-num="01" aria-labelledby="about-h">
+  <header class="sec-head"><p class="sec-num">01 / ABOUT</p><h2 id="about-h" tabindex="-1">Who's Abhinay</h2><svg class="pencil-rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-1.3 4Q15 4.1 30 4Q45 4.1 60 3.9Q75 4.5 90 4.3Q105 3.8 120 3.6Q135 4.4 150 4.4Q165 4.1 180 4.5Q195 4.2 210 4.3Q225 3.7 240 4.3Q255 4.4 270 4.3Q285 3.7 300 3.6Q315 3.9 330 4Q345 3.6 360 3.6Q375 4.3 390 4.1Q405 4.5 420 3.8Q435 4.3 450 3.6Q465 4.3 480 4.2Q495 4.4 510 3.8Q525 3.7 540 3.8Q555 3.9 570 4Q585 4.2 600.5 3.6"/><path class="p2" d="M-2.3 4.7Q22 4.3 43 4.1Q65 4.3 86 4.1Q108 4.9 129 5.2Q151 4 172 4.1Q194 4.6 215 5.1Q237 4.8 258 5.1Q280 4.7 301 4.4Q323 4.4 344 4.7Q366 4.9 387 4.9Q409 4.6 430 5.1Q452 5.2 473 5.1Q495 4.3 516 4.4Q538 4.3 559 4.4Q581 5.1 602 5"/></svg></header>
+  <div class="sec-body sec-body--about">
+<ul class="taglines"><li><span>Support engineer turned builder</span><svg class="pencil-underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3.7 6.6C60 4.3 140 8.8 198.5 4.9"/><path class="p2" d="M14.3 8.6C80 7.4 130 10 177.4 8.3"/></svg></li><li><span>Full-Stack &amp; Cloud Engineer</span><svg class="pencil-underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3.6 6.3C60 3.4 140 8.7 197.4 4.5"/><path class="p2" d="M16.3 8.9C80 7.4 130 10 177.3 8.6"/></svg></li><li><span>A year and a half as the person production called</span><svg class="pencil-underline" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3.3 6.7C60 3.9 140 8.6 198 4.9"/><path class="p2" d="M13.1 8.6C80 7.4 130 10 177.3 7.8"/></svg></li></ul>
+<p>I studied Computer Science and Engineering at the Faculty of Engineering and Technology, Agra College (2020–2024), and walked out with a B.Tech, a Best Innovator award and a habit of organising things: hackathons, workshops, a fest with 2000+ people.</p>
+<p>Then Noida. For a year and a half at Goumium IT Solutions I was the person production called: reading logs to trace failed online transactions, fixing login failures, writing shell scripts so report transfers and Linux health checks ran on their own.</p>
+<p>In 2026 I went to C-DAC ACTS, Pune for the PG-DAC. I also build full-stack and AI-integrated apps: a social learning platform with live video calls, and a RAG system that answers questions from your PDFs.</p>
+<figure class="route">
+  <p class="route-k">The route so far</p>
+  <div class="route-track"><svg class="route-line" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 10Q12.5 11.5 25 10.8Q37.5 10.5 50 9.5Q62.5 8.6 75 10.3Q87.5 10.1 100 9.9Q112.5 8.5 125 9.6Q137.5 9.9 150 10.6Q162.5 9.1 175 10.6Q187.5 10.2 200 10.5Q212.5 10.2 225 10.2Q237.5 9.9 250 9.4Q262.5 9.9 275 10.7Q287.5 10.3 300 10.5Q312.5 8.5 325 10.2Q337.5 9.3 350 9.5Q362.5 10.3 375 9Q387.5 10.8 400 9.4"/><path class="p2" d="M0 11Q20 11.6 40 9.8Q60 11.8 80 10.4Q100 11.4 120 12Q140 11.9 160 11.4Q180 10.4 200 10Q220 9.7 240 10.5Q260 9.6 280 10.2Q300 12.7 320 11.7Q340 9.8 360 10.6Q380 11.7 400 10.6"/></svg><ol class="route-stops"><li class="stop"><span class="stop-pin" aria-hidden="true"></span><span class="stop-city">Agra</span><span class="stop-what">B.Tech CSE, 2020–2024</span></li><li class="stop"><span class="stop-pin" aria-hidden="true"></span><span class="stop-city">Noida</span><span class="stop-what">Goumium IT Solutions, 2024–2025</span></li><li class="stop stop--now"><span class="stop-pin" aria-hidden="true"></span><span class="stop-city">Pune</span><span class="stop-what">C-DAC ACTS, PG-DAC, 2026</span></li></ol></div>
+  <figcaption>Agra for the degree, Noida for the pager, Pune for the PG-DAC.</figcaption>
+</figure>
+<dl class="facts"><div><dt>Based</dt><dd>Pune, India</dd></div><div><dt>Last role</dt><dd>Application Support Engineer, Goumium IT Solutions</dd></div><div><dt>Experience</dt><dd>1.5 years in production support</dd></div><div><dt>Schooling</dt><dd>PG-DAC, C-DAC ACTS Pune · B.Tech CSE, Agra College</dd></div><div><dt>Focus</dt><dd>Full-stack · cloud infrastructure · AI-integrated apps</dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/abhinyaay" target="_blank" rel="noopener">github.com/abhinyaay<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></dd></div></dl>
+<div class="btn-row">
+  <a class="btn" href="https://github.com/abhinyaay" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>GitHub</span><span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+  <a class="btn" href="https://www.linkedin.com/in/abhinyaay" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 10.5V17M7.5 7.2v.1M11.5 17v-6.5M11.5 13.2c0-1.6 1.1-2.7 2.5-2.7s2.5 1 2.5 2.7V17"/></svg><span>LinkedIn</span><span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+  <a class="btn" href="./assets/Abhinay_Kumar_Resume.pdf" download="Abhinay_Kumar_Resume.pdf" type="application/pdf"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5v11.5M7.2 10.6 12 15.3l4.8-4.7M4.5 19.8h15"/></svg><span>Résumé (PDF)</span></a>
+</div>
+  </div>
+</section>
+<section id="now" class="sec reveal" data-num="02" aria-labelledby="now-h">
+  <header class="sec-head"><p class="sec-num">02 / NOW</p><h2 id="now-h" tabindex="-1">Right now</h2><svg class="pencil-rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-1.2 4.3Q15 4 30 3.9Q45 3.7 60 3.9Q75 3.8 90 3.9Q105 3.8 120 4.2Q135 3.8 150 4.1Q165 3.9 180 3.8Q195 3.8 210 4.2Q225 4.1 240 4Q255 4 270 4Q285 4.2 300 4.3Q315 3.9 330 4.4Q345 4.4 360 3.6Q375 4 390 3.7Q405 4.3 420 3.7Q435 4 450 3.8Q465 3.8 480 4.4Q495 4.2 510 3.8Q525 3.9 540 3.6Q555 4.4 570 4Q585 3.8 600 3.7"/><path class="p2" d="M-1.7 4.9Q22 4.3 43 4.6Q65 4.4 86 4.3Q108 4.9 129 4Q151 4.7 172 4.7Q194 4.2 215 4.9Q237 4.1 258 4.3Q280 4.3 301 4.3Q323 4.9 344 4.2Q366 4.1 387 4.5Q409 4.7 430 4.8Q452 4.1 473 5.1Q495 4.3 516 5.2Q538 5 559 4.4Q581 4.9 602 4.8"/></svg></header>
+  <div class="sec-body sec-body--now">
+<p class="now-live">Two clocks on the wall: Pune, where I am, and UTC, which is what the servers think it is.</p>
+<dl class="now-list"><div><dt>Just finished</dt><dd>PG-DAC (Post Graduate Diploma in Advanced Computing) at C-DAC ACTS, Pune. Feb – Aug 2026.</dd></div><div><dt>Building</dt><dd>Full-stack apps on Spring Boot, ASP.NET Core, FastAPI and React.</dd></div><div><dt>Shipping with</dt><dd>Docker Compose, Kubernetes, Jenkins pipelines and AWS.</dd></div><div><dt>Building in public</dt><dd>Orbit Learn and FixGuard, both in the open, bugs and all.</dd></div><div><dt>Exploring</dt><dd>AI agents that know when to stop: grounded RAG, multi-agent pipelines, human-in-the-loop handoffs.</dd></div></dl>
+<div class="callout"><p class="callout-k">Open to</p><p>Full-stack, cloud and DevOps roles.</p></div>
+<div class="btn-row"><a class="btn btn--primary" href="mailto:abhinyaay@gmail.com?subject=Hello%20from%20your%20on-call%20portfolio"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg><span>Write to me</span></a><a class="btn" href="./assets/Abhinay_Kumar_Resume.pdf" download="Abhinay_Kumar_Resume.pdf" type="application/pdf"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5v11.5M7.2 10.6 12 15.3l4.8-4.7M4.5 19.8h15"/></svg><span>Résumé (PDF)</span></a></div>
+  </div>
+</section>
+<section id="skills" class="sec reveal" data-num="03" aria-labelledby="skills-h">
+  <header class="sec-head"><p class="sec-num">03 / SKILLS</p><h2 id="skills-h" tabindex="-1">The toolbox</h2><svg class="pencil-rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-1.5 4Q15 4.4 30 3.9Q45 4.4 60 4.3Q75 4.3 90 3.8Q105 3.9 120 4.1Q135 3.5 150 3.9Q165 4 180 3.7Q195 3.6 210 3.7Q225 3.6 240 3.6Q255 4.1 270 4.5Q285 4.4 300 3.8Q315 4 330 4.3Q345 3.9 360 4.3Q375 3.5 390 4.2Q405 4.4 420 4Q435 3.9 450 3.6Q465 4 480 4.3Q495 4.2 510 4.2Q525 4.4 540 4.2Q555 3.8 570 3.8Q585 4.2 602 4.3"/><path class="p2" d="M-2.3 4.2Q22 4.7 43 5Q65 4.9 86 5Q108 4.2 129 4.5Q151 4.9 172 4.3Q194 4.7 215 4.5Q237 4.8 258 5.1Q280 4.4 301 4.3Q323 4.6 344 4.9Q366 4.9 387 4.2Q409 4.6 430 4Q452 4.9 473 4.4Q495 4.8 516 4.9Q538 4.9 559 4.6Q581 4.9 602 4.2"/></svg></header>
+  <div class="sec-body sec-body--skills">
+<p class="lede lede--sm">What I reach for. The first six drawers are the resume; the last two are what the newer projects are built with.</p>
+<div class="toolbox"><div class="tool-group"><h3 class="sb-h">Languages <span class="sb-count">06</span></h3><ul class="chips"><li class="chip">C</li><li class="chip">C++</li><li class="chip">C#</li><li class="chip">Java</li><li class="chip">Python</li><li class="chip">SQL</li></ul></div>
+<div class="tool-group"><h3 class="sb-h">Frameworks &amp; Web <span class="sb-count">09</span></h3><ul class="chips"><li class="chip">Spring Boot</li><li class="chip">ASP.NET Core</li><li class="chip">FastAPI</li><li class="chip">React</li><li class="chip">JavaScript</li><li class="chip">HTML/CSS</li><li class="chip">Material UI</li><li class="chip">WebSocket/STOMP</li><li class="chip">WebRTC</li></ul></div>
+<div class="tool-group"><h3 class="sb-h">Databases <span class="sb-count">03</span></h3><ul class="chips"><li class="chip">MySQL</li><li class="chip">Oracle</li><li class="chip">Redis</li></ul></div>
+<div class="tool-group"><h3 class="sb-h">Cloud &amp; DevOps <span class="sb-count">15</span></h3><ul class="chips"><li class="chip">AWS EC2</li><li class="chip">VPC</li><li class="chip">S3</li><li class="chip">RDS</li><li class="chip">IAM</li><li class="chip">Lambda</li><li class="chip">Route 53</li><li class="chip">CloudWatch</li><li class="chip">EKS</li><li class="chip">Docker</li><li class="chip">Docker Compose</li><li class="chip">Kubernetes</li><li class="chip">Jenkins</li><li class="chip">GitHub Actions</li><li class="chip">CI/CD</li></ul></div>
+<div class="tool-group"><h3 class="sb-h">Systems &amp; Tools <span class="sb-count">08</span></h3><ul class="chips"><li class="chip">Linux</li><li class="chip">Shell Scripting</li><li class="chip">Crontab</li><li class="chip">Git</li><li class="chip">GitHub</li><li class="chip">REST APIs</li><li class="chip">JWT/OAuth2</li><li class="chip">Firebase</li></ul></div>
+<div class="tool-group"><h3 class="sb-h">Data <span class="sb-count">02</span></h3><ul class="chips"><li class="chip">NumPy</li><li class="chip">Pandas</li></ul></div>
+<div class="tool-group tool-group--new"><h3 class="sb-h">AI &amp; Automation <span class="sb-count">14</span></h3><ul class="chips"><li class="chip">LangChain</li><li class="chip">Claude API</li><li class="chip">Google Gemini</li><li class="chip">ChromaDB</li><li class="chip">pgvector</li><li class="chip">Playwright</li><li class="chip">Selenium</li><li class="chip">n8n</li><li class="chip">OpenCV</li><li class="chip">MediaPipe</li><li class="chip">TensorFlow</li><li class="chip">Scikit-learn</li><li class="chip">Matplotlib</li><li class="chip">Jupyter</li></ul></div>
+<div class="tool-group tool-group--new"><h3 class="sb-h">Also in the drawer <span class="sb-count">19</span></h3><ul class="chips"><li class="chip">TypeScript</li><li class="chip">Node.js</li><li class="chip">Next.js</li><li class="chip">Hibernate</li><li class="chip">Django</li><li class="chip">Flask</li><li class="chip">PostgreSQL</li><li class="chip">MongoDB</li><li class="chip">Terraform</li><li class="chip">Ansible</li><li class="chip">Nginx</li><li class="chip">Bash</li><li class="chip">Tailwind</li><li class="chip">Bootstrap</li><li class="chip">Vite</li><li class="chip">Postman</li><li class="chip">Vercel</li><li class="chip">Figma</li><li class="chip">Tableau</li></ul></div></div>
+  </div>
+</section>
+<section id="experience" class="sec reveal" data-num="04" aria-labelledby="experience-h">
+  <header class="sec-head"><p class="sec-num">04 / EXPERIENCE</p><h2 id="experience-h" tabindex="-1">On call</h2><svg class="pencil-rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-3 3.9Q15 3.8 30 4.1Q45 4.1 60 4.3Q75 4.4 90 3.7Q105 3.8 120 3.9Q135 4.4 150 4.3Q165 4 180 4.4Q195 4.1 210 4.1Q225 4.4 240 4Q255 4.2 270 4.3Q285 3.6 300 4Q315 4.2 330 3.8Q345 4.3 360 3.8Q375 3.6 390 3.6Q405 3.8 420 3.8Q435 3.6 450 3.8Q465 3.9 480 3.6Q495 4 510 3.9Q525 4.5 540 3.7Q555 4.1 570 4.3Q585 4 600.8 3.6"/><path class="p2" d="M-1.5 5.1Q22 4.4 43 4Q65 5 86 4.6Q108 5.1 129 4.4Q151 5.2 172 4.5Q194 4.3 215 5.1Q237 4.4 258 5.1Q280 4.6 301 4.8Q323 4.1 344 4.4Q366 4.1 387 5Q409 4.7 430 4.3Q452 4.3 473 4.8Q495 4.1 516 4.3Q538 4.4 559 4.7Q581 5.2 602 4.5"/></svg></header>
+  <div class="sec-body sec-body--experience">
+<div class="job"><p class="job-when"><span>April 2024 – Sep 2025</span><span class="job-where">Noida, UP</span></p><h3 class="job-role">Application Support Engineer</h3><p class="job-org">Goumium IT Solutions Pvt. Ltd</p></div>
+<p class="lede">A year and a half as the person production called. Logs first, then the fix, then a script so it never needs a person again.</p>
+<h3 class="sb-h">The runbook</h3>
+<ol class="runbook"><li class="rb-step"><span class="rb-n">Step 01</span><span class="rb-name">Read the logs</span><span class="rb-note">Trace failed online transactions back to the cause.</span></li><li class="rb-step"><span class="rb-n">Step 02</span><span class="rb-name">Check the services</span><span class="rb-note">Login failures usually meant a background service was down.</span></li><li class="rb-step"><span class="rb-n">Step 03</span><span class="rb-name">Automate it</span><span class="rb-note">Shell + crontab for report transfers and health checks.</span></li><li class="rb-step"><span class="rb-n">Step 04</span><span class="rb-name">Report it</span><span class="rb-note">Payment success/failure reports the business could act on.</span></li></ol>
+<h3 class="sb-h">What the job was</h3>
+<ul class="dashes"><li>Resolved production issues and performed routine maintenance to ensure system stability and uptime.</li><li>Investigated online-transaction issues by analysing system logs, and fixed user login failures by verifying background services.</li><li>Developed shell scripts to automate report transfers between servers and run Linux system health checks, improving reliability.</li><li>Generated payment success/failure reports for actionable insights, and monitored application performance to diagnose and fix slow responses.</li><li>Implemented application changes per business requirements and handled database management, including account refreshes and cleanup of redundant data.</li></ul>
+<ul class="chips chips--tags"><li class="chip">Linux</li><li class="chip">Shell</li><li class="chip">Crontab</li><li class="chip">SQL</li><li class="chip">Log analysis</li><li class="chip">Monitoring</li></ul>
+<p class="role-line">Application Support Engineer · Goumium IT Solutions Pvt. Ltd</p>
+  </div>
+</section>
+<section id="projects" class="sec reveal" data-num="05" aria-labelledby="projects-h">
+  <header class="sec-head"><p class="sec-num">05 / PROJECTS</p><h2 id="projects-h" tabindex="-1">Projects</h2><svg class="pencil-rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-2.2 4.4Q15 3.9 30 3.9Q45 4.3 60 3.6Q75 4 90 4.4Q105 3.6 120 3.7Q135 4 150 3.7Q165 4.4 180 4.2Q195 3.9 210 4.3Q225 4.2 240 4Q255 4 270 4Q285 3.9 300 3.6Q315 4.4 330 3.6Q345 4 360 3.9Q375 3.8 390 4.1Q405 4.3 420 4.3Q435 4 450 3.8Q465 4 480 3.9Q495 4.2 510 4.3Q525 3.5 540 3.6Q555 4.3 570 4.3Q585 3.6 601.7 3.7"/><path class="p2" d="M-1.2 4.5Q22 5.2 43 4.6Q65 5.1 86 4.8Q108 4.7 129 4.5Q151 4.4 172 4.7Q194 4.9 215 4.8Q237 4.6 258 5.2Q280 4.8 301 5.1Q323 4.9 344 4.2Q366 4.3 387 4Q409 4.9 430 4.1Q452 5.1 473 4.9Q495 4.2 516 4.3Q538 4 559 4.3Q581 4.2 602 4.5"/></svg></header>
+  <div class="sec-body sec-body--projects">
+<p class="lede lede--sm">Two main builds: a social learning platform with live video calls, and a RAG system that answers questions from your PDFs. Then four agents in the lab, each with a clip of it actually running, and four smaller builds pinned underneath.</p>
+<ul class="projs"><li class="proj" id="p-orbitlearn">
+  <h3 class="proj-name"><a href="#/orbitlearn">Orbit Learn</a></h3>
+  <p class="proj-sub">Full-Stack Social Learning Platform</p>
+  <p class="proj-blurb">A social learning platform for tech students: a feed, study groups, real-time chat, live video calls and AI tools.</p>
+  <ul class="stack"><li>Spring Boot</li><li>ASP.NET Core</li><li>React</li><li>MySQL</li><li>Redis</li><li>Docker</li><li>Jenkins</li></ul>
+  <p class="proj-links"><a href="#/orbitlearn">Read more<span class="arr" aria-hidden="true">→</span></a><a href="https://github.com/abhinyaay/orbitlearn" target="_blank" rel="noopener">Repo<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><span class="proj-dur">4 months</span></p>
+</li><li class="proj" id="p-intellidocs">
+  <h3 class="proj-name"><a href="#/intellidocs">IntelliDocs</a></h3>
+  <p class="proj-sub">AI-Powered Multi-PDF Question Answering System</p>
+  <p class="proj-blurb">Upload a pile of PDFs, ask a question in plain English, get an answer drawn only from what you uploaded.</p>
+  <ul class="stack"><li>React</li><li>FastAPI</li><li>Python</li><li>LangChain</li><li>ChromaDB</li></ul>
+  <p class="proj-links"><a href="#/intellidocs">Read more<span class="arr" aria-hidden="true">→</span></a><a href="https://github.com/abhinyaay/IntelliDocs" target="_blank" rel="noopener">Repo<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><span class="proj-dur">2 months</span></p>
+</li><li class="proj proj--lab" id="p-lab">
+  <h3 class="proj-name"><a href="#/lab">In the lab</a></h3>
+  <p class="proj-sub">Four agent builds, each with a demo clip</p>
+  <p class="proj-blurb">Agents that do the boring work, and know when to stop and hand it to a person. Each one has a clip of it actually running.</p>
+  <ul class="lab-names"><li><span class="ln-name">OpsMesh</span><span class="ln-tag">Multi-Agent</span></li><li><span class="ln-name">Sitewise</span><span class="ln-tag">AI / Support</span></li><li><span class="ln-name">Prospector</span><span class="ln-tag">AI Agent</span></li><li><span class="ln-name">Automation Hub</span><span class="ln-tag">Workflow / Integration</span></li></ul>
+  <p class="proj-links"><a href="#/lab">Watch them run<span class="arr" aria-hidden="true">→</span></a><span class="proj-dur">4 clips</span></p>
+</li></ul>
+<h3 class="sb-h">Smaller builds <span class="sb-count">04</span></h3>
+<ul class="builds"><li class="build" id="b-fixguard">
+  <h4 class="build-name">FixGuard</h4>
+  <p class="build-tag">DevTools / Security</p>
+  <p class="build-text">A verifiable, local-first CLI that scans, fixes and hardens your code with AI-assisted healing, OWASP checks and instant rollback. Speed is not the enemy; blind confidence is.</p>
+  <ul class="stack"><li>TypeScript</li><li>Node.js</li><li>OWASP</li><li>AST</li><li>CLI</li></ul>
+  <a class="build-link" href="https://fixgaurd.online" target="_blank" rel="noopener">fixgaurd.online<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+</li><li class="build" id="b-arfitness">
+  <h4 class="build-name">AR Fitness Trainer</h4>
+  <p class="build-tag">Computer Vision</p>
+  <p class="build-text">A pose-tracking trainer that watches your form through the webcam, counts reps and calls out bad technique before it becomes an injury.</p>
+  <ul class="stack"><li>JavaScript</li><li>MediaPipe</li><li>TensorFlow.js</li><li>Canvas</li></ul>
+  <a class="build-link" href="https://github.com/abhinyaay/AR-Fitness-Trainer" target="_blank" rel="noopener"><span class="sr-only">AR Fitness Trainer </span>repo<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+</li><li class="build" id="b-pos">
+  <h4 class="build-name">Restaurant POS</h4>
+  <p class="build-tag">Full Stack</p>
+  <p class="build-text">A Django point-of-sale built for an actual restaurant floor: live table state, order workflow, kitchen hand-off and billing that has to survive a Friday night.</p>
+  <ul class="stack"><li>Django</li><li>Python</li><li>PostgreSQL</li><li>WebSockets</li><li>Bootstrap</li></ul>
+  <a class="build-link" href="https://github.com/abhinyaay/restaurant-pos-system" target="_blank" rel="noopener"><span class="sr-only">Restaurant POS </span>repo<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+</li><li class="build" id="b-playback">
+  <h4 class="build-name">Playback Speed</h4>
+  <p class="build-tag">Browser Extension</p>
+  <p class="build-text">A lightweight extension that lifts YouTube's 2x ceiling to 4x, with keyboard control and per-site memory. Small tool, used every single day.</p>
+  <ul class="stack"><li>JavaScript</li><li>Chrome APIs</li><li>Manifest V3</li></ul>
+  <a class="build-link" href="https://github.com/abhinyaay/playback-speed-extension" target="_blank" rel="noopener"><span class="sr-only">Playback Speed </span>repo<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+</li></ul>
+<p class="sb-foot">Code lives at <a href="https://github.com/abhinyaay" target="_blank" rel="noopener">github.com/abhinyaay<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
+  </div>
+</section>
+<section id="orbitlearn" class="sec reveal" data-num="06" aria-labelledby="orbitlearn-h">
+  <header class="sec-head"><p class="sec-num">06 / ORBIT LEARN</p><h2 id="orbitlearn-h" tabindex="-1">Orbit Learn</h2><svg class="pencil-rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-2.4 4.2Q15 4.4 30 4.4Q45 3.7 60 4.2Q75 4.4 90 3.9Q105 4 120 3.7Q135 3.8 150 4.3Q165 4 180 4.3Q195 4.3 210 3.9Q225 3.5 240 4.2Q255 4 270 3.8Q285 4 300 4.5Q315 4.3 330 3.6Q345 4.3 360 4.3Q375 4.4 390 3.9Q405 4.1 420 3.9Q435 4.3 450 3.5Q465 4.1 480 3.7Q495 3.9 510 3.6Q525 4.4 540 3.6Q555 4.5 570 4.4Q585 4 601.5 4.5"/><path class="p2" d="M-1.4 4.5Q22 5.1 43 4.3Q65 5 86 4.8Q108 4 129 4.7Q151 4.7 172 4Q194 4.5 215 4.6Q237 4.9 258 5Q280 4.7 301 4.4Q323 5.1 344 4Q366 4.9 387 4.1Q409 4.5 430 4.8Q452 4.4 473 4.4Q495 4.6 516 4.7Q538 4.5 559 4.3Q581 4.4 602 4.6"/></svg></header>
+  <div class="sec-body sec-body--orbitlearn">
+<p class="proj-meta-line"><span>Full-Stack Social Learning Platform</span><span>4 months</span></p>
+<p class="lede">A social learning platform for tech students: a feed, study groups, real-time chat, live video calls and AI tools.</p>
+<h3 class="sb-h">What it does</h3>
+<ul class="ticks ticks--2"><li><svg class="pencil-tick" viewBox="0 0 18 16" aria-hidden="true" focusable="false"><path d="M2.8 9.7L7.2 14Q10 7 16.6 2.9"/><path class="p2" d="M3.6 10.4L6.8 13.8L16.2 3.6"/></svg><span>Social feed &amp; study groups</span></li><li><svg class="pencil-tick" viewBox="0 0 18 16" aria-hidden="true" focusable="false"><path d="M2.8 9.8L6.6 13.8Q10 7 17.2 2.4"/><path class="p2" d="M3.8 10.6L6.8 13.8L16.4 3.6"/></svg><span>Group chat + multi-party WebRTC calls</span></li><li><svg class="pencil-tick" viewBox="0 0 18 16" aria-hidden="true" focusable="false"><path d="M2.3 9.9L7.3 13.7Q10 7 17.2 3.1"/><path class="p2" d="M3.9 10.4L6.8 13.8L16.2 3.8"/></svg><span>JWT + OAuth2 auth</span></li><li><svg class="pencil-tick" viewBox="0 0 18 16" aria-hidden="true" focusable="false"><path d="M2.2 9.3L7 13.8Q10 7 17 2.5"/><path class="p2" d="M3.5 10.6L6.8 13.8L16.3 3.8"/></svg><span>XP &amp; leaderboards</span></li><li><svg class="pencil-tick" viewBox="0 0 18 16" aria-hidden="true" focusable="false"><path d="M2.8 9.3L7 13.8Q10 7 16.4 2.8"/><path class="p2" d="M3.7 10.1L6.8 13.8L15.6 3.4"/></svg><span>Gemini AI assistant &amp; quizzes</span></li><li><svg class="pencil-tick" viewBox="0 0 18 16" aria-hidden="true" focusable="false"><path d="M2.7 9.6L7.1 14.2Q10 7 16.7 2.4"/><path class="p2" d="M3.5 10.9L6.8 13.8L16.2 3.8"/></svg><span>Admin moderation dashboard</span></li></ul>
+<h3 class="sb-h">The stack, as containers</h3>
+<figure class="compose">
+  <div class="compose-bar" aria-hidden="true"><span class="compose-dots"><i></i><i></i><i></i></span><code>orbitlearn $ docker compose up</code></div>
+  <ul class="compose-grid" aria-label="The 8 containers in the Orbit Learn stack"><li class="svc"><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">mysql</span><span class="svc-kind">db</span></li><li class="svc"><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">redis</span><span class="svc-kind">cache</span></li><li class="svc"><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">core-api</span><span class="svc-kind">Spring Boot · Java 17</span></li><li class="svc"><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">web</span><span class="svc-kind">React</span></li><li class="svc"><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">quiz-svc</span><span class="svc-kind">ASP.NET Core</span></li><li class="svc"><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">notify-svc</span><span class="svc-kind">ASP.NET Core</span></li><li class="svc"><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">analytics-svc</span><span class="svc-kind">ASP.NET Core</span></li><li class="svc"><span class="svc-dot" aria-hidden="true"></span><span class="svc-name">gateway</span><span class="svc-kind">Docker Compose network</span></li></ul>
+  <figcaption>8 services, one docker compose up, deployed by Jenkins.</figcaption>
+</figure>
+<h3 class="sb-h">How it was built</h3>
+<ul class="dashes"><li>Built a full-stack social learning platform for tech students featuring a social feed, study groups, real-time chat, and AI-powered tools.</li><li>Designed a dual-stack backend combining a Spring Boot (Java 17) core with three ASP.NET Core microservices for quizzes, notifications, and analytics.</li><li>Implemented real-time group chat and multi-party WebRTC video calls (STOMP/WebSocket signalling) with JWT + OAuth2 authentication, gamification (XP, leaderboards), and an admin moderation dashboard.</li><li>Integrated Google Gemini to power a document-aware AI assistant and auto-graded, AI-generated quizzes.</li><li>Containerised an 8-service stack (MySQL, Redis, Spring Boot, React, 3 .NET services) via Docker Compose and deployed to a cloud VM through a Jenkins CI/CD pipeline.</li></ul>
+<h3 class="sb-h">Stack</h3>
+<ul class="chips"><li class="chip">Spring Boot</li><li class="chip">ASP.NET Core</li><li class="chip">React</li><li class="chip">MySQL</li><li class="chip">Redis</li><li class="chip">Docker</li><li class="chip">Jenkins</li></ul>
+<div class="btn-row"><a class="btn btn--primary" href="https://github.com/abhinyaay/orbitlearn" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>github.com/abhinyaay/orbitlearn</span><span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+<p class="role-line">Orbit Learn · built in 4 months</p>
+  </div>
+</section>
+<section id="intellidocs" class="sec reveal" data-num="07" aria-labelledby="intellidocs-h">
+  <header class="sec-head"><p class="sec-num">07 / INTELLIDOCS</p><h2 id="intellidocs-h" tabindex="-1">IntelliDocs</h2><svg class="pencil-rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-1.5 3.9Q15 4.4 30 4Q45 4.4 60 4Q75 4.3 90 3.8Q105 4.3 120 3.7Q135 4.2 150 3.5Q165 4.4 180 4.4Q195 3.6 210 4.2Q225 4 240 3.5Q255 4.2 270 3.6Q285 3.8 300 4.1Q315 4.3 330 4.3Q345 3.7 360 3.7Q375 3.8 390 4.3Q405 4.4 420 4.4Q435 3.7 450 4.3Q465 4.5 480 3.8Q495 3.8 510 4.5Q525 3.7 540 3.8Q555 3.6 570 3.9Q585 4 600.7 3.6"/><path class="p2" d="M-3 4.4Q22 4 43 4.1Q65 5.2 86 5.1Q108 4.8 129 4.8Q151 4.5 172 4.3Q194 4.3 215 4.8Q237 4.2 258 5Q280 4.3 301 4.9Q323 4.2 344 4.1Q366 4.8 387 5Q409 4.3 430 5Q452 5 473 4.6Q495 4.8 516 5Q538 4.7 559 4.8Q581 5.2 602 4"/></svg></header>
+  <div class="sec-body sec-body--intellidocs">
+<p class="proj-meta-line"><span>AI-Powered Multi-PDF Question Answering System</span><span>2 months</span></p>
+<p class="lede">Upload a pile of PDFs, ask a question in plain English, get an answer drawn only from what you uploaded.</p>
+<figure class="demo" data-demo="intellidocs"><div class="demo-frame"><video muted loop playsinline preload="none" width="1280" height="800" poster="./demos/intellidocs.jpg" aria-label="Asking four documents a question, and watching it refuse the fifth"><source src="./demos/intellidocs.mp4" type="video/mp4"></video><span class="demo-badge" aria-hidden="true">▶</span></div><figcaption>Asking four documents a question, and watching it refuse the fifth</figcaption></figure>
+<h3 class="sb-h">The RAG pipeline</h3>
+<figure class="pipe-fig"><ol class="pipeline"><li class="pipe pipe--in"><span class="pipe-n">01</span><span class="pipe-name">PDF</span><span class="pipe-note">Your uploads, several at once</span></li><li class="pipe"><span class="pipe-n">02</span><span class="pipe-name">PyMuPDF</span><span class="pipe-note">Pull the text out</span></li><li class="pipe"><span class="pipe-n">03</span><span class="pipe-name">LangChain chunks</span><span class="pipe-note">Split it into chunks</span></li><li class="pipe"><span class="pipe-n">04</span><span class="pipe-name">Sentence Transformers</span><span class="pipe-note">Turn chunks into embeddings</span></li><li class="pipe"><span class="pipe-n">05</span><span class="pipe-name">ChromaDB</span><span class="pipe-note">Store them, query them</span></li><li class="pipe pipe--out"><span class="pipe-n">06</span><span class="pipe-name">Answer</span><span class="pipe-note">From the uploaded content only</span></li></ol><figcaption>A question goes in at the end of the line; the answer is drawn only from the chunks ChromaDB hands back.</figcaption></figure>
+<h3 class="sb-h">How it was built</h3>
+<ul class="dashes"><li>Built a full-stack AI app enabling users to upload multiple PDFs and ask natural-language questions, answered using only the uploaded content.</li><li>Built a Retrieval-Augmented Generation (RAG) pipeline: extracted PDF text with PyMuPDF, chunked it via LangChain, generated embeddings using Sentence Transformers, and stored/queried them in ChromaDB.</li><li>Developed a FastAPI backend exposing REST endpoints for PDF upload and Q&amp;A, with a React (Vite) frontend for document upload, listing, and chat.</li></ul>
+<h3 class="sb-h">Stack</h3>
+<ul class="chips"><li class="chip">React</li><li class="chip">FastAPI</li><li class="chip">Python</li><li class="chip">LangChain</li><li class="chip">ChromaDB</li></ul>
+<div class="btn-row"><a class="btn btn--primary" href="https://github.com/abhinyaay/IntelliDocs" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>github.com/abhinyaay/IntelliDocs</span><span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+<p class="role-line">IntelliDocs · built in 2 months</p>
+  </div>
+</section>
+<section id="lab" class="sec reveal" data-num="08" aria-labelledby="lab-h">
+  <header class="sec-head"><p class="sec-num">08 / LAB</p><h2 id="lab-h" tabindex="-1">In the lab</h2><svg class="pencil-rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-1.9 4.1Q15 4.2 30 3.9Q45 4.4 60 3.7Q75 3.9 90 4Q105 3.7 120 4Q135 4.3 150 3.5Q165 3.6 180 4.3Q195 3.5 210 3.6Q225 4.4 240 3.7Q255 3.8 270 4.1Q285 3.6 300 4.1Q315 4.5 330 3.5Q345 4.2 360 4.3Q375 4.2 390 4.1Q405 4 420 4.4Q435 4.3 450 4.3Q465 4 480 3.5Q495 3.7 510 4.4Q525 4.3 540 4.1Q555 4.4 570 4.5Q585 4.4 601.3 3.6"/><path class="p2" d="M-2.1 4.5Q22 4.7 43 4.2Q65 4.6 86 4.5Q108 4.2 129 4.6Q151 4.8 172 4.7Q194 4 215 4.7Q237 5.1 258 4.6Q280 4.6 301 4.9Q323 4.1 344 4.4Q366 5 387 4.8Q409 4.7 430 5Q452 5.2 473 4.7Q495 4.4 516 5Q538 4.6 559 4.5Q581 4.4 602 4.6"/></svg></header>
+  <div class="sec-body sec-body--lab">
+<p class="lede lede--sm">Agents that do the boring work, and know when to stop and hand it to a person. Each one has a clip of it actually running.</p>
+<ul class="labs"><li class="lab" id="lab-opsmesh">
+  <figure class="demo" data-demo="opsmesh"><div class="demo-frame"><video muted loop playsinline preload="none" width="1280" height="800" poster="./demos/opsmesh.jpg" aria-label="One support email moving through five agents, live"><source src="./demos/opsmesh.mp4" type="video/mp4"></video><span class="demo-badge" aria-hidden="true">▶</span></div><figcaption>One support email moving through five agents, live</figcaption></figure>
+  <div class="lab-head"><h3 class="lab-name">OpsMesh</h3><p class="lab-tag">Multi-Agent</p></div>
+  <p class="lab-text">Five specialised agents split one support email: one reads it, one looks up the records, one decides what the business allows, one drafts, one waits for a person. Least privilege is enforced by the systems layer: no agent in the mesh can move a penny.</p>
+  <div class="lab-foot"><ul class="stack"><li>Python</li><li>FastAPI</li><li>WebSockets</li><li>Pydantic</li><li>Claude API</li><li>Docker</li></ul><a class="btn btn--sm" href="https://github.com/abhinyaay/opsmesh-multi-agent" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>Repo</span><span class="sr-only"> for OpsMesh</span><span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+</li><li class="lab" id="lab-sitewise">
+  <figure class="demo" data-demo="sitewise"><div class="demo-frame"><video muted loop playsinline preload="none" width="1280" height="800" poster="./demos/sitewise.jpg" aria-label="Two answers from the site, then an honest handoff"><source src="./demos/sitewise.mp4" type="video/mp4"></video><span class="demo-badge" aria-hidden="true">▶</span></div><figcaption>Two answers from the site, then an honest handoff</figcaption></figure>
+  <div class="lab-head"><h3 class="lab-name">Sitewise</h3><p class="lab-tag">AI / Support</p></div>
+  <p class="lab-text">A support chatbot trained on a company's own site and docs. Crawls, chunks and embeds the content, then answers from it, and escalates to a human when the question is off-topic or the source genuinely does not answer it, rather than inventing a policy.</p>
+  <div class="lab-foot"><ul class="stack"><li>Next.js</li><li>TypeScript</li><li>Claude API</li><li>pgvector</li><li>Postgres</li><li>Docker</li></ul><a class="btn btn--sm" href="https://github.com/abhinyaay/sitewise-chatbot" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>Repo</span><span class="sr-only"> for Sitewise</span><span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+</li><li class="lab" id="lab-prospector">
+  <figure class="demo" data-demo="prospector"><div class="demo-frame"><video muted loop playsinline preload="none" width="1280" height="800" poster="./demos/prospector.jpg" aria-label="A clean run, then the same run with a fabricated claim injected"><source src="./demos/prospector.mp4" type="video/mp4"></video><span class="demo-badge" aria-hidden="true">▶</span></div><figcaption>A clean run, then the same run with a fabricated claim injected</figcaption></figure>
+  <div class="lab-head"><h3 class="lab-name">Prospector</h3><p class="lab-tag">AI Agent</p></div>
+  <p class="lab-text">Reads a prospect's website with a real browser, pulls out facts with the quote and URL attached, then drafts outreach, and refuses to queue a draft containing a number or a name the research does not support. It has no send route at all, by design.</p>
+  <div class="lab-foot"><ul class="stack"><li>Python</li><li>Playwright</li><li>Claude API</li><li>FastAPI</li><li>HubSpot</li><li>Docker</li></ul><a class="btn btn--sm" href="https://github.com/abhinyaay/prospector-agent" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>Repo</span><span class="sr-only"> for Prospector</span><span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+</li><li class="lab" id="lab-n8nhub">
+  <figure class="demo" data-demo="n8nhub"><div class="demo-frame"><video muted loop playsinline preload="none" width="1280" height="800" poster="./demos/n8nhub.jpg" aria-label="Six records through five systems, then the payment provider goes down"><source src="./demos/n8nhub.mp4" type="video/mp4"></video><span class="demo-badge" aria-hidden="true">▶</span></div><figcaption>Six records through five systems, then the payment provider goes down</figcaption></figure>
+  <div class="lab-head"><h3 class="lab-name">Automation Hub</h3><p class="lab-tag">Workflow / Integration</p></div>
+  <p class="lab-text">One n8n workflow moving records between five systems with an LLM making the routing call in the middle: webhooks in, enrichment, classification, CRM and spreadsheet out, with retries and a dead-letter path for the ones that fail.</p>
+  <div class="lab-foot"><ul class="stack"><li>n8n</li><li>Claude API</li><li>Webhooks</li><li>Google Sheets</li><li>HubSpot</li><li>Docker</li></ul><a class="btn btn--sm" href="https://github.com/abhinyaay/n8n-automation-hub" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>Repo</span><span class="sr-only"> for Automation Hub</span><span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+</li></ul>
+<p class="sb-foot">Clips are silent, and only the poster loads until you hover or scroll to one.</p>
+  </div>
+</section>
+<section id="career" class="sec reveal" data-num="09" aria-labelledby="career-h">
+  <header class="sec-head"><p class="sec-num">09 / CAREER</p><h2 id="career-h" tabindex="-1">The road so far</h2><svg class="pencil-rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-1.2 4Q15 4.4 30 4.4Q45 4.2 60 3.9Q75 3.7 90 3.5Q105 4.2 120 3.6Q135 3.9 150 4.3Q165 4.2 180 3.7Q195 3.9 210 4.2Q225 3.6 240 4Q255 3.7 270 4.4Q285 3.7 300 4.3Q315 4.4 330 4.4Q345 3.6 360 3.8Q375 3.7 390 3.9Q405 4.3 420 4.4Q435 4 450 3.6Q465 3.8 480 4.1Q495 3.7 510 3.9Q525 3.6 540 4Q555 4.1 570 4.3Q585 4.3 601.1 4.3"/><path class="p2" d="M-1.9 4.5Q22 4 43 5.1Q65 4.9 86 4Q108 4.4 129 4.9Q151 4.4 172 4Q194 4.3 215 4.5Q237 5 258 4.8Q280 5.2 301 4.9Q323 4.1 344 4.5Q366 4.4 387 5.1Q409 4.2 430 4.2Q452 4.9 473 4.5Q495 4.7 516 4.7Q538 5.1 559 5Q581 4.9 602 4"/></svg></header>
+  <div class="sec-body sec-body--career">
+<p class="lede lede--sm">Newest first: from the PG-DAC in Pune back to the first year of the B.Tech in Agra. The lighter entries are what I was teaching myself alongside.</p>
+<ol class="timeline"><li class="tl tl--now">
+  <p class="tl-when">Feb 2026 – Aug 2026</p>
+  <div class="tl-body"><h3 class="tl-role">PG-DAC</h3>
+  <p class="tl-org">C-DAC ACTS <span class="muted">· Pune</span></p>
+  <p class="tl-sum">Post Graduate Diploma in Advanced Computing.</p></div>
+</li><li class="tl tl--track">
+  <p class="tl-when">2025</p>
+  <div class="tl-body"><h3 class="tl-role">Full-stack &amp; DevOps</h3>
+  <p class="tl-org"><span class="tl-badge">Self-taught</span>Self-driven</p>
+  <p class="tl-sum">Spring Boot services, React clients, Docker images, Jenkins pipelines and AWS deploys. Lambda plus S3 plus CloudWatch changes how you think about servers.</p></div>
+</li><li class="tl">
+  <p class="tl-when">2024</p>
+  <div class="tl-body"><h3 class="tl-role">B.Tech complete</h3>
+  <p class="tl-org">Agra College <span class="muted">· Agra</span></p>
+  <p class="tl-sum">Degree: 71.1% (Division I).</p></div>
+</li><li class="tl tl--track">
+  <p class="tl-when">2024</p>
+  <div class="tl-body"><h3 class="tl-role">Automation &amp; backend</h3>
+  <p class="tl-org"><span class="tl-badge">Self-taught</span>Projects</p>
+  <p class="tl-sum">A Django restaurant POS with live table management, a cold-email engine, document parsers and booking bots. Python quietly doing the boring work.</p></div>
+</li><li class="tl">
+  <p class="tl-when">Apr 2024 – Sep 2025</p>
+  <div class="tl-body"><h3 class="tl-role">Application Support Engineer</h3>
+  <p class="tl-org">Goumium IT Solutions <span class="muted">· Noida, UP</span></p>
+  <p class="tl-sum">Production support, log analysis, shell automation, payment reports and database management.</p></div>
+</li><li class="tl">
+  <p class="tl-when">2023</p>
+  <div class="tl-body"><h3 class="tl-role">Best Innovator 2023</h3>
+  <p class="tl-org">Agra College <span class="muted">· Agra</span></p>
+  <p class="tl-sum">College award, alongside organising the Kalrav Hackathon and Kalrav Fest.</p></div>
+</li><li class="tl tl--track">
+  <p class="tl-when">2023</p>
+  <div class="tl-body"><h3 class="tl-role">Web development</h3>
+  <p class="tl-org"><span class="tl-badge">Self-taught</span>Projects</p>
+  <p class="tl-sum">MERN stack, React apps and REST APIs, and a first real sense of what the word full-stack actually costs you.</p></div>
+</li><li class="tl tl--track">
+  <p class="tl-when">2022</p>
+  <div class="tl-body"><h3 class="tl-role">Data Science &amp; ML</h3>
+  <p class="tl-org"><span class="tl-badge">Self-taught</span>Foundations</p>
+  <p class="tl-sum">First models: house-price prediction, a chatbot, facial-expression song suggestion, and diabetic retinopathy detection as a college mini-project.</p></div>
+</li><li class="tl">
+  <p class="tl-when">2022</p>
+  <div class="tl-body"><h3 class="tl-role">Tech Leader 2022</h3>
+  <p class="tl-org">Agra College <span class="muted">· Agra</span></p>
+  <p class="tl-sum">College award. Also: Microsoft Student Ambassador and founder of the Far-Fetchers Student Council.</p></div>
+</li><li class="tl">
+  <p class="tl-when">2020</p>
+  <div class="tl-body"><h3 class="tl-role">B.Tech begins</h3>
+  <p class="tl-org">Agra College <span class="muted">· Agra</span></p>
+  <p class="tl-sum">Computer Science and Engineering at the Faculty of Engineering and Technology.</p></div>
+</li></ol>
+  </div>
+</section>
+<section id="education" class="sec reveal" data-num="10" aria-labelledby="education-h">
+  <header class="sec-head"><p class="sec-num">10 / SCHOOL</p><h2 id="education-h" tabindex="-1">Schooling</h2><svg class="pencil-rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-2.5 4.2Q15 4.4 30 3.9Q45 3.9 60 4.4Q75 3.7 90 4.4Q105 3.7 120 4.5Q135 4 150 3.7Q165 3.7 180 3.9Q195 4.3 210 3.8Q225 3.9 240 4.3Q255 4.4 270 4.1Q285 3.6 300 4.3Q315 4.3 330 4.4Q345 3.7 360 3.7Q375 4 390 4.3Q405 3.8 420 3.9Q435 4.1 450 4.3Q465 4.2 480 3.9Q495 4 510 3.5Q525 3.6 540 4.3Q555 4.1 570 4.3Q585 3.8 602 4.4"/><path class="p2" d="M-1.8 4.3Q22 4.6 43 4.6Q65 4.7 86 4.7Q108 5 129 4.8Q151 4.8 172 5Q194 4.8 215 4.1Q237 4.2 258 5.1Q280 4.8 301 4.4Q323 4 344 4.8Q366 5.2 387 4.2Q409 4.7 430 4.9Q452 5 473 4.3Q495 4.3 516 4.1Q538 4.5 559 5Q581 4.4 602 4.4"/></svg></header>
+  <div class="sec-body sec-body--education">
+<div class="diplomas"><article class="diploma">
+  <p class="dip-pennant">C-DAC</p>
+  <h3 class="dip-degree">PG-DAC</h3>
+  <p class="dip-long">Post Graduate Diploma in Advanced Computing</p>
+  <p class="dip-school">C-DAC Advanced Computing Training School (ACTS)</p>
+  <p class="dip-place">Pune · Feb 2026 – Aug 2026</p>
+  <p class="dip-score dip-score--text">Aug 2026<span>Completed</span></p>
+</article><article class="diploma">
+  <p class="dip-pennant">AGRA</p>
+  <h3 class="dip-degree">B.Tech</h3>
+  <p class="dip-long">B.Tech in Computer Science and Engineering</p>
+  <p class="dip-school">Faculty of Engineering and Technology, Agra College</p>
+  <p class="dip-place">Agra · 2020 – 2024</p>
+  <p class="dip-score">71.1%<span>Division I</span></p>
+</article></div>
+<h3 class="sb-h">Coursework · B.Tech</h3><ul class="chips"><li class="chip">Data Structures &amp; Algorithms</li><li class="chip">Computer Networks</li><li class="chip">Database Management Systems</li><li class="chip">Discrete Mathematics</li></ul>
+  </div>
+</section>
+<section id="honours" class="sec reveal" data-num="11" aria-labelledby="honours-h">
+  <header class="sec-head"><p class="sec-num">11 / HONOURS</p><h2 id="honours-h" tabindex="-1">Honours &amp; leadership</h2><svg class="pencil-rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-1.9 3.9Q15 4.1 30 3.9Q45 4.3 60 3.9Q75 3.9 90 3.8Q105 4.3 120 4.2Q135 4.2 150 3.7Q165 3.9 180 4.4Q195 3.9 210 3.8Q225 4.1 240 4.3Q255 4.1 270 4.1Q285 3.9 300 4Q315 4.3 330 3.8Q345 3.9 360 4.5Q375 3.7 390 4Q405 3.6 420 4.3Q435 4.2 450 3.5Q465 3.8 480 4.4Q495 3.8 510 4.1Q525 4.5 540 4.5Q555 4.2 570 3.7Q585 3.5 600.6 4"/><path class="p2" d="M-2 5.1Q22 5.1 43 4.9Q65 4.1 86 5.2Q108 4.2 129 4.5Q151 4.5 172 5Q194 4 215 4.8Q237 4.6 258 5Q280 4.1 301 4.7Q323 4 344 4.2Q366 4.7 387 4.6Q409 4.8 430 4.9Q452 4.9 473 4.6Q495 4.6 516 4.6Q538 4.4 559 4.2Q581 4.9 602 4.6"/></svg></header>
+  <div class="sec-body sec-body--honours">
+<div class="stats"><div class="stat"><p class="stat-n">10+</p><p class="stat-l">workshops</p></div><div class="stat"><p class="stat-n">15+</p><p class="stat-l">events</p></div><div class="stat"><p class="stat-n">2000+</p><p class="stat-l">participants</p></div></div>
+<ul class="honours"><li class="hon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 4h9v5.2a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.8a3 3 0 0 0 3.1 4.4M16.5 6h2.7a3 3 0 0 1-3.1 4.4M12 13.7v3.4M8.4 20.5h7.2M9.6 17.1h4.8v3.4H9.6z"/></svg><div><h3 class="hon-t">Winner</h3><p class="hon-d">College awards including Best Innovator 2023 and Tech Leader 2022.</p></div></li><li class="hon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 21V3.8"/><path d="M5.5 4.3h12.2l-2.4 4.3 2.4 4.3H5.5"/></svg><div><h3 class="hon-t">Top Organizer, Kalrav Hackathon</h3><p class="hon-d">Built a real-time student grievance redressal portal.</p></div></li><li class="hon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.8 11a6.2 6.2 0 0 0 12.4 0M12 17.2V21M8.8 21h6.4"/></svg><div><h3 class="hon-t">Microsoft Student Ambassador</h3><p class="hon-d">Organised 10+ technical workshops on GitHub, Azure, and Python.</p></div></li><li class="hon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg><div><h3 class="hon-t">Founder, Far-Fetchers Student Council</h3><p class="hon-d">Led 15+ campus tech and cultural events.</p></div></li><li class="hon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7.5h17v3a1.8 1.8 0 0 0 0 3.6v3h-17v-3a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 7.8v1.6M14.5 11.2v1.6M14.5 14.6v1.6"/></svg><div><h3 class="hon-t">Organizer, Kalrav Fest</h3><p class="hon-d">Successfully managed the annual college fest with 2000+ participants.</p></div></li></ul>
+  </div>
+</section>
+<section id="contact" class="sec reveal" data-num="12" aria-labelledby="contact-h">
+  <header class="sec-head"><p class="sec-num">12 / CONTACT</p><h2 id="contact-h" tabindex="-1">Page me</h2><svg class="pencil-rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-1.5 4.1Q15 4.2 30 4Q45 4.4 60 3.8Q75 3.8 90 4Q105 4.4 120 4.5Q135 4.1 150 4.1Q165 4.1 180 3.6Q195 3.9 210 3.8Q225 4.2 240 4.3Q255 4 270 3.7Q285 3.7 300 4.3Q315 3.8 330 4.2Q345 3.6 360 3.9Q375 3.5 390 3.7Q405 4.2 420 3.8Q435 4.5 450 3.6Q465 3.7 480 3.5Q495 3.8 510 4.5Q525 4.4 540 3.8Q555 4.1 570 3.5Q585 4.4 601.1 4"/><path class="p2" d="M-2.4 4.8Q22 4.5 43 4.1Q65 4.3 86 4.1Q108 4.7 129 4.6Q151 4.8 172 4.4Q194 4 215 4.2Q237 4.6 258 4.2Q280 4.8 301 4.8Q323 5.1 344 4.5Q366 4.6 387 4Q409 4.3 430 4.3Q452 5 473 4.5Q495 4.4 516 5.1Q538 5.1 559 4.1Q581 4.4 602 4.5"/></svg></header>
+  <div class="sec-body sec-body--contact">
+<p class="lede lede--sm">Email is the fastest way to reach me. LinkedIn works too. If it is about full-stack, cloud or DevOps work, even better.</p>
+<div class="email-big"><a href="mailto:abhinyaay@gmail.com?subject=Hello%20from%20your%20on-call%20portfolio">abhinyaay@gmail.com</a><button type="button" class="btn btn--sm js-only" data-copy="abhinyaay@gmail.com" aria-label="Copy email address"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V4.5a1 1 0 0 0-1-1h-10a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h4"/></svg><span>Copy</span></button></div>
+<div class="btn-row">
+  <a class="btn btn--primary" href="mailto:abhinyaay@gmail.com?subject=Hello%20from%20your%20on-call%20portfolio"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg><span>Write to me</span></a>
+  <a class="btn" href="tel:+919119754354"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.2 3.8h3.1l1.7 4.6-2.3 1.4a11.5 11.5 0 0 0 6.5 6.5l1.4-2.3 4.6 1.7v3.1a1.9 1.9 0 0 1-2 1.9A16.4 16.4 0 0 1 3.3 5.8a1.9 1.9 0 0 1 1.9-2z"/></svg><span>+91-9119754354</span></a>
+  <a class="btn" href="https://www.linkedin.com/in/abhinyaay" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7.5 10.5V17M7.5 7.2v.1M11.5 17v-6.5M11.5 13.2c0-1.6 1.1-2.7 2.5-2.7s2.5 1 2.5 2.7V17"/></svg><span>LinkedIn</span><span class="sr-only"> in/abhinyaay</span><span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+  <a class="btn" href="https://github.com/abhinyaay" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>GitHub</span><span class="sr-only"> abhinyaay</span><span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+  <a class="btn" href="./assets/Abhinay_Kumar_Resume.pdf" download="Abhinay_Kumar_Resume.pdf" type="application/pdf"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5v11.5M7.2 10.6 12 15.3l4.8-4.7M4.5 19.8h15"/></svg><span>Résumé (PDF)</span></a>
+</div>
+<div class="clocks-pair">
+  <div class="clk"><p class="clk-k">PUNE</p><p class="clk-t"><time id="page-clock-local" data-clock="local">IST · UTC+5:30</time></p><p class="clk-n">where I am</p></div>
+  <div class="clk"><p class="clk-k">UTC</p><p class="clk-t"><time id="page-clock-utc" data-clock="utc">UTC±0</time></p><p class="clk-n">what the servers think it is</p></div>
+</div>
+<p class="hint-line">Or open the terminal and type <kbd>sudo hire abhinay</kbd>.<button type="button" class="link-btn js-only" data-open-terminal><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="16" rx="1.5"/><path d="M6.5 9.5l3 2.5-3 2.5M12 15h5"/></svg><span>Open the terminal</span></button></p>
+  </div>
+</section>
+<footer class="page-foot">
+  <svg class="pencil-rule" viewBox="0 0 600 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-2.5 4.1Q15 3.6 30 3.8Q45 3.8 60 3.8Q75 4.1 90 4Q105 4.3 120 3.9Q135 4.4 150 4.5Q165 3.5 180 4.1Q195 4.1 210 4.1Q225 3.7 240 4.3Q255 4.3 270 3.7Q285 4.4 300 3.8Q315 3.8 330 4.1Q345 3.5 360 4.3Q375 3.8 390 3.6Q405 4 420 4.2Q435 4 450 3.9Q465 3.7 480 4.3Q495 4.2 510 3.8Q525 3.9 540 3.6Q555 3.9 570 4.4Q585 4 602 3.6"/><path class="p2" d="M-1.5 4.9Q22 4.6 43 5.2Q65 5 86 5.1Q108 4.5 129 4.8Q151 4.6 172 4.3Q194 4.5 215 4.9Q237 5.1 258 4.7Q280 4.2 301 5.1Q323 4.8 344 4.4Q366 4.1 387 4.7Q409 5.1 430 4.5Q452 4.4 473 4.4Q495 5 516 4.1Q538 4.5 559 4.9Q581 5.2 602 4.3"/></svg>
+  <p class="foot-line">Drawn in pencil, lit by a desk lamp, kept up by pod-01.</p>
+  <p class="foot-links"><a href="https://github.com/abhinyaay" target="_blank" rel="noopener">GitHub<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://www.linkedin.com/in/abhinyaay" target="_blank" rel="noopener">LinkedIn<span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> · <a href="mailto:abhinyaay@gmail.com?subject=Hello%20from%20your%20on-call%20portfolio">Email</a> · <a href="./assets/Abhinay_Kumar_Resume.pdf" download="Abhinay_Kumar_Resume.pdf" type="application/pdf">Résumé</a> · <a href="#top">Back to top</a></p>
+  <p class="foot-hint js-only">Or open the terminal and type <kbd>sudo hire abhinay</kbd>. <button type="button" class="link-btn" data-open-terminal><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="19" height="16" rx="1.5"/><path d="M6.5 9.5l3 2.5-3 2.5M12 15h5"/></svg><span>Open the terminal</span></button></p>
+  <p class="foot-copy">© 2026 Abhinay Kumar. Built with three.js. No trackers.</p>
+</footer>
   </main>
-
-  <script src="script.js"></script>
 </body>
 </html>

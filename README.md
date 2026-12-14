@@ -1,7 +1,12 @@
 # Abhinay Kumar — Portfolio
 
-Simple personal portfolio built with plain HTML, CSS, and vanilla JS.
-Dark theme with a gold accent, left sidebar card, tab navigation.
+A pencil-drawn room at night, built with three.js. Every object in the room opens a
+section: the neon sign, the server rack, the TV, the monitor wall in the lab, the
+whiteboard, the desk phone. There's also a "Read as a page" mode, a ⌘K palette, and a
+small terminal (try `sudo hire abhinay`).
+
+Plain static files: no build step, no npm. three.js 0.169.0 loads from jsDelivr via an
+import map.
 
 ## Run locally
 
@@ -9,8 +14,23 @@ Dark theme with a gold accent, left sidebar card, tab navigation.
 python3 -m http.server 5180
 ```
 
-Then open <http://localhost:5180>.
+Then open <http://localhost:5180>. Add `?page` to the URL to start in page mode.
+
+The plain Python server lets browsers cache ES modules, so hard-refresh (⌘⇧R) after
+editing JavaScript.
+
+## Where things live
+
+| Path | What |
+|---|---|
+| `js/data.js` | All site copy. Facts come from the résumé (`assets/`), plus newer projects. |
+| `index.html` | Static markup for every section (mirrors `data.js`; edit both). |
+| `css/site.css` | Tokens, page mode, section components, print. |
+| `js/room.js`, `js/room/` | The three.js room: objects, pencil-line engine, textures, robot. |
+| `js/app.js`, `js/ui/` | Modes, router, side panel, palette, terminal, sound, demo clips. |
+| `css/room.css`, `css/ui.css` | Room labels and overlays. |
+| `demos/` | Silent project clips + posters. `preload="none"`: only posters load with the page. |
 
 ## Deploy
 
-Static site — any host works. Currently deployed on Vercel.
+Static site, any host works. Currently deployed on Vercel.
