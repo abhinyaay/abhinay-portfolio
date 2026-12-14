@@ -29,7 +29,7 @@ function resumeText(d, width = 74) {
   };
   const rule = (t) => [t, '─'.repeat(t.length)];
   const p = d.person;
-  const L = [p.name.toUpperCase(), `${p.role} · ${p.place}`, `${p.email} · ${p.phone}`, `${p.github.replace(/^https?:\/\//, '')} · ${p.linkedin.replace(/^https?:\/\/(www\.)?/, '')}`, '', ...rule('SUMMARY'), wrap(p.summary), ''];
+  const L = [p.name.toUpperCase(), `${p.role} · ${p.place}`, p.email, `${p.github.replace(/^https?:\/\//, '')} · ${p.linkedin.replace(/^https?:\/\/(www\.)?/, '')}`, '', ...rule('SUMMARY'), wrap(p.summary), ''];
   L.push(...rule('EXPERIENCE'), `${d.experience.role}, ${d.experience.company}`, `${d.experience.when} · ${d.experience.where}`, ...d.experience.bullets.map((b) => wrap(`· ${b}`, '  ').replace(/^ {2}·/, '·')), '');
   L.push(...rule('PROJECTS'));
   for (const pr of d.projects) L.push(`${pr.name}: ${pr.sub} (${pr.duration})`, `  ${pr.stack.join(' · ')}`, ...pr.bullets.map((b) => wrap(`· ${b}`, '  ').replace(/^ {2}·/, '·')), '');
@@ -128,7 +128,6 @@ export function createOS(ctx) {
         ['github', 'GitHub', p.github, p.githubLabel],
         ['linkedin', 'LinkedIn', p.linkedin, p.linkedinLabel],
         ['mail', 'Email', `mailto:${p.email}`, p.email],
-        ['phone', 'Call', p.phoneHref, p.phone],
         ['resume', 'Résumé (PDF)', p.resume, 'Abhinay_Kumar_Resume.pdf'],
       ];
       const ul = document.createElement('ul');

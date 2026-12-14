@@ -90,7 +90,7 @@ function files(d) {
       '',
       `runbook  ${d.experience.runbook.map((r) => r.step.toLowerCase()).join(' → ')}`,
     ].join('\n'),
-    'contact.txt': ['# contact', '', `${pad('email', 10)}${p.email}`, `${pad('phone', 10)}${p.phone}`, `${pad('linkedin', 10)}${p.linkedin.replace(/^https?:\/\/(www\.)?/, '')}`, `${pad('github', 10)}${p.github.replace(/^https?:\/\//, '')}`, '', 'tip: sudo hire abhinay'].join('\n'),
+    'contact.txt': ['# contact', '', `${pad('email', 10)}${p.email}`, `${pad('linkedin', 10)}${p.linkedin.replace(/^https?:\/\/(www\.)?/, '')}`, `${pad('github', 10)}${p.github.replace(/^https?:\/\//, '')}`, '', 'tip: sudo hire abhinay'].join('\n'),
     'resume.pdf': null, // binary: handled specially
     'projects/orbitlearn.md': ol ? projectMd(ol) : '',
     'projects/intellidocs.md': id ? projectMd(id) : '',
@@ -447,7 +447,6 @@ export function createTerminal(ctx, mount) {
       run(a, t) {
         const p = d.person;
         t.html(`<span class="t-key">${pad('email', 10)}</span><a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`);
-        t.html(`<span class="t-key">${pad('phone', 10)}</span><a href="${esc(p.phoneHref)}">${esc(p.phone)}</a>`);
         t.html(`<span class="t-key">${pad('linkedin', 10)}</span>${link(p.linkedin, p.linkedinLabel)}`);
         t.html(`<span class="t-key">${pad('github', 10)}</span>${link(p.github, p.githubLabel)}`);
         t.print('or: sudo hire abhinay', 't-dim');

@@ -348,7 +348,6 @@ const palette = createPalette({
     if (sound.supported) items.push({ group: 'Do', label: sound.enabled ? 'Sound off' : 'Sound on', ic: sound.enabled ? 'mute' : 'sound', keys: 'sound audio mute toggle', run: () => setSound(!sound.enabled) });
     items.push({ group: 'Do', label: 'Copy email', hint: person.email, ic: 'copy', keys: 'copy email mail address', run: async () => toast((await copyText(person.email)) ? `Copied ${person.email}` : person.email) });
     items.push({ group: 'Do', label: 'Download résumé', hint: 'PDF', ic: 'download', keys: 'resume cv download pdf', run: downloadResume });
-    items.push({ group: 'Do', label: 'Call Abhinay', hint: person.phone, ic: 'phone', keys: 'call phone ring', run: () => { location.href = person.phoneHref; } });
     items.push({ group: 'Do', label: 'Open GitHub', hint: person.githubLabel, ic: 'github', keys: 'github code repos', run: () => window.open(person.github, '_blank', 'noopener') });
     items.push({ group: 'Do', label: 'Open LinkedIn', hint: person.linkedinLabel, ic: 'linkedin', keys: 'linkedin profile', run: () => window.open(person.linkedin, '_blank', 'noopener') });
     items.push({ group: 'Do', label: 'Email Abhinay', hint: 'mailto', ic: 'mail', keys: 'email write contact hire', run: () => { location.href = `mailto:${person.email}`; } });

@@ -18,8 +18,6 @@ export const person = {
     'systems across Java/Spring Boot, Python, and React, with hands-on Linux automation, shell scripting, and ' +
     'deployment via Docker, Kubernetes, Jenkins, and AWS.',
   email: 'abhinyaay@gmail.com',
-  phone: '+91-9119754354',
-  phoneHref: 'tel:+919119754354',
   linkedin: 'https://www.linkedin.com/in/abhinyaay',
   linkedinLabel: 'in/abhinyaay',
   github: 'https://github.com/abhinyaay',
