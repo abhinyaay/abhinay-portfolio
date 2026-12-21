@@ -1007,6 +1007,29 @@ export function buildScene({ data, glowTex, poolTex }) {
     hit('career', c, [W + 0.08, H + 0.14, 0.1]);
   }
 
+  // ================================================================== LED TICKER (live)
+  reg('live', 'live', {
+    focus: { center: [3.45, 2.78, ROOM.z0], normal: [-0.08, 0, 1], size: [2.0, 0.8] },
+    anchor: [3.45, 2.95, ROOM.z0 + 0.08],
+  });
+  {
+    const api = tex(TX.tickerTexture());
+    const W = 1.86;
+    const H = 0.2;
+    const c = [3.45, 2.78, ROOM.z0 + 0.05];
+    api.tex.repeat.x = (W / H) * (96 / 4096);
+    anim.ticker = api;
+    anim.tickerFace = plane(api, W, H, { pos: c, id: 'live' }).userData.plane;
+    const sk = new Sketch('ticker');
+    sk.push(c);
+    sk.box(W + 0.08, H + 0.08, 0.07, { pos: [0, 0, -0.037], s: 'heavy' });
+    sk.rect(W, H, 'fine', { z: 0.002 });
+    for (const x of [-0.7, 0.7]) sk.box(0.03, 0.13, 0.03, { pos: [x, H / 2 + 0.1, -0.035], s: 'secondary' });
+    sk.pop();
+    addSketch(sk, { id: 'live' });
+    hit('live', c, [W + 0.1, H + 0.12, 0.12]);
+  }
+
   // ================================================================== PHONE (contact)
   reg('contact', 'contact', {
     focus: { center: [0.7, 0.84, -1.98], normal: [0.15, 0.75, 0.75], size: [0.5, 0.38] },

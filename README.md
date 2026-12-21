@@ -28,6 +28,8 @@ editing JavaScript.
 |---|---|
 | `js/data.js` | All site copy. Facts come from the résumé (`assets/`), plus newer projects. |
 | `index.html` | Static markup for every section (mirrors `data.js`; edit both). |
+| `js/github.js` | The "Live from GitHub" section: merged PRs, repos, commits, fetched in the visitor's browser and kept for 10 minutes. No key. |
+| `js/github-snapshot.js` | What it shows until GitHub answers. Refresh with `node tools/github-snapshot.mjs`. |
 | `css/site.css` | Tokens, page mode, section components, print. |
 | `js/room.js`, `js/room/` | The three.js room: objects, pencil-line engine, textures, robot, night sky and wind. |
 | `js/app.js`, `js/ui/` | Modes, router, side panel, palette, terminal, sound, demo clips. |

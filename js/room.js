@@ -593,6 +593,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     say,
     setLights,
     setNeon,
+    setTicker: (items) => anim.ticker.redraw(items),
     setLamp,
     toggleLamp: () => setLamp(!lampOn),
     intro: playIntro,
@@ -695,6 +696,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     if (night) {
       night.update(dt, t, !lampOn && !rig.focusId, reducedMotion);
       neonA *= 1 - night.level * 0.86; // the sign steps back for the sky
+      anim.tickerFace.gain = night.level > 0.01 ? 1 - night.level * 0.7 : null;
     }
     anim.neonLit.material.opacity = neonA;
     anim.neonHalo.material.opacity = 0.32 * neonA;
@@ -737,6 +739,9 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     const fan = anim.fan;
     stepFan(fan, dt, t);
     if (!reducedMotion) wind.update(dt, t, draw.on ? 1 : sdim);
+
+    // the LED sign crawls; read it at leisure when it's in focus
+    if (!reducedMotion) anim.ticker.tex.offset.x = (anim.ticker.tex.offset.x + dt * (rig.focusId === 'live' ? 0.018 : 0.03)) % 1;
 
     // canvases
     accMon += dt;

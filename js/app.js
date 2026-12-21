@@ -10,6 +10,7 @@ import { createPanel } from './ui/panel.js';
 import { createPalette } from './ui/palette.js';
 import { createOS } from './ui/os.js';
 import { createDemos } from './ui/demos.js';
+import { createGithub } from './github.js';
 
 const html = document.documentElement;
 const { sections, person } = data;
@@ -35,6 +36,9 @@ const state = {
 
 // ── demo clips (hover / in-view playback, delegated) ────────────────────
 const demos = createDemos();
+
+// ── live GitHub numbers (section 09, the LED sign, `gh` in the terminal) ──
+const github = createGithub({ onUpdate: () => callRoom('setTicker', github.ticker()) });
 
 // ── sound ──────────────────────────────────────────────────────────────
 const sound = createSound();
@@ -94,6 +98,7 @@ async function loadRoom() {
     });
     if (!room) throw new Error('createRoom returned nothing');
     state.room = room;
+    callRoom('setTicker', github.ticker());
     return room;
   })();
   try {
@@ -239,6 +244,7 @@ async function applyRoute(route, { instant = false } = {}) {
     }
     if (token !== state.panelToken || isPage()) return;
     panel.open(route.id);
+    if (route.id === 'live') github.refresh();
     return;
   }
 
@@ -291,6 +297,7 @@ const os = createOS({
   isPage,
   go: (id) => go({ type: 'section', id }),
   playDemo,
+  github,
   onHide: (root) => demos.pauseAll(root),
   closeTerminal,
   setMode: (m) => { closeTerminal(); setMode(m); },
@@ -308,10 +315,11 @@ function downloadResume() {
   toast('Downloading résumé…');
 }
 
-const PALETTE_IC = { contact: 'phone', projects: 'projects', orbitlearn: 'projects', intellidocs: 'projects', lab: 'lab' };
+const PALETTE_IC = { contact: 'phone', projects: 'projects', orbitlearn: 'projects', intellidocs: 'projects', lab: 'lab', live: 'github' };
 // extra search words, so "opsmesh" or "fixguard" finds the section that shows it
 const PALETTE_KEYS = {
   lab: `demos agents clips ${(data.lab?.items || []).map((x) => `${x.id} ${x.name} ${x.tag}`).join(' ')}`,
+  live: 'live stats repos pull requests prs merged open source contributions commits languages',
   projects: `builds ${(data.builds || []).map((x) => `${x.id} ${x.name} ${x.tag}`).join(' ')}`,
 };
 
@@ -450,6 +458,12 @@ function wire() {
       return;
     }
 
+    if (t.closest('[data-gh-refresh]')) {
+      sound.play('click');
+      github.refresh({ force: true });
+      return;
+    }
+
     if (t.closest('[data-open-terminal]')) {
       e.preventDefault();
       go({ type: 'terminal' });
@@ -563,6 +577,10 @@ async function boot() {
     lastApplied = 'home:';
   }
   if (state.room && state.mode === '3d') greet();
+
+  // ask GitHub once the page has settled, then now and again while it's being looked at
+  setTimeout(() => github.refresh(), 1500);
+  setInterval(() => { if (!document.hidden) github.refresh(); }, 60e3);
 }
 
 function greet() {
@@ -588,4 +606,4 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else boot();
 
 // Small debug/integration handle.
-window.__ak = { go, setMode, palette, panel, os, sound, demos, get room() { return state.room; } };
+window.__ak = { go, setMode, palette, panel, os, sound, demos, github, get room() { return state.room; } };

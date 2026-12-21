@@ -298,8 +298,9 @@ export const sections = [
   { id: 'orbitlearn', num: '06', title: 'Orbit Learn', nav: 'Orbit Learn', object: 'TV with a video call' },
   { id: 'intellidocs', num: '07', title: 'IntelliDocs', nav: 'IntelliDocs', object: 'Filing cabinet of PDFs' },
   { id: 'lab', num: '08', title: 'In the lab', nav: 'Lab', object: 'Wall of four monitors playing the demos' },
-  { id: 'career', num: '09', title: 'The road so far', nav: 'Career', object: 'Whiteboard' },
-  { id: 'education', num: '10', title: 'Schooling', nav: 'School', object: 'Framed diplomas' },
-  { id: 'honours', num: '11', title: 'Honours & leadership', nav: 'Honours', object: 'Trophy shelf' },
-  { id: 'contact', num: '12', title: 'Page me', nav: 'Contact', object: 'Desk phone' },
+  { id: 'live', num: '09', title: 'Live from GitHub', nav: 'GitHub', object: 'LED ticker on the wall' },
+  { id: 'career', num: '10', title: 'The road so far', nav: 'Career', object: 'Whiteboard' },
+  { id: 'education', num: '11', title: 'Schooling', nav: 'School', object: 'Framed diplomas' },
+  { id: 'honours', num: '12', title: 'Honours & leadership', nav: 'Honours', object: 'Trophy shelf' },
+  { id: 'contact', num: '13', title: 'Page me', nav: 'Contact', object: 'Desk phone' },
 ];

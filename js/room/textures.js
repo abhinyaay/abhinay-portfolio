@@ -1098,6 +1098,43 @@ export function labelTexture(text, { w = 256, h = 64, color = HEX.ink2, size = 2
   });
 }
 
+/** The LED sign: one long strip of text that the room scrolls by moving the texture. */
+export function tickerTexture() {
+  let items = [];
+  const api = makeCanvasTex(4096, 96, (ctx, w, h, next) => {
+    if (next) items = next;
+    ctx.fillStyle = '#0c0a06';
+    ctx.fillRect(0, 0, w, h);
+    ctx.font = `500 46px ${FONT.mono}`;
+    ctx.textBaseline = 'middle';
+    const fit = [];
+    let used = 0;
+    for (const s of items) {
+      const width = ctx.measureText(s).width;
+      if (used + width + 120 * (fit.length + 1) > w) break;
+      fit.push([s, width]);
+      used += width;
+    }
+    const gap = fit.length ? (w - used) / fit.length : 0;
+    let x = gap / 2; // half a gap at each end, so the loop has no seam
+    for (const [s, width] of fit) {
+      ctx.fillStyle = HEX.accent;
+      ctx.shadowColor = 'rgba(242,181,68,0.6)';
+      ctx.shadowBlur = 8;
+      ctx.fillText(s, x, h / 2 + 2);
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = HEX.screen;
+      ctx.fillRect(x + width + gap / 2 - 6, h / 2 - 6, 12, 12);
+      x += width + gap;
+    }
+    ctx.fillStyle = 'rgba(0,0,0,0.38)'; // LED grid
+    for (let i = 0; i < h; i += 4) ctx.fillRect(0, i, w, 1);
+    for (let i = 0; i < w; i += 4) ctx.fillRect(i, 0, 1, h);
+  });
+  api.tex.wrapS = THREE.RepeatWrapping;
+  return api;
+}
+
 export function uptimeTexture() {
   return makeCanvasTex(320, 120, (ctx, w, h, secs = 0, up = 8) => {
     ctx.fillStyle = '#06100c';

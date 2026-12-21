@@ -297,7 +297,7 @@ export function createTerminal(ctx, mount) {
       run(args, t) {
         const groups = [
           ['about me', ['whoami', 'about', 'now', 'skills', 'experience', 'contact', 'resume', 'email']],
-          ['work', ['projects', 'orbitlearn', 'intellidocs', 'builds', 'fixguard', 'career', 'education', 'honours']],
+          ['work', ['projects', 'orbitlearn', 'intellidocs', 'builds', 'fixguard', 'gh', 'career', 'education', 'honours']],
           ['the lab', ['lab', 'opsmesh', 'sitewise', 'prospector', 'n8n', 'play']],
           ['files', ['ls', 'cd', 'cat', 'pwd', 'open']],
           ['on call', ['docker ps', 'kubectl get pods', 'systemctl status', 'journalctl', 'tail -f logs', 'uptime', 'ping']],
@@ -471,6 +471,20 @@ export function createTerminal(ctx, mount) {
       },
     },
     github: { desc: 'open GitHub', run: (a, t) => openUrl(d.person.github, t) },
+    gh: {
+      desc: 'live numbers from GitHub',
+      async run(a, t) {
+        const g = ctx.github;
+        if (!g) return t.print('gh: not here.', 't-err');
+        await g.refresh();
+        if (t.signal.cancelled) return;
+        const x = g.data;
+        t.html(`<span class="t-hi">${x.merged} merged pull requests</span> · ${x.repos.length} repos · ${x.commits} public commits`);
+        for (const p of x.prs.slice(0, 5)) t.html(`${link(`https://github.com/${p.repo}/pull/${Number(p.n)}`, p.title)} <span class="t-dim">${esc(p.repo)}</span>`);
+        t.print(`freshest: ${g.latest(5).map((r) => r.name).join(', ')}`);
+        t.html(`<span class="t-dim">${esc(g.status())}.</span> ${openSectionLink('live', 'see all of it')}`);
+      },
+    },
     linkedin: { desc: 'open LinkedIn', run: (a, t) => openUrl(d.person.linkedin, t) },
     open: {
       desc: 'open a section or link',
@@ -479,7 +493,7 @@ export function createTerminal(ctx, mount) {
       async run(args, t) {
         const raw = (args[0] || '').toLowerCase().replace(/\/$/, '');
         if (!raw) return t.print('open what? try: open projects · open github · open resume', 't-err');
-        const alias = { school: 'education', cv: 'resume', phone: 'contact', call: 'contact', work: 'experience', oncall: 'experience', road: 'career', timeline: 'career', whoami: 'about', mail: 'email', demos: 'lab', agents: 'lab', clips: 'lab', builds: 'projects' };
+        const alias = { school: 'education', cv: 'resume', phone: 'contact', call: 'contact', work: 'experience', oncall: 'experience', road: 'career', timeline: 'career', whoami: 'about', mail: 'email', demos: 'lab', agents: 'lab', clips: 'lab', builds: 'projects', gh: 'live', prs: 'live', repos: 'live' };
         const k = alias[raw] || ITEM_ALIAS[raw] || raw;
         if (labItems.some((x) => x.id === k)) return C.play.run([k], t);
         const b = buildItems.find((x) => x.id === k);
