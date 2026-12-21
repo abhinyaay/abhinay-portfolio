@@ -490,37 +490,77 @@ export function tvTexture() {
 }
 
 // ---------------------------------------------------------------------------
+// Sky outside the window, by the hour in Pune. Everything stays muted so the
+// lamp and the neon keep the room.
+const SKIES = {
+  night: { stops: ['#070b16', '#0e1730', '#1b2442'], stars: 140, moon: true, city: '#05070d', lit: 0.18 },
+  dawn: { stops: ['#1a2340', '#5a4a5e', '#b0705a'], stars: 24, sun: [0.3, 0.7, 30, '#f0b27a'], city: '#0d0f1a', lit: 0.1 },
+  day: { stops: ['#33506e', '#54738c', '#8497a0'], stars: 0, sun: [0.7, 0.2, 30, '#efe6cf'], clouds: true, city: '#1c2733', lit: 0 },
+  dusk: { stops: ['#1c1d3a', '#5c3a56', '#c06a48'], stars: 18, sun: [0.66, 0.68, 34, '#f29a55'], city: '#0b0a14', lit: 0.2 },
+};
+export function skyPhase(now = Date.now()) {
+  const h = ((now / 3600000 + 5.5) % 24 + 24) % 24; // IST, no DST
+  if (h < 5 || h >= 19) return 'night';
+  if (h < 7) return 'dawn';
+  if (h < 17) return 'day';
+  return 'dusk';
+}
 export function windowTexture() {
   return makeCanvasTex(512, 560, (ctx, w, h) => {
+    const sky = SKIES[skyPhase()];
     const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, '#070b16');
-    g.addColorStop(0.6, '#0e1730');
-    g.addColorStop(1, '#1b2442');
+    g.addColorStop(0, sky.stops[0]);
+    g.addColorStop(0.6, sky.stops[1]);
+    g.addColorStop(1, sky.stops[2]);
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
     const r = mulberry(99);
-    for (let i = 0; i < 140; i++) {
+    for (let i = 0; i < sky.stars; i++) {
       const x = r() * w;
-      const y = r() * h * 0.75;
+      const y = r() * h * (sky.moon ? 0.75 : 0.35);
       const s = r() < 0.08 ? 2.2 : 1.1;
       ctx.fillStyle = `rgba(235,235,255,${0.25 + r() * 0.6})`;
       ctx.fillRect(x, y, s, s);
     }
-    // moon
-    ctx.save();
-    ctx.shadowColor = 'rgba(240,230,200,0.8)';
-    ctx.shadowBlur = 30;
-    ctx.fillStyle = '#efe6cf';
-    ctx.beginPath();
-    ctx.arc(w * 0.7, h * 0.22, 34, 0, TAU);
-    ctx.fill();
-    ctx.restore();
-    ctx.fillStyle = '#0a1022';
-    ctx.beginPath();
-    ctx.arc(w * 0.7 + 14, h * 0.22 - 8, 30, 0, TAU);
-    ctx.fill();
+    if (sky.moon) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(240,230,200,0.8)';
+      ctx.shadowBlur = 30;
+      ctx.fillStyle = '#efe6cf';
+      ctx.beginPath();
+      ctx.arc(w * 0.7, h * 0.22, 34, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = '#0a1022';
+      ctx.beginPath();
+      ctx.arc(w * 0.7 + 14, h * 0.22 - 8, 30, 0, TAU);
+      ctx.fill();
+    }
+    if (sky.sun) {
+      const [sx, sy, sr, sc] = sky.sun;
+      ctx.save();
+      ctx.shadowColor = sc;
+      ctx.shadowBlur = 46;
+      ctx.fillStyle = sc;
+      ctx.beginPath();
+      ctx.arc(w * sx, h * sy, sr, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+    }
+    if (sky.clouds) {
+      ctx.strokeStyle = 'rgba(231,226,212,0.42)';
+      ctx.lineWidth = 2;
+      for (const [cx, cy, s] of [[120, 130, 1], [330, 230, 0.8], [90, 290, 0.65]]) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, 24 * s, Math.PI, TAU * 0.92);
+        ctx.arc(cx + 36 * s, cy - 10 * s, 30 * s, Math.PI * 1.1, TAU * 0.94);
+        ctx.arc(cx + 78 * s, cy, 22 * s, Math.PI * 1.2, TAU);
+        ctx.lineTo(cx - 24 * s, cy);
+        ctx.stroke();
+      }
+    }
     // skyline
-    ctx.fillStyle = '#05070d';
+    ctx.fillStyle = sky.city;
     let x = 0;
     const rr = mulberry(5);
     const blds = [];
@@ -534,7 +574,7 @@ export function windowTexture() {
     for (const [bx, by, bw, bh] of blds) {
       for (let yy = by + 10; yy < by + bh - 8; yy += 14) {
         for (let xx = bx + 6; xx < bx + bw - 8; xx += 11) {
-          if (rr() < 0.18) {
+          if (rr() < sky.lit) {
             ctx.fillStyle = rr() < 0.7 ? 'rgba(242,181,68,0.75)' : 'rgba(180,210,255,0.5)';
             ctx.fillRect(xx, yy, 4, 6);
           }

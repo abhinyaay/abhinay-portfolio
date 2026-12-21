@@ -87,6 +87,7 @@ async function loadRoom() {
         else if (SECTION_IDS.has(id)) go({ type: 'section', id });
       },
       onHover: (id) => { if (id) sound.play('hover'); },
+      onProp: (id, what) => sound.play(what === 'down' ? 'thud' : what === 'up' ? 'success' : 'click'),
       reducedMotion: reducedMotion(),
     });
     if (!room) throw new Error('createRoom returned nothing');
@@ -344,6 +345,10 @@ const palette = createPalette({
     }));
     if (!isPage()) items.push({ group: 'Do', label: 'Read as a page', ic: 'page', keys: 'page read text 2d mode accessible', run: () => setMode('page') });
     else if (!state.roomFailed) items.push({ group: 'Do', label: 'Back to the room', ic: 'room', keys: '3d room mode home', run: () => setMode('3d') });
+    if (!isPage() && state.room) {
+      items.push({ group: 'Do', label: state.room.lampOn ? 'Switch the lamp off' : 'Switch the lamp on', ic: 'lamp', keys: 'lamp light dark night toggle', run: () => { closeOverlays(); callRoom('toggleLamp'); } });
+      items.push({ group: 'Do', label: 'Knock the fan over', hint: "don't", ic: 'fan', keys: 'fan knock pod-01 robot', run: () => { closeOverlays(); callRoom('knockFan'); } });
+    }
     items.push({ group: 'Do', label: 'Open the terminal', hint: 'OnCallOS', ic: 'terminal', keys: 'terminal shell os console cli', run: () => go({ type: 'terminal' }) });
     if (sound.supported) items.push({ group: 'Do', label: sound.enabled ? 'Sound off' : 'Sound on', ic: sound.enabled ? 'mute' : 'sound', keys: 'sound audio mute toggle', run: () => setSound(!sound.enabled) });
     items.push({ group: 'Do', label: 'Copy email', hint: person.email, ic: 'copy', keys: 'copy email mail address', run: async () => toast((await copyText(person.email)) ? `Copied ${person.email}` : person.email) });

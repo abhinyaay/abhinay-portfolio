@@ -3,7 +3,8 @@
 A pencil-drawn room at night, built with three.js. Every object in the room opens a
 section: the neon sign, the server rack, the TV, the monitor wall in the lab, the
 whiteboard, the desk phone. There's also a "Read as a page" mode, a ⌘K palette, and a
-small terminal (try `sudo hire abhinay`).
+small terminal (try `sudo hire abhinay`). The desk lamp switches on and off, the fan can
+be knocked over (pod-01 picks it up), and the sky in the window follows the time in Pune.
 
 Plain static files: no build step, no npm. three.js 0.169.0 loads from jsDelivr via an
 import map.
@@ -29,7 +30,9 @@ editing JavaScript.
 | `js/room.js`, `js/room/` | The three.js room: objects, pencil-line engine, textures, robot. |
 | `js/app.js`, `js/ui/` | Modes, router, side panel, palette, terminal, sound, demo clips. |
 | `css/room.css`, `css/ui.css` | Room labels and overlays. |
-| `demos/` | Silent project clips + posters. `preload="none"`: only posters load with the page. |
+| `demos/` | Silent project clips + WebP posters (made from the `.jpg` originals). `preload="none"`: only posters load with the page. |
+| `assets/share.jpg` | The preview image for shared links (1200×630). |
+| `vercel.json` | Cache and security headers. |
 
 ## Deploy
 

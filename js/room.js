@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import * as DATA from './data.js';
 import { buildScene, ROOM } from './room/build.js';
 import { createRobot } from './room/robot.js';
-import { glowTexture, poolTexture, setAnisotropy } from './room/textures.js';
+import { glowTexture, poolTexture, setAnisotropy, skyPhase } from './room/textures.js';
 import { disposeFillMaterials, HEX } from './room/sketch.js';
 
 const ORDER = [...DATA.sections.map((s) => s.id), 'terminal'];
@@ -67,7 +67,7 @@ function robotLines() {
   return lines.filter(Boolean);
 }
 
-export async function createRoom(container, { onSelect = () => {}, onHover = () => {}, reducedMotion = false } = {}) {
+export async function createRoom(container, { onSelect = () => {}, onHover = () => {}, onProp = () => {}, reducedMotion = false } = {}) {
   if (!container) throw new Error('createRoom: a container element is required');
   if (!hasWebGL2()) throw new Error('WebGL2 is not available, so the 3D room cannot run');
   const fontsReady = await loadFonts();
@@ -79,7 +79,8 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     throw new Error('Could not create a WebGL renderer: ' + (e && e.message));
   }
   renderer.setClearColor(HEX.bg, 1);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  let maxPR = 2; // lowered on the fly when the machine can't keep up
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPR));
   setAnisotropy(Math.min(8, renderer.capabilities.getMaxAnisotropy()));
 
   const canvas = renderer.domElement;
@@ -114,7 +115,8 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
   scene.add(built.root);
   const robot = createRobot({ glowTex, reducedMotion, label: '01' });
   scene.add(robot.group);
-  const { hot, anim } = built;
+  const { hot, props, anim } = built;
+  const thing = (id) => hot.get(id) || props.get(id);
 
   const titles = Object.fromEntries(DATA.sections.map((s) => [s.id, s.title]));
   titles.terminal = 'The terminal';
@@ -126,6 +128,14 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     h.anchorV = new THREE.Vector3(...h.anchor);
     h.centerV = new THREE.Vector3(...h.focus.center);
   }
+  for (const p of props.values()) {
+    p.anchorV = new THREE.Vector3(...p.anchor);
+    p.centerV = new THREE.Vector3(...p.center);
+  }
+  const propText = {
+    lamp: () => (lampOn ? 'Lamp off' : 'Lamp on'),
+    fan: () => (anim.fan.mode === 'up' ? "Don't." : 'Told you.'),
+  };
 
   // ---- keyboard nav ----------------------------------------------------------
   const nav = document.createElement('nav');
@@ -144,6 +154,18 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     li.appendChild(b);
     ul.appendChild(li);
   }
+  for (const [id, text] of [['lamp', 'Switch the lamp'], ['fan', 'Knock the fan over']]) {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.prop = id;
+    b.textContent = text;
+    b.addEventListener('focus', () => setKeyFocus(id));
+    b.addEventListener('blur', () => setKeyFocus(null));
+    b.addEventListener('click', () => actProp(id));
+    li.appendChild(b);
+    ul.appendChild(li);
+  }
   nav.appendChild(ul);
   container.appendChild(nav);
 
@@ -158,6 +180,12 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     pitchT: 0.12,
     radiusT: 9,
     fit: 9,
+    maxR: 9 * 1.12,
+    // portrait screens show a slice of the room and slide along it
+    pan: 0,
+    panT: 0,
+    panHome: 0,
+    panMax: 0,
     mode: 'overview', // overview | tween | focus
     tween: null,
     focusId: null,
@@ -171,8 +199,9 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     const yaw = rig.yaw + sway * Math.sin(clock.t * 0.21) * 0.014;
     const pitch = rig.pitch + sway * Math.sin(clock.t * 0.17 + 1) * 0.006;
     out.target.copy(rig.target);
+    out.target.x += rig.pan;
     out.pos.set(
-      rig.target.x + Math.sin(yaw) * Math.cos(pitch) * rig.radius,
+      out.target.x + Math.sin(yaw) * Math.cos(pitch) * rig.radius,
       rig.target.y + Math.sin(pitch) * rig.radius,
       rig.target.z + Math.cos(yaw) * Math.cos(pitch) * rig.radius
     );
@@ -183,15 +212,23 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     [-4.5, 0, -2.5], [4.5, 0, -2.5], [-4.5, 3.1, -2.5], [4.5, 3.1, -2.5],
     [-4.0, 0, -0.2], [4.0, 0, -0.2], [0, 0, 0.6],
   ].map((p) => new THREE.Vector3(...p));
+  const HALF = 4.5;
   function computeFit() {
-    const portrait = W / H < 1;
+    const aspect = W / H;
+    const portrait = aspect < 1;
+    // half-width that has to be on screen: the whole room in landscape, the
+    // desk, lamp and fan on a phone, something in between on a tablet
+    const hw = portrait ? clamp(1.6 + (aspect - 0.46) * 5.4, 1.6, HALF) : HALF;
+    rig.panMax = Math.max(0, HALF - hw);
+    rig.panHome = -0.32 * (rig.panMax / (HALF - 1.6));
     camera.fov = portrait ? 50 : 40;
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
     const tmp = { pos: new THREE.Vector3(), target: new THREE.Vector3() };
     const v = new THREE.Vector3();
-    const save = [rig.yaw, rig.pitch, rig.radius];
+    const save = [rig.yaw, rig.pitch, rig.radius, rig.pan];
     rig.yaw = 0;
+    rig.pan = 0;
     rig.pitch = REST_PITCH;
     let lo = 2;
     let hi = 60;
@@ -204,7 +241,9 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
       camera.updateMatrixWorld();
       let ok = true;
       for (const p of FIT_PTS) {
-        v.copy(p).project(camera);
+        v.copy(p);
+        v.x *= hw / HALF;
+        v.project(camera);
         if (Math.abs(v.x) > 0.97 || v.y > 0.8 || v.y < -0.86 || v.z > 1) {
           ok = false;
           break;
@@ -213,7 +252,8 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
       if (ok) hi = mid;
       else lo = mid;
     }
-    [rig.yaw, rig.pitch, rig.radius] = save;
+    [rig.yaw, rig.pitch, rig.radius, rig.pan] = save;
+    rig.maxR = hi * Math.max(1.12, HALF / hw);
     return hi;
   }
 
@@ -302,6 +342,8 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
   let pointerHover = null;
   let lightsOn = true;
   let neonOn = true;
+  let lampOn = true;
+  let lampK = 1;
   let lightsDim = 0;
   let focusDim = 0;
 
@@ -312,6 +354,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
   }
   function setKeyFocus(id) {
     keyId = id;
+    if (id && rig.panMax) rig.panT = clamp(thing(id).anchorV.x, -rig.panMax, rig.panMax);
     refreshHover();
   }
   function refreshHover() {
@@ -324,8 +367,8 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
         console.warn(e);
       }
       if (id) {
-        labelIn.textContent = hoverText[id] || titles[id] || id;
-        robot.lookAt(hot.get(id).centerV);
+        labelIn.textContent = propText[id] ? propText[id]() : hoverText[id] || titles[id] || id;
+        robot.lookAt(thing(id).centerV);
       } else if (!rig.focusId) robot.lookAt(null);
     }
     label.classList.toggle('is-on', !!hoverId);
@@ -336,7 +379,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
   // ---- picking -------------------------------------------------------------------
   const raycaster = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
-  const pickables = [...built.hitGroup.children, robot.hit];
+  const pickables = [...built.hitGroup.children, ...built.propHits, robot.hit];
   function pick(cx, cy) {
     const rect = canvas.getBoundingClientRect();
     ndc.set(((cx - rect.left) / rect.width) * 2 - 1, -((cy - rect.top) / rect.height) * 2 + 1);
@@ -345,6 +388,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     if (!hits.length) return null;
     const o = hits[0].object;
     if (o.userData.robot) return { robot: true };
+    if (o.userData.prop) return { prop: o.userData.prop };
     return { id: o.userData.id };
   }
 
@@ -371,7 +415,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     if (!gesture || !pointers.has(e.pointerId)) {
       if (e.pointerType === 'mouse' || !e.pointerType) {
         const p = pick(e.clientX, e.clientY);
-        setPointerHover(p && p.id ? p.id : null);
+        setPointerHover(p ? p.id || p.prop || null : null);
         canvas.classList.toggle('is-hot', !!p);
       }
       return;
@@ -379,7 +423,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     if (gesture.pinch && pointers.size >= 2) {
       const [a, b] = [...pointers.values()];
       const d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
-      if (rig.mode === 'overview') rig.radiusT = clamp(gesture.pinch.r0 * (gesture.pinch.d0 / d), rig.fit * 0.4, rig.fit * 1.12);
+      if (rig.mode === 'overview') rig.radiusT = clamp(gesture.pinch.r0 * (gesture.pinch.d0 / d), rig.fit * 0.4, rig.maxR);
       return;
     }
     const dx = e.clientX - gesture.lx;
@@ -393,7 +437,10 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     }
     if (gesture.moved && rig.mode === 'overview') {
       const k = 0.0042 * (rig.radius / rig.fit + 0.4) / 1.4;
-      rig.yawT = clamp(rig.yawT - dx * k, -0.5, 0.5);
+      if (rig.panMax) {
+        const perPx = (2 * rig.radius * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect) / W;
+        rig.panT = clamp(rig.panT - dx * perPx * 1.15, -rig.panMax, rig.panMax);
+      } else rig.yawT = clamp(rig.yawT - dx * k, -0.5, 0.5);
       rig.pitchT = clamp(rig.pitchT + dy * k * 0.8, 0.02, 0.5);
     }
   }
@@ -412,6 +459,8 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
         if (p && p.id) {
           if (g.type !== 'mouse') setPointerHover(p.id);
           onSelect(p.id);
+        } else if (p && p.prop) {
+          actProp(p.prop);
         } else if (p && p.robot) {
           chatter(true);
         }
@@ -430,7 +479,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     e.preventDefault();
     if (rig.mode !== 'overview') return;
     const d = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
-    rig.radiusT = clamp(rig.radiusT * Math.exp(d * 0.0012), rig.fit * 0.4, rig.fit * 1.12);
+    rig.radiusT = clamp(rig.radiusT * Math.exp(d * 0.0012), rig.fit * 0.4, rig.maxR);
     wake();
   }
   canvas.style.touchAction = 'none';
@@ -511,6 +560,9 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
 
   // ---- render loop --------------------------------------------------------------
   const clock = { t: 0, last: 0, sinceStart: 0 };
+  const root = document.documentElement;
+  let sky = skyPhase();
+  let skyAt = Date.now() / 1000;
   let raf = 0;
   let running = false;
   let manualPause = false;
@@ -530,6 +582,11 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     say,
     setLights,
     setNeon,
+    setLamp,
+    toggleLamp: () => setLamp(!lampOn),
+    get lampOn() {
+      return lampOn;
+    },
     knockFan,
     pause,
     resume,
@@ -548,6 +605,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
       rig.yaw += (rig.yawT - rig.yaw) * k;
       rig.pitch += (rig.pitchT - rig.pitch) * k;
       rig.radius += (rig.radiusT - rig.radius) * k;
+      rig.pan += (rig.panT - rig.pan) * k;
       overviewPose(rig.pose, reducedMotion ? 0 : 1);
     }
     camera.position.copy(rig.pose.pos);
@@ -558,7 +616,8 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     // highlight + dim
     const k = Math.min(1, dt * 10);
     const kd = Math.min(1, dt * 4);
-    lightsDim += ((lightsOn ? 0 : 0.55) - lightsDim) * kd;
+    lightsDim += ((lightsOn ? (lampOn ? 0 : 0.38) : lampOn ? 0.55 : 0.72) - lightsDim) * kd;
+    lampK += ((lampOn ? 1 : 0) - lampK) * Math.min(1, dt * 14);
     focusDim += ((rig.focusId ? 0.42 : 0) - focusDim) * kd;
     for (const h of hot.values()) {
       const want = h.id === hoverId && rig.focusId !== h.id ? 0.85 : 0;
@@ -571,6 +630,13 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
       }
     }
     const sdim = Math.max(lightsDim, focusDim);
+    for (const p of props.values()) {
+      p.tint += ((p.id === hoverId && !rig.focusId ? 0.85 : 0) - p.tint) * k;
+      for (const m of p.mats) {
+        m.uniforms.uTintAmt.value = p.tint;
+        m.uniforms.uDim.value = sdim;
+      }
+    }
     for (const m of built.staticMats) m.uniforms.uDim.value = sdim;
     for (const m of robot.mats) m.uniforms.uDim.value = Math.max(lightsDim * 0.6, focusDim * 0.6);
     // lab monitors: brighten while hovered or focused, with the odd flicker
@@ -615,7 +681,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     anim.neonWash.material.opacity = 0.1 * neonA;
     anim.neonCeil.material.opacity = 0.06 * neonA;
     for (const g of built.glows) {
-      if (g.kind === 'lamp') g.obj.material.opacity = g.base * (1 + lightsDim * 0.5);
+      if (g.kind === 'lamp') g.obj.material.opacity = g.base * (1 + lightsDim * 0.5) * lampK;
       else if (g.kind === 'window') g.obj.material.opacity = g.base * (1 + lightsDim * 1.2);
       else if (g.kind === 'pin' || g.kind === 'misc') g.obj.material.opacity = g.base * (1 - Math.max(lightsDim, focusDim) * 0.8);
     }
@@ -629,6 +695,14 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
 
     // clocks (real time)
     const now = Date.now() / 1000;
+    if (now - skyAt > 60) {
+      skyAt = now;
+      const phase = skyPhase();
+      if (phase !== sky) {
+        sky = phase;
+        anim.window.redraw();
+      }
+    }
     for (const c of anim.clocks) {
       const s = now + c.offset;
       const sec = Math.floor(s) % 60;
@@ -641,18 +715,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
 
     // fan
     const fan = anim.fan;
-    if (!reducedMotion) {
-      fan.blades.rotation.z -= dt * 11;
-      fan.head.rotation.y = Math.sin(t * 0.45) * 0.55;
-    }
-    if (fan.wobble !== 0 || fan.wobbleV !== 0) {
-      const acc = -38 * fan.wobble - 3.2 * fan.wobbleV;
-      fan.wobbleV += acc * dt;
-      fan.wobble += fan.wobbleV * dt;
-      if (Math.abs(fan.wobble) < 0.0005 && Math.abs(fan.wobbleV) < 0.002) fan.wobble = fan.wobbleV = 0;
-      fan.pivot.rotation.x = fan.wobble;
-      fan.pivot.rotation.z = fan.wobble * 0.4;
-    }
+    stepFan(fan, dt, t);
 
     // canvases
     accMon += dt;
@@ -696,7 +759,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
 
   function placeOverlays() {
     if (hoverId && !(rig.focusId && rig.focusId === hoverId)) {
-      proj.copy(hot.get(hoverId).anchorV).project(camera);
+      proj.copy(thing(hoverId).anchorV).project(camera);
       if (proj.z < 1) {
         const x = (proj.x * 0.5 + 0.5) * W;
         const y = (-proj.y * 0.5 + 0.5) * H;
@@ -722,10 +785,28 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
   function frame(ts) {
     if (!running) return;
     raf = requestAnimationFrame(frame);
+    // the terminal covers the room: tick over slowly behind it
+    if (rig.mode !== 'tween' && clock.last && ts - clock.last < 90 && root.classList.contains('os-open')) return;
+    watchPace(ts - clock.last);
     const dt = clock.last ? Math.min(0.05, (ts - clock.last) / 1000) : 0.016;
     clock.last = ts;
     update(dt);
     render();
+  }
+  // Drop the pixel ratio one step at a time if frames keep coming in slow.
+  let paceN = 0;
+  let paceSum = 0;
+  function watchPace(ms) {
+    if (!clock.last || ms > 250 || clock.sinceStart < 2 || root.classList.contains('os-open')) return;
+    paceSum += ms;
+    if (++paceN < 90) return;
+    const avg = paceSum / paceN;
+    paceN = paceSum = 0;
+    const pr = renderer.getPixelRatio();
+    if (avg > 26 && pr > 1) {
+      maxPR = Math.max(1, pr - 0.35);
+      renderer.setPixelRatio(maxPR);
+    }
   }
   function start() {
     if (running || disposed) return;
@@ -755,15 +836,17 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     const r = container.getBoundingClientRect();
     W = Math.max(1, Math.round(r.width || window.innerWidth));
     H = Math.max(1, Math.round(r.height || window.innerHeight));
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPR));
     renderer.setSize(W, H, false);
     canvas.style.width = '100%';
     canvas.style.height = '100%';
     const prevFit = rig.fit;
+    const prevMax = rig.panMax;
     rig.fit = computeFit();
     const ratio = rig.radiusT / prevFit;
-    rig.radiusT = clamp(rig.fit * (isFinite(ratio) ? ratio : 1), rig.fit * 0.4, rig.fit * 1.12);
-    rig.radius = clamp(rig.fit * (rig.radius / prevFit), rig.fit * 0.4, rig.fit * 1.12);
+    rig.radiusT = clamp(rig.fit * (isFinite(ratio) ? ratio : 1), rig.fit * 0.4, rig.maxR);
+    rig.radius = clamp(rig.fit * (rig.radius / prevFit), rig.fit * 0.4, rig.maxR);
+    rig.pan = rig.panT = prevMax === rig.panMax ? rig.panT : rig.panHome;
     if (rig.mode === 'focus' && rig.focusId) focusPose(rig.focusId, rig.pose);
     if (!running) renderOnce();
   }
@@ -786,10 +869,11 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
   function reset({ instant = false } = {}) {
     const wasFocus = !!rig.focusId || rig.mode !== 'overview';
     rig.focusId = null;
-    robot.lookAt(hoverId ? hot.get(hoverId).centerV : null);
+    robot.lookAt(hoverId ? thing(hoverId).centerV : null);
     rig.yaw = rig.yawT = 0;
     rig.pitch = rig.pitchT = REST_PITCH;
     rig.radius = rig.radiusT = rig.fit;
+    rig.pan = rig.panT = rig.panHome;
     if (!wasFocus) return Promise.resolve();
     const to = overviewPose({ pos: new THREE.Vector3(), target: new THREE.Vector3() }, reducedMotion ? 0 : 1);
     wake();
@@ -803,10 +887,81 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     neonOn = !!on;
     wake();
   }
-  function knockFan() {
-    anim.fan.wobbleV += reducedMotion ? 1.2 : 3.2;
-    if (anim.fan.wobble === 0) anim.fan.wobble = 0.0001;
+  function setLamp(on) {
+    if (lampOn === !!on) return;
+    lampOn = !!on;
+    if (hoverId === 'lamp') labelIn.textContent = propText.lamp();
+    onProp('lamp', lampOn ? 'on' : 'off');
+    if (!lampOn) say('Who turned the lamp off?', 2600);
     wake();
+  }
+
+  // The fan falls toward the viewer; pod-01 walks over and stands it back up.
+  const DOWN = 1.5;
+  const FAN_HEAD = new THREE.Vector3(-0.97, 0.15, -0.48);
+  const FAN_HELP = new THREE.Vector3(-0.48, 0, -0.05);
+  function knockFan() {
+    const fan = anim.fan;
+    if (fan.mode !== 'up') {
+      say('On it. On it.', 1800);
+      return false;
+    }
+    fan.mode = 'falling';
+    fan.tiltV = 0.9;
+    if (hoverId === 'fan') labelIn.textContent = propText.fan();
+    wake();
+    return true;
+  }
+  function fanLanded() {
+    onProp('fan', 'down');
+    say('Incident. Fan down. On my way.', 2800);
+    robot.lookAt(FAN_HEAD);
+    if (reducedMotion) setTimeout(() => !disposed && liftFan(), 1800);
+    else robot.goTo(FAN_HELP, () => liftFan());
+  }
+  function liftFan() {
+    anim.fan.mode = 'lifting';
+    wake();
+  }
+  function stepFan(fan, dt, t) {
+    const up = fan.mode === 'up';
+    if (!reducedMotion) {
+      fan.spin += ((up ? 11 : 0) - fan.spin) * Math.min(1, dt * (up ? 1.2 : 2.5));
+      fan.blades.rotation.z -= dt * fan.spin;
+      const yaw = up ? Math.sin(t * 0.45) * 0.55 : 0;
+      fan.head.rotation.y += (yaw - fan.head.rotation.y) * Math.min(1, dt * 5);
+    }
+    if (up) return;
+    if (fan.mode === 'falling') {
+      if (reducedMotion) fan.tilt = DOWN;
+      else {
+        fan.tiltV += 9 * Math.sin(fan.tilt + 0.12) * dt;
+        fan.tilt += fan.tiltV * dt;
+      }
+      if (fan.tilt >= DOWN) {
+        fan.tilt = DOWN;
+        if (!reducedMotion && fan.tiltV > 1.6) fan.tiltV *= -0.24; // one small bounce
+        else {
+          fan.tiltV = 0;
+          fan.mode = 'down';
+          fanLanded();
+        }
+      }
+    } else if (fan.mode === 'lifting') {
+      fan.tilt = reducedMotion ? 0 : Math.max(0, fan.tilt - dt * (0.5 + 1.6 * Math.sin((Math.PI * fan.tilt) / DOWN)));
+      if (fan.tilt <= 0) {
+        fan.mode = 'up';
+        if (hoverId === 'fan') labelIn.textContent = propText.fan();
+        onProp('fan', 'up');
+        say('Fan upright. Incident closed.', 2800);
+        robot.lookAt(hoverId ? thing(hoverId).centerV : null);
+      }
+    }
+    fan.pivot.rotation.x = fan.tilt;
+  }
+  function actProp(id) {
+    if (id === 'lamp') setLamp(!lampOn);
+    else if (id === 'fan') knockFan();
   }
   function pause() {
     manualPause = true;
@@ -856,6 +1011,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
 
   resize();
   rig.radius = rig.radiusT = rig.fit;
+  rig.pan = rig.panT = rig.panHome;
   overviewPose(rig.pose, 0);
   renderOnce();
   syncRunning();

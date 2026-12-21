@@ -19,6 +19,8 @@ export function buildScene({ data, glowTex, poolTex }) {
   const glows = []; // { obj, base, kind }
   const textures = [];
   const hot = new Map();
+  const props = new Map(); // clickable dressing (lamp, fan): no panel, just a reaction
+  const propHits = [];
   const anim = {};
   const hitMat = new THREE.MeshBasicMaterial({ visible: false });
 
@@ -27,7 +29,7 @@ export function buildScene({ data, glowTex, poolTex }) {
     const lines = sk.buildLines();
     if (lines) {
       parent.add(lines);
-      if (id) hot.get(id).mats.push(lines.material);
+      if (id) (hot.get(id) || props.get(id)).mats.push(lines.material);
       else staticMats.push(lines.material);
     }
     if (fills === 'static') {
@@ -50,6 +52,17 @@ export function buildScene({ data, glowTex, poolTex }) {
     m.userData.id = id;
     hitGroup.add(m);
     if (hot.has(id)) hot.get(id).hits.push(m);
+    return m;
+  }
+  function prop(id, anchor, center) {
+    props.set(id, { id, mats: [], anchor, center, tint: 0 });
+  }
+  function propHit(id, center, size, parent = root) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(size[0], size[1], size[2]), hitMat);
+    m.position.set(center[0], center[1], center[2]);
+    m.userData.prop = id;
+    parent.add(m);
+    propHits.push(m);
     return m;
   }
   function tex(api) {
@@ -247,7 +260,7 @@ export function buildScene({ data, glowTex, poolTex }) {
     sk.line([0.13, 0.012, -0.12], [0.16, 0.012, 0.1], 'accentFine');
     sk.pop();
     // cables: lamp to outlet, monitor down
-    sk.curve([[-0.62, DY + 0.01, -2.3], [-0.7, DY, -2.44], [-0.86, 0.5, -2.47], [-0.92, 0.05, -2.47], [-1.0, 0.02, -2.47], [-1.04, 0.26, -2.495]], { style: 'fine', a: 0.6 });
+    sk.curve([[-0.72, DY + 0.01, -2.3], [-0.78, DY, -2.44], [-0.86, 0.5, -2.47], [-0.92, 0.05, -2.47], [-1.0, 0.02, -2.47], [-1.04, 0.26, -2.495]], { style: 'fine', a: 0.6 });
     sk.curve([[0.05, DY + 0.1, -2.29], [0.12, DY, -2.42], [0.2, 0.4, -2.46], [0.18, 0.02, -2.42], [0.6, 0.02, -2.4]], { style: 'fine', a: 0.45 });
     addSketch(sk);
   }
@@ -296,17 +309,18 @@ export function buildScene({ data, glowTex, poolTex }) {
     addSketch(sk);
   }
 
-  // ================================================================== LAMP (dressing, warm light)
+  // ================================================================== LAMP (clickable, warm light)
   {
     const sk = new Sketch('lamp');
-    const base = [-0.62, DY, -2.22];
-    const elbow = [-0.66, DY + 0.4, -2.32];
-    const head = [-0.44, DY + 0.53, -2.06];
-    const aim = [-0.25, DY, -1.86];
-    sk.cyl(0.08, 0.085, 0.022, { pos: base, s: 'primary' });
-    for (const o of [-0.012, 0.012]) {
-      sk.line([base[0] + o, base[1] + 0.02, base[2]], [elbow[0] + o, elbow[1], elbow[2]], 'primary');
-      sk.line([elbow[0] + o, elbow[1], elbow[2]], [head[0] + o, head[1], head[2]], 'primary');
+    const base = [-0.72, DY, -2.2];
+    const elbow = [-0.79, DY + 0.54, -2.32];
+    const head = [-0.49, DY + 0.72, -2.02];
+    const aim = [-0.27, DY, -1.8];
+    prop('lamp', [-0.6, DY + 0.86, -2.05], [-0.6, DY + 0.45, -2.1]);
+    sk.cyl(0.105, 0.112, 0.03, { pos: base, s: 'heavy' });
+    for (const o of [-0.016, 0.016]) {
+      sk.line([base[0] + o, base[1] + 0.03, base[2]], [elbow[0] + o, elbow[1], elbow[2]], 'heavy');
+      sk.line([elbow[0] + o, elbow[1], elbow[2]], [head[0] + o, head[1], head[2]], 'heavy');
     }
     // spring
     const sp = [];
@@ -315,34 +329,38 @@ export function buildScene({ data, glowTex, poolTex }) {
       sp.push([lerp(base[0], elbow[0], 0.2 + t * 0.5) + (i % 2 ? 0.02 : -0.0), lerp(base[1], elbow[1], 0.2 + t * 0.5), lerp(base[2], elbow[2], 0.2 + t * 0.5) + 0.02]);
     }
     sk.exact(sp, { style: 'fine', a: 0.6 });
-    sk.circle(0.018, 'secondary', { cx: elbow[0], cy: elbow[1], z: elbow[2] + 0.01, seg: 12 });
+    sk.circle(0.026, 'primary', { cx: elbow[0], cy: elbow[1], z: elbow[2] + 0.01, seg: 14 });
     const d = [aim[0] - head[0], aim[1] - head[1], aim[2] - head[2]];
     sk.pushAlong(head, d);
-    sk.cyl(0.13, 0.035, 0.17, { s: 'heavy', fill: 'obj' });
+    sk.cyl(0.175, 0.05, 0.22, { s: 'heavy', fill: 'obj' });
     sk.pop();
-    addSketch(sk);
+    addSketch(sk, { id: 'lamp' });
+    propHit('lamp', [-0.62, DY + 0.42, -2.1], [0.5, 0.86, 0.5]);
     const dl = Math.hypot(...d);
-    const mouth = [head[0] + (d[0] / dl) * 0.16, head[1] + (d[1] / dl) * 0.16, head[2] + (d[2] / dl) * 0.16];
-    anim.lampBulb = glow(HEX.accent, 0.5, mouth, { opacity: 0.95, kind: 'lamp' });
-    glow('#fff1cc', 0.12, mouth, { opacity: 1, kind: 'lamp' });
-    pool(HEX.accent, 1.6, 1.1, [-0.28, DY + 0.002, -1.98], [-PI / 2, 0, 0], 0.62);
-    pool(HEX.accent, 2.4, 1.9, [-0.4, 1.05, ROOM.z0 + 0.006], [0, 0, 0], 0.2);
-    pool(HEX.accent, 4.8, 3.4, [-0.15, 0.003, -1.45], [-PI / 2, 0, 0], 0.11);
+    const mouth = [head[0] + (d[0] / dl) * 0.21, head[1] + (d[1] / dl) * 0.21, head[2] + (d[2] / dl) * 0.21];
+    anim.lampBulb = glow(HEX.accent, 0.72, mouth, { opacity: 0.95, kind: 'lamp' });
+    glow('#fff1cc', 0.17, mouth, { opacity: 1, kind: 'lamp' });
+    pool(HEX.accent, 1.7, 1.2, [-0.28, DY + 0.002, -1.95], [-PI / 2, 0, 0], 0.66);
+    pool(HEX.accent, 2.8, 2.2, [-0.5, 1.15, ROOM.z0 + 0.006], [0, 0, 0], 0.24);
+    pool(HEX.accent, 5.2, 3.6, [-0.25, 0.003, -1.4], [-PI / 2, 0, 0], 0.13);
   }
 
-  // ================================================================== FAN (dressing, knockable)
+  // ================================================================== FAN (clickable: it falls over, pod-01 picks it up)
   {
     const fan = new THREE.Group();
-    fan.position.set(-1.5, 0, -1.55);
+    fan.position.set(-1.46, 0, -1.5);
     fan.rotation.y = 0.45;
+    fan.scale.setScalar(1.26);
+    prop('fan', [-1.46, 1.5, -1.5], [-1.46, 0.9, -1.5]);
     root.add(fan);
     const pivot = new THREE.Group(); // wobble pivot at base
     fan.add(pivot);
     const sb = new Sketch('fan-base');
     sb.cyl(0.16, 0.17, 0.035, { s: 'primary' });
-    sb.cyl(0.018, 0.018, 0.82, { pos: [0, 0.035, 0], s: 'secondary', top: false, bottom: false });
+    sb.cyl(0.02, 0.02, 0.82, { pos: [0, 0.035, 0], s: 'primary', top: false, bottom: false });
     sb.cyl(0.026, 0.026, 0.12, { pos: [0, 0.6, 0], s: 'fine', top: false });
-    addSketch(sb, { parent: pivot, fills: 'own' });
+    addSketch(sb, { id: 'fan', parent: pivot, fills: 'own' });
+    propHit('fan', [0, 0.57, 0], [0.5, 1.16, 0.4], pivot);
     const head = new THREE.Group();
     head.position.set(0, 0.9, 0);
     pivot.add(head);
@@ -350,7 +368,7 @@ export function buildScene({ data, glowTex, poolTex }) {
     sh.box(0.1, 0.1, 0.12, { pos: [0, 0, -0.08], s: 'secondary' });
     // cage
     sh.push([0, 0, 0.02]);
-    sh.circle(0.22, 'primary', { seg: 40 });
+    sh.circle(0.22, 'heavy', { seg: 40 });
     sh.circle(0.22, 'fine', { seg: 40, z: -0.06 });
     sh.circle(0.05, 'secondary', { seg: 16, z: 0.012 });
     for (let i = 0; i < 16; i++) {
@@ -358,7 +376,7 @@ export function buildScene({ data, glowTex, poolTex }) {
       sh.exact([[Math.cos(a) * 0.05, Math.sin(a) * 0.05, 0.012], [Math.cos(a) * 0.22, Math.sin(a) * 0.22, 0]], { style: 'fine', a: 0.35 });
     }
     sh.pop();
-    addSketch(sh, { parent: head, fills: 'own' });
+    addSketch(sh, { id: 'fan', parent: head, fills: 'own' });
     const blades = new THREE.Group();
     blades.position.set(0, 0, 0.0);
     head.add(blades);
@@ -370,8 +388,8 @@ export function buildScene({ data, glowTex, poolTex }) {
       sbl.fillShape([[0.03, 0.012], [0.12, 0.06], [0.19, 0.03], [0.18, -0.03], [0.1, -0.03], [0.03, -0.012]], 'objLight');
       sbl.pop();
     }
-    addSketch(sbl, { parent: blades, fills: 'own' });
-    anim.fan = { group: fan, pivot, head, blades, wobble: 0, wobbleV: 0, spin: 0 };
+    addSketch(sbl, { id: 'fan', parent: blades, fills: 'own' });
+    anim.fan = { group: fan, pivot, head, blades, spin: 11, mode: 'up', tilt: 0, tiltV: 0 };
   }
 
   // ================================================================== NEON + MAP  (about)
@@ -1045,6 +1063,7 @@ export function buildScene({ data, glowTex, poolTex }) {
   {
     const [pos, rot] = LEFT(-1.55, 1.82, 0.006);
     const api = tex(TX.windowTexture());
+    anim.window = api;
     const W = 0.9;
     const H = 1.0;
     const g = new THREE.Group();
@@ -1110,7 +1129,7 @@ export function buildScene({ data, glowTex, poolTex }) {
     root.add(mesh);
   }
 
-  return { root, hitGroup, hot, staticMats, allPlanes, glows, textures, anim };
+  return { root, hitGroup, hot, props, propHits, staticMats, allPlanes, glows, textures, anim };
 }
 
 function lerp(a, b, t) {

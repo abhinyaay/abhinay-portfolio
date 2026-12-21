@@ -149,7 +149,7 @@ export const projects = [
       'Developed a FastAPI backend exposing REST endpoints for PDF upload and Q&A, with a React (Vite) frontend for document upload, listing, and chat.',
     ],
     pipeline: ['PDF', 'PyMuPDF', 'LangChain chunks', 'Sentence Transformers', 'ChromaDB', 'Answer'],
-    demo: { video: './demos/intellidocs.mp4', poster: './demos/intellidocs.jpg', caption: 'Asking four documents a question, and watching it refuse the fifth' },
+    demo: { video: './demos/intellidocs.mp4', poster: './demos/intellidocs.webp', caption: 'Asking four documents a question, and watching it refuse the fifth' },
   },
 ];
 
@@ -166,7 +166,7 @@ export const lab = {
       repo: 'https://github.com/abhinyaay/opsmesh-multi-agent',
       text: 'Five specialised agents split one support email: one reads it, one looks up the records, one decides what the business allows, one drafts, one waits for a person. Least privilege is enforced by the systems layer: no agent in the mesh can move a penny.',
       stack: ['Python', 'FastAPI', 'WebSockets', 'Pydantic', 'Claude API', 'Docker'],
-      demo: { video: './demos/opsmesh.mp4', poster: './demos/opsmesh.jpg', caption: 'One support email moving through five agents, live' },
+      demo: { video: './demos/opsmesh.mp4', poster: './demos/opsmesh.webp', caption: 'One support email moving through five agents, live' },
     },
     {
       id: 'sitewise',
@@ -175,7 +175,7 @@ export const lab = {
       repo: 'https://github.com/abhinyaay/sitewise-chatbot',
       text: "A support chatbot trained on a company's own site and docs. Crawls, chunks and embeds the content, then answers from it, and escalates to a human when the question is off-topic or the source genuinely does not answer it, rather than inventing a policy.",
       stack: ['Next.js', 'TypeScript', 'Claude API', 'pgvector', 'Postgres', 'Docker'],
-      demo: { video: './demos/sitewise.mp4', poster: './demos/sitewise.jpg', caption: 'Two answers from the site, then an honest handoff' },
+      demo: { video: './demos/sitewise.mp4', poster: './demos/sitewise.webp', caption: 'Two answers from the site, then an honest handoff' },
     },
     {
       id: 'prospector',
@@ -184,7 +184,7 @@ export const lab = {
       repo: 'https://github.com/abhinyaay/prospector-agent',
       text: "Reads a prospect's website with a real browser, pulls out facts with the quote and URL attached, then drafts outreach, and refuses to queue a draft containing a number or a name the research does not support. It has no send route at all, by design.",
       stack: ['Python', 'Playwright', 'Claude API', 'FastAPI', 'HubSpot', 'Docker'],
-      demo: { video: './demos/prospector.mp4', poster: './demos/prospector.jpg', caption: 'A clean run, then the same run with a fabricated claim injected' },
+      demo: { video: './demos/prospector.mp4', poster: './demos/prospector.webp', caption: 'A clean run, then the same run with a fabricated claim injected' },
     },
     {
       id: 'n8nhub',
@@ -193,7 +193,7 @@ export const lab = {
       repo: 'https://github.com/abhinyaay/n8n-automation-hub',
       text: 'One n8n workflow moving records between five systems with an LLM making the routing call in the middle: webhooks in, enrichment, classification, CRM and spreadsheet out, with retries and a dead-letter path for the ones that fail.',
       stack: ['n8n', 'Claude API', 'Webhooks', 'Google Sheets', 'HubSpot', 'Docker'],
-      demo: { video: './demos/n8nhub.mp4', poster: './demos/n8nhub.jpg', caption: 'Six records through five systems, then the payment provider goes down' },
+      demo: { video: './demos/n8nhub.mp4', poster: './demos/n8nhub.webp', caption: 'Six records through five systems, then the payment provider goes down' },
     },
   ],
 };

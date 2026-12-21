@@ -116,6 +116,7 @@ export function createRobot({ glowTex, reducedMotion = false, label = '01' }) {
     talk: 0,
     walkPhase: 0,
     still: false,
+    errand: null, // { v, done, speed }: walk there, then call done()
   };
   const _v = new THREE.Vector3();
 
@@ -155,6 +156,10 @@ export function createRobot({ glowTex, reducedMotion = false, label = '01' }) {
     // wander
     const moving = !reducedMotion && !st.still;
     if (moving) {
+      if (st.errand && st.target !== st.errand.v) {
+        st.target = st.errand.v;
+        st.mode = 'walk';
+      }
       if (st.mode === 'idle') {
         st.timer -= dt;
         if (st.timer <= 0) {
@@ -172,7 +177,7 @@ export function createRobot({ glowTex, reducedMotion = false, label = '01' }) {
         const diff = wrapA(want - st.heading);
         st.heading += diff * Math.min(1, dt * 4);
         if (Math.abs(diff) < 0.5) {
-          const sp = Math.min(0.28, d * 1.5) * dt;
+          const sp = Math.min(st.errand ? st.errand.speed : 0.28, d * 1.5 + 0.02) * dt;
           group.position.x += Math.sin(st.heading) * sp;
           group.position.z += Math.cos(st.heading) * sp;
           st.walkPhase += dt * 14;
@@ -180,6 +185,12 @@ export function createRobot({ glowTex, reducedMotion = false, label = '01' }) {
         if (d < 0.04) {
           st.mode = 'idle';
           st.timer = 4 + Math.random() * 7;
+          if (st.errand) {
+            const { done } = st.errand;
+            st.errand = null;
+            st.target = null;
+            done && done();
+          }
         }
       }
     }
@@ -222,6 +233,9 @@ export function createRobot({ glowTex, reducedMotion = false, label = '01' }) {
     update,
     lookAt(v) {
       st.look = v ? v.clone() : null;
+    },
+    goTo(v, done, speed = 0.95) {
+      st.errand = { v: v.clone(), done, speed };
     },
     talk(sec) {
       st.talk = sec;

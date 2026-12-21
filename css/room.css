@@ -118,3 +118,10 @@
 @media (prefers-reduced-motion: reduce) {
   .room-label-in, .room-label-in::after, .room-bubble { transition: none; }
 }
+
+/* the hint line speaks the input you have */
+.hint-touch { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .hint-mouse { display: none; }
+  .hint-touch { display: inline; }
+}

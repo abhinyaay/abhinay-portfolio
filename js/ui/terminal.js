@@ -158,7 +158,7 @@ export function createTerminal(ctx, mount) {
   let hi = hist.length;
   let draft = '';
   let running = null; // { cancelled }
-  const state = { lights: true, neon: true, fanDown: false };
+  const state = { lamp: true, lights: true, neon: true, fanDown: false };
 
   const prompt = () => `${USER}@${HOST}:~${cwd ? `/${cwd}` : ''}$`;
   const setPrompt = () => { promptEl.textContent = prompt(); };
@@ -269,6 +269,7 @@ export function createTerminal(ctx, mount) {
         const r = room();
         if (!r) return roomAsleep(t);
         let next;
+        if (key === 'lamp' && typeof r.lampOn === 'boolean') state.lamp = r.lampOn; // it can be clicked too
         if (!args[0]) next = !state[key];
         else if (args[0] === words[0]) next = true;
         else if (args[0] === words[1]) next = false;
@@ -300,7 +301,7 @@ export function createTerminal(ctx, mount) {
           ['the lab', ['lab', 'opsmesh', 'sitewise', 'prospector', 'n8n', 'play']],
           ['files', ['ls', 'cd', 'cat', 'pwd', 'open']],
           ['on call', ['docker ps', 'kubectl get pods', 'systemctl status', 'journalctl', 'tail -f logs', 'uptime', 'ping']],
-          ['the room', ['lights', 'neon', 'fan', 'pod-01', 'sound', 'page', 'room']],
+          ['the room', ['lamp', 'lights', 'neon', 'fan', 'pod-01', 'sound', 'page', 'room']],
           ['shell', ['date', 'neofetch', 'uname', 'history', 'echo', 'theme', 'clear', 'exit', 'sudo', 'github', 'linkedin']],
         ];
         let h = '<div class="term-help">';
@@ -719,6 +720,7 @@ export function createTerminal(ctx, mount) {
         t.html(`<div class="term-fetch"><pre class="t-art" aria-hidden="true">${esc(ART.join('\n'))}</pre><div class="t-info">${lines.map((l) => `<p>${l || '&nbsp;'}</p>`).join('')}</div></div>`);
       },
     },
+    lamp: toggleCmd('lamp', 'lamp', ['on', 'off'], (on) => (on ? 'lamp on. back to work.' : 'lamp off. pod-01 noticed.'), (r, on) => r.setLamp && r.setLamp(on)),
     lights: toggleCmd('lights', 'lights', ['on', 'off'], (on) => (on ? 'lights on. pod-01 approves.' : 'lights off. just the lamp and the screens now.'), (r, on) => r.setLights && r.setLights(on)),
     neon: toggleCmd('neon', 'neon', ['on', 'off'], (on) => (on ? 'neon on. there he is.' : 'neon off. the sign was the best part.'), (r, on) => r.setNeon && r.setNeon(on)),
     fan: {

@@ -122,6 +122,26 @@ export function createSound() {
         o.stop(t + i * 0.06 + 0.25);
       });
     },
+    thud(t) {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(130, t);
+      o.frequency.exponentialRampToValueAtTime(42, t + 0.16);
+      env(g, t, 0.16, 0.003, 0.22);
+      o.connect(g).connect(master);
+      o.start(t);
+      o.stop(t + 0.32);
+      const n = noise();
+      const f = ctx.createBiquadFilter();
+      f.type = 'bandpass';
+      f.frequency.value = 900;
+      const ng = ctx.createGain();
+      env(ng, t, 0.06, 0.002, 0.12);
+      n.connect(f).connect(ng).connect(master);
+      n.start(t, Math.random());
+      n.stop(t + 0.2);
+    },
     error(t) {
       const o = ctx.createOscillator();
       const g = ctx.createGain();

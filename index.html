@@ -16,15 +16,26 @@
   <meta property="og:locale" content="en_IN" />
   <meta property="og:title" content="Abhinay Kumar · I keep systems up. Now I build them end to end." />
   <meta property="og:description" content="A pencil-drawn workshop at night. Every object is a door: production support, Orbit Learn, IntelliDocs, a lab of AI agents with clips of them running, and a real terminal. Full-Stack &amp; Cloud Engineer in Pune, India." />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:url" content="https://abhinay-portfolio-beryl.vercel.app/" />
+  <meta property="og:image" content="https://abhinay-portfolio-beryl.vercel.app/assets/share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A pencil-drawn workshop at night: a desk with a lit lamp, a fan, a wall of monitors and a red neon sign that says Abhinay" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://abhinay-portfolio-beryl.vercel.app/assets/share.jpg" />
   <meta name="twitter:title" content="Abhinay Kumar · Full-Stack &amp; Cloud Engineer" />
   <meta name="twitter:description" content="I keep systems up. Now I build them end to end. Application Support Engineer turned full-stack and cloud builder, Pune, India." />
+  <link rel="canonical" href="https://abhinay-portfolio-beryl.vercel.app/" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="./site.webmanifest" />
   <link rel="me" href="https://github.com/abhinyaay" />
   <link rel="me" href="https://www.linkedin.com/in/abhinyaay" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Abhinay Kumar","jobTitle":"Full-Stack & Cloud Engineer","description":"Computer Science graduate and PG-DAC trainee with 1.5 years of experience as an Application Support Engineer, now focused on full-stack development, cloud infrastructure, and AI-integrated applications. Builds end-to-end systems across Java/Spring Boot, Python, and React, with hands-on Linux automation, shell scripting, and deployment via Docker, Kubernetes, Jenkins, and AWS.","email":"mailto:abhinyaay@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Pune","addressRegion":"Maharashtra","addressCountry":"IN"},"sameAs":["https://github.com/abhinyaay","https://www.linkedin.com/in/abhinyaay"],"alumniOf":[{"@type":"EducationalOrganization","name":"C-DAC Advanced Computing Training School (ACTS)","address":{"@type":"PostalAddress","addressLocality":"Pune","addressCountry":"IN"}},{"@type":"EducationalOrganization","name":"Faculty of Engineering and Technology, Agra College","address":{"@type":"PostalAddress","addressLocality":"Agra","addressCountry":"IN"}}],"knowsAbout":["Java","Spring Boot","Python","FastAPI","React","ASP.NET Core","Docker","Kubernetes","Jenkins","AWS","Linux","Shell Scripting","LangChain","Retrieval-Augmented Generation","Claude API","AI agents","Playwright","n8n","pgvector"]}</script>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- The import map has to come before any module or modulepreload. -->
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
   <!-- Boot: pick room (3D) vs page mode before first paint. Behaviour lives in js/app.js. -->
   <script>
     (function () {
@@ -37,6 +48,17 @@
       else if (stored === '3d') m = '3d';
       if (/[?&]page(=|&|$)/.test(location.search)) m = 'page';
       d.classList.add('mode-' + m);
+      // Room mode: fetch the 3D modules now instead of discovering them one import at a time.
+      if (m === '3d') {
+        var cdn = 'https://cdn.jsdelivr.net/npm/three@0.169.0/';
+        ['./js/room.js', './js/room/build.js', './js/room/sketch.js', './js/room/textures.js', './js/room/robot.js',
+          cdn + 'build/three.module.min.js', cdn + 'examples/jsm/utils/BufferGeometryUtils.js', cdn + 'examples/jsm/lines/LineSegments2.js',
+          cdn + 'examples/jsm/lines/LineSegmentsGeometry.js', cdn + 'examples/jsm/lines/LineMaterial.js'].forEach(function (u) {
+          var l = document.createElement('link');
+          l.rel = 'modulepreload'; l.href = u;
+          document.head.appendChild(l);
+        });
+      }
       // Safety net: if the app never signals ready, fall back to the readable page.
       setTimeout(function () {
         if (d.classList.contains('mode-3d') && !d.classList.contains('is-ready')) {
@@ -46,13 +68,19 @@
     })();
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" />
   <link rel="stylesheet" href="./css/site.css" />
   <link rel="stylesheet" href="./css/room.css" />
   <link rel="stylesheet" href="./css/ui.css" />
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+  <link rel="modulepreload" href="./js/data.js" />
+  <link rel="modulepreload" href="./js/ui/util.js" />
+  <link rel="modulepreload" href="./js/ui/sound.js" />
+  <link rel="modulepreload" href="./js/ui/toast.js" />
+  <link rel="modulepreload" href="./js/ui/panel.js" />
+  <link rel="modulepreload" href="./js/ui/palette.js" />
+  <link rel="modulepreload" href="./js/ui/os.js" />
+  <link rel="modulepreload" href="./js/ui/terminal.js" />
+  <link rel="modulepreload" href="./js/ui/demos.js" />
   <script type="module" src="./js/app.js"></script>
 </head>
 <body>
@@ -75,7 +103,7 @@
       </div>
     </div>
     <div class="chrome-bottom">
-      <p id="hud-hint" class="hud-hint">DRAG TO LOOK AROUND · SCROLL TO ZOOM · TAB TO WALK THE ROOM</p>
+      <p id="hud-hint" class="hud-hint"><span class="hint-mouse">DRAG TO LOOK AROUND · SCROLL TO ZOOM · TAB TO WALK THE ROOM</span><span class="hint-touch">SWIPE · PINCH · TAP ANYTHING</span></p>
       <p class="hud-clocks" aria-live="off">PUNE <b id="clock-local">--:--</b> · UTC <b id="clock-utc">--:--</b></p>
       <nav class="hud-links" aria-label="Elsewhere">
         <a href="https://github.com/abhinyaay" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
@@ -249,7 +277,7 @@
   <div class="sec-body sec-body--intellidocs">
 <p class="proj-meta-line"><span>AI-Powered Multi-PDF Question Answering System</span><span>2 months</span></p>
 <p class="lede">Upload a pile of PDFs, ask a question in plain English, get an answer drawn only from what you uploaded.</p>
-<figure class="demo" data-demo="intellidocs"><div class="demo-frame"><video muted loop playsinline preload="none" width="1280" height="800" poster="./demos/intellidocs.jpg" aria-label="Asking four documents a question, and watching it refuse the fifth"><source src="./demos/intellidocs.mp4" type="video/mp4"></video><span class="demo-badge" aria-hidden="true">▶</span></div><figcaption>Asking four documents a question, and watching it refuse the fifth</figcaption></figure>
+<figure class="demo" data-demo="intellidocs"><div class="demo-frame"><video muted loop playsinline preload="none" width="1280" height="800" poster="./demos/intellidocs.webp" aria-label="Asking four documents a question, and watching it refuse the fifth"><source src="./demos/intellidocs.mp4" type="video/mp4"></video><span class="demo-badge" aria-hidden="true">▶</span></div><figcaption>Asking four documents a question, and watching it refuse the fifth</figcaption></figure>
 <h3 class="sb-h">The RAG pipeline</h3>
 <figure class="pipe-fig"><ol class="pipeline"><li class="pipe pipe--in"><span class="pipe-n">01</span><span class="pipe-name">PDF</span><span class="pipe-note">Your uploads, several at once</span></li><li class="pipe"><span class="pipe-n">02</span><span class="pipe-name">PyMuPDF</span><span class="pipe-note">Pull the text out</span></li><li class="pipe"><span class="pipe-n">03</span><span class="pipe-name">LangChain chunks</span><span class="pipe-note">Split it into chunks</span></li><li class="pipe"><span class="pipe-n">04</span><span class="pipe-name">Sentence Transformers</span><span class="pipe-note">Turn chunks into embeddings</span></li><li class="pipe"><span class="pipe-n">05</span><span class="pipe-name">ChromaDB</span><span class="pipe-note">Store them, query them</span></li><li class="pipe pipe--out"><span class="pipe-n">06</span><span class="pipe-name">Answer</span><span class="pipe-note">From the uploaded content only</span></li></ol><figcaption>A question goes in at the end of the line; the answer is drawn only from the chunks ChromaDB hands back.</figcaption></figure>
 <h3 class="sb-h">How it was built</h3>
@@ -265,22 +293,22 @@
   <div class="sec-body sec-body--lab">
 <p class="lede lede--sm">Agents that do the boring work, and know when to stop and hand it to a person. Each one has a clip of it actually running.</p>
 <ul class="labs"><li class="lab" id="lab-opsmesh">
-  <figure class="demo" data-demo="opsmesh"><div class="demo-frame"><video muted loop playsinline preload="none" width="1280" height="800" poster="./demos/opsmesh.jpg" aria-label="One support email moving through five agents, live"><source src="./demos/opsmesh.mp4" type="video/mp4"></video><span class="demo-badge" aria-hidden="true">▶</span></div><figcaption>One support email moving through five agents, live</figcaption></figure>
+  <figure class="demo" data-demo="opsmesh"><div class="demo-frame"><video muted loop playsinline preload="none" width="1280" height="800" poster="./demos/opsmesh.webp" aria-label="One support email moving through five agents, live"><source src="./demos/opsmesh.mp4" type="video/mp4"></video><span class="demo-badge" aria-hidden="true">▶</span></div><figcaption>One support email moving through five agents, live</figcaption></figure>
   <div class="lab-head"><h3 class="lab-name">OpsMesh</h3><p class="lab-tag">Multi-Agent</p></div>
   <p class="lab-text">Five specialised agents split one support email: one reads it, one looks up the records, one decides what the business allows, one drafts, one waits for a person. Least privilege is enforced by the systems layer: no agent in the mesh can move a penny.</p>
   <div class="lab-foot"><ul class="stack"><li>Python</li><li>FastAPI</li><li>WebSockets</li><li>Pydantic</li><li>Claude API</li><li>Docker</li></ul><a class="btn btn--sm" href="https://github.com/abhinyaay/opsmesh-multi-agent" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>Repo</span><span class="sr-only"> for OpsMesh</span><span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
 </li><li class="lab" id="lab-sitewise">
-  <figure class="demo" data-demo="sitewise"><div class="demo-frame"><video muted loop playsinline preload="none" width="1280" height="800" poster="./demos/sitewise.jpg" aria-label="Two answers from the site, then an honest handoff"><source src="./demos/sitewise.mp4" type="video/mp4"></video><span class="demo-badge" aria-hidden="true">▶</span></div><figcaption>Two answers from the site, then an honest handoff</figcaption></figure>
+  <figure class="demo" data-demo="sitewise"><div class="demo-frame"><video muted loop playsinline preload="none" width="1280" height="800" poster="./demos/sitewise.webp" aria-label="Two answers from the site, then an honest handoff"><source src="./demos/sitewise.mp4" type="video/mp4"></video><span class="demo-badge" aria-hidden="true">▶</span></div><figcaption>Two answers from the site, then an honest handoff</figcaption></figure>
   <div class="lab-head"><h3 class="lab-name">Sitewise</h3><p class="lab-tag">AI / Support</p></div>
   <p class="lab-text">A support chatbot trained on a company's own site and docs. Crawls, chunks and embeds the content, then answers from it, and escalates to a human when the question is off-topic or the source genuinely does not answer it, rather than inventing a policy.</p>
   <div class="lab-foot"><ul class="stack"><li>Next.js</li><li>TypeScript</li><li>Claude API</li><li>pgvector</li><li>Postgres</li><li>Docker</li></ul><a class="btn btn--sm" href="https://github.com/abhinyaay/sitewise-chatbot" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>Repo</span><span class="sr-only"> for Sitewise</span><span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
 </li><li class="lab" id="lab-prospector">
-  <figure class="demo" data-demo="prospector"><div class="demo-frame"><video muted loop playsinline preload="none" width="1280" height="800" poster="./demos/prospector.jpg" aria-label="A clean run, then the same run with a fabricated claim injected"><source src="./demos/prospector.mp4" type="video/mp4"></video><span class="demo-badge" aria-hidden="true">▶</span></div><figcaption>A clean run, then the same run with a fabricated claim injected</figcaption></figure>
+  <figure class="demo" data-demo="prospector"><div class="demo-frame"><video muted loop playsinline preload="none" width="1280" height="800" poster="./demos/prospector.webp" aria-label="A clean run, then the same run with a fabricated claim injected"><source src="./demos/prospector.mp4" type="video/mp4"></video><span class="demo-badge" aria-hidden="true">▶</span></div><figcaption>A clean run, then the same run with a fabricated claim injected</figcaption></figure>
   <div class="lab-head"><h3 class="lab-name">Prospector</h3><p class="lab-tag">AI Agent</p></div>
   <p class="lab-text">Reads a prospect's website with a real browser, pulls out facts with the quote and URL attached, then drafts outreach, and refuses to queue a draft containing a number or a name the research does not support. It has no send route at all, by design.</p>
   <div class="lab-foot"><ul class="stack"><li>Python</li><li>Playwright</li><li>Claude API</li><li>FastAPI</li><li>HubSpot</li><li>Docker</li></ul><a class="btn btn--sm" href="https://github.com/abhinyaay/prospector-agent" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>Repo</span><span class="sr-only"> for Prospector</span><span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
 </li><li class="lab" id="lab-n8nhub">
-  <figure class="demo" data-demo="n8nhub"><div class="demo-frame"><video muted loop playsinline preload="none" width="1280" height="800" poster="./demos/n8nhub.jpg" aria-label="Six records through five systems, then the payment provider goes down"><source src="./demos/n8nhub.mp4" type="video/mp4"></video><span class="demo-badge" aria-hidden="true">▶</span></div><figcaption>Six records through five systems, then the payment provider goes down</figcaption></figure>
+  <figure class="demo" data-demo="n8nhub"><div class="demo-frame"><video muted loop playsinline preload="none" width="1280" height="800" poster="./demos/n8nhub.webp" aria-label="Six records through five systems, then the payment provider goes down"><source src="./demos/n8nhub.mp4" type="video/mp4"></video><span class="demo-badge" aria-hidden="true">▶</span></div><figcaption>Six records through five systems, then the payment provider goes down</figcaption></figure>
   <div class="lab-head"><h3 class="lab-name">Automation Hub</h3><p class="lab-tag">Workflow / Integration</p></div>
   <p class="lab-text">One n8n workflow moving records between five systems with an LLM making the routing call in the middle: webhooks in, enrichment, classification, CRM and spreadsheet out, with retries and a dead-letter path for the ones that fail.</p>
   <div class="lab-foot"><ul class="stack"><li>n8n</li><li>Claude API</li><li>Webhooks</li><li>Google Sheets</li><li>HubSpot</li><li>Docker</li></ul><a class="btn btn--sm" href="https://github.com/abhinyaay/n8n-automation-hub" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>Repo</span><span class="sr-only"> for Automation Hub</span><span class="ext-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
