@@ -3,8 +3,10 @@
 A pencil-drawn room at night, built with three.js. Every object in the room opens a
 section: the neon sign, the server rack, the TV, the monitor wall in the lab, the
 whiteboard, the desk phone. There's also a "Read as a page" mode, a ⌘K palette, and a
-small terminal (try `sudo hire abhinay`). The desk lamp switches on and off, the fan can
-be knocked over (pod-01 picks it up), and the sky in the window follows the time in Pune.
+small terminal (try `sudo hire abhinay`). The room sketches itself in on arrival. Switch
+the desk lamp off and the skills light up as constellations; the fan blows loose paper
+about and can be knocked over (pod-01 picks it up); the sky in the window follows the
+time in Pune.
 
 Plain static files: no build step, no npm. three.js 0.169.0 loads from jsDelivr via an
 import map.
@@ -27,7 +29,7 @@ editing JavaScript.
 | `js/data.js` | All site copy. Facts come from the résumé (`assets/`), plus newer projects. |
 | `index.html` | Static markup for every section (mirrors `data.js`; edit both). |
 | `css/site.css` | Tokens, page mode, section components, print. |
-| `js/room.js`, `js/room/` | The three.js room: objects, pencil-line engine, textures, robot. |
+| `js/room.js`, `js/room/` | The three.js room: objects, pencil-line engine, textures, robot, night sky and wind. |
 | `js/app.js`, `js/ui/` | Modes, router, side panel, palette, terminal, sound, demo clips. |
 | `css/room.css`, `css/ui.css` | Room labels and overlays. |
 | `demos/` | Silent project clips + WebP posters (made from the `.jpg` originals). `preload="none"`: only posters load with the page. |

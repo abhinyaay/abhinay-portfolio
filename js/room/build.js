@@ -335,10 +335,27 @@ export function buildScene({ data, glowTex, poolTex }) {
     sk.cyl(0.175, 0.05, 0.22, { s: 'heavy', fill: 'obj' });
     sk.pop();
     addSketch(sk, { id: 'lamp' });
-    propHit('lamp', [-0.62, DY + 0.42, -2.1], [0.5, 0.86, 0.5]);
+    propHit('lamp', [-0.7, DY + 0.42, -2.15], [0.4, 0.86, 0.5]);
+    propHit('lamp', [-0.44, DY + 0.62, -1.96], [0.42, 0.4, 0.42]); // the shade, in front of the monitor
     const dl = Math.hypot(...d);
     const mouth = [head[0] + (d[0] / dl) * 0.21, head[1] + (d[1] / dl) * 0.21, head[2] + (d[2] / dl) * 0.21];
     anim.lampBulb = glow(HEX.accent, 0.72, mouth, { opacity: 0.95, kind: 'lamp' });
+    {
+      // the beam: an open cone that fades out before it reaches the desk
+      const len = 0.62;
+      const geo = new THREE.CylinderGeometry(0.42, 0.15, len, 40, 1, true).translate(0, len / 2, 0);
+      const n = geo.attributes.position.count;
+      const col = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) col.fill(geo.attributes.position.getY(i) < len / 2 ? 1 : 0, i * 3, i * 3 + 3);
+      geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      const mat = new THREE.MeshBasicMaterial({ color: '#ffd27a', vertexColors: true, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false, toneMapped: false });
+      const beam = new THREE.Mesh(geo, mat);
+      beam.position.set(...mouth);
+      beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...d).normalize());
+      beam.renderOrder = 4;
+      root.add(beam);
+      glows.push({ obj: beam, base: 0.2, kind: 'lamp' });
+    }
     glow('#fff1cc', 0.17, mouth, { opacity: 1, kind: 'lamp' });
     pool(HEX.accent, 1.7, 1.2, [-0.28, DY + 0.002, -1.95], [-PI / 2, 0, 0], 0.66);
     pool(HEX.accent, 2.8, 2.2, [-0.5, 1.15, ROOM.z0 + 0.006], [0, 0, 0], 0.24);

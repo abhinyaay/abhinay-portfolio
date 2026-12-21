@@ -89,6 +89,8 @@ async function loadRoom() {
       onHover: (id) => { if (id) sound.play('hover'); },
       onProp: (id, what) => sound.play(what === 'down' ? 'thud' : what === 'up' ? 'success' : 'click'),
       reducedMotion: reducedMotion(),
+      // draw the room in, unless the link goes straight to one object
+      intro: (parseHash() || { type: 'home' }).type === 'home',
     });
     if (!room) throw new Error('createRoom returned nothing');
     state.room = room;
@@ -160,6 +162,7 @@ async function setMode(mode, { persist = true } = {}) {
   }
   if (state.mode !== '3d') return;
   callRoom('resume');
+  callRoom('intro');
   const r = parseHash();
   if (r) applyRoute(r, { instant: true });
   else callRoom('reset', { instant: true });
@@ -346,7 +349,7 @@ const palette = createPalette({
     if (!isPage()) items.push({ group: 'Do', label: 'Read as a page', ic: 'page', keys: 'page read text 2d mode accessible', run: () => setMode('page') });
     else if (!state.roomFailed) items.push({ group: 'Do', label: 'Back to the room', ic: 'room', keys: '3d room mode home', run: () => setMode('3d') });
     if (!isPage() && state.room) {
-      items.push({ group: 'Do', label: state.room.lampOn ? 'Switch the lamp off' : 'Switch the lamp on', ic: 'lamp', keys: 'lamp light dark night toggle', run: () => { closeOverlays(); callRoom('toggleLamp'); } });
+      items.push({ group: 'Do', label: state.room.lampOn ? 'Switch the lamp off' : 'Switch the lamp on', ic: 'lamp', hint: state.room.lampOn ? 'then look up' : '', keys: 'stars sky constellation skills lamp light dark night toggle', run: () => { closeOverlays(); callRoom('toggleLamp'); } });
       items.push({ group: 'Do', label: 'Knock the fan over', hint: "don't", ic: 'fan', keys: 'fan knock pod-01 robot', run: () => { closeOverlays(); callRoom('knockFan'); } });
     }
     items.push({ group: 'Do', label: 'Open the terminal', hint: 'OnCallOS', ic: 'terminal', keys: 'terminal shell os console cli', run: () => go({ type: 'terminal' }) });
@@ -565,11 +568,12 @@ async function boot() {
 function greet() {
   if (state.greeted || !state.room) return;
   state.greeted = true;
+  const wait = callRoom('intro') || 0;
   setTimeout(() => {
     if (state.mode === '3d' && !panel.isOpen() && !os.isOpen()) {
       callRoom('say', `Hi, I'm ${person.mascot}. I keep the containers up. Click anything.`, 4200);
     }
-  }, 1400);
+  }, 1400 + wait);
 }
 
 // Pause the room when hidden (room should also do this; belt and braces).

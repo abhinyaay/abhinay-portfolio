@@ -5,9 +5,12 @@ import { buildScene, ROOM } from './room/build.js';
 import { createRobot } from './room/robot.js';
 import { glowTexture, poolTexture, setAnisotropy, skyPhase } from './room/textures.js';
 import { disposeFillMaterials, HEX } from './room/sketch.js';
+import { createSky, createWind } from './room/night.js';
 
 const ORDER = [...DATA.sections.map((s) => s.id), 'terminal'];
 const DRAG_PX = { mouse: 5, pen: 6, touch: 10 };
+// a quick press that slides a little is still a click, not a drag
+const TAP = { px: 16, ms: 350 };
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -58,6 +61,8 @@ function robotLines() {
     'Two clocks: Pune, and what the servers think.',
     DATA.person.mascotLine,
     'Click anything. I dare you.',
+    'Turn the lamp off some time. Then look up.',
+    'That fan has opinions about my paperwork.',
     labItems.length && 'Check the monitors. The demos are real.',
     labHas('opsmesh') && 'OpsMesh: five agents, zero can move a penny.',
     labHas('prospector') && 'Prospector refuses to make things up.',
@@ -67,7 +72,7 @@ function robotLines() {
   return lines.filter(Boolean);
 }
 
-export async function createRoom(container, { onSelect = () => {}, onHover = () => {}, onProp = () => {}, reducedMotion = false } = {}) {
+export async function createRoom(container, { onSelect = () => {}, onHover = () => {}, onProp = () => {}, reducedMotion = false, intro = false } = {}) {
   if (!container) throw new Error('createRoom: a container element is required');
   if (!hasWebGL2()) throw new Error('WebGL2 is not available, so the 3D room cannot run');
   const fontsReady = await loadFonts();
@@ -116,6 +121,9 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
   const robot = createRobot({ glowTex, reducedMotion, label: '01' });
   scene.add(robot.group);
   const { hot, props, anim } = built;
+  const wind = createWind(anim.fan);
+  scene.add(wind.group);
+  let night = null; // skill constellations, built the first time the lamp goes off
   const thing = (id) => hot.get(id) || props.get(id);
 
   const titles = Object.fromEntries(DATA.sections.map((s) => [s.id, s.title]));
@@ -402,10 +410,11 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
       canvas.setPointerCapture(e.pointerId);
     } catch {}
     if (pointers.size === 1) {
-      gesture = { sx: e.clientX, sy: e.clientY, lx: e.clientX, ly: e.clientY, moved: false, type: e.pointerType || 'mouse', pinch: null };
+      gesture = { sx: e.clientX, sy: e.clientY, lx: e.clientX, ly: e.clientY, moved: false, far: 0, at: performance.now(), type: e.pointerType || 'mouse', pinch: null };
     } else if (pointers.size === 2 && gesture) {
       const [a, b] = [...pointers.values()];
       gesture.moved = true;
+      gesture.far = Infinity;
       gesture.pinch = { d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, r0: rig.radiusT };
     }
     wake();
@@ -430,6 +439,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     const dy = e.clientY - gesture.ly;
     gesture.lx = e.clientX;
     gesture.ly = e.clientY;
+    gesture.far = Math.max(gesture.far, Math.hypot(e.clientX - gesture.sx, e.clientY - gesture.sy));
     if (!gesture.moved && Math.hypot(e.clientX - gesture.sx, e.clientY - gesture.sy) > (DRAG_PX[gesture.type] || 6)) {
       gesture.moved = true;
       container.classList.add('is-dragging');
@@ -454,8 +464,9 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
       const g = gesture;
       gesture = null;
       container.classList.remove('is-dragging');
-      if (!g.moved && e.type === 'pointerup') {
-        const p = pick(e.clientX, e.clientY);
+      const tap = !g.moved || (g.far <= TAP.px && performance.now() - g.at <= TAP.ms);
+      if (tap && e.type === 'pointerup') {
+        const p = pick(g.sx, g.sy);
         if (p && p.id) {
           if (g.type !== 'mouse') setPointerHover(p.id);
           onSelect(p.id);
@@ -584,6 +595,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     setNeon,
     setLamp,
     toggleLamp: () => setLamp(!lampOn),
+    intro: playIntro,
     get lampOn() {
       return lampOn;
     },
@@ -597,6 +609,8 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     clock.t += dt;
     clock.sinceStart += dt;
     const t = clock.t;
+    if (draw.on) stepDraw();
+    const shown = drawn();
 
     // camera
     if (rig.mode === 'tween' && rig.tween) stepTween(dt);
@@ -616,8 +630,8 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     // highlight + dim
     const k = Math.min(1, dt * 10);
     const kd = Math.min(1, dt * 4);
-    lightsDim += ((lightsOn ? (lampOn ? 0 : 0.38) : lampOn ? 0.55 : 0.72) - lightsDim) * kd;
-    lampK += ((lampOn ? 1 : 0) - lampK) * Math.min(1, dt * 14);
+    lightsDim += ((lightsOn ? (lampOn ? 0 : 0.92) : lampOn ? 0.55 : 0.92) - lightsDim) * kd;
+    lampK += ((lampOn && !draw.on ? 1 : 0) - lampK) * Math.min(1, dt * 14);
     focusDim += ((rig.focusId ? 0.42 : 0) - focusDim) * kd;
     for (const h of hot.values()) {
       const want = h.id === hoverId && rig.focusId !== h.id ? 0.85 : 0;
@@ -634,9 +648,10 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
       p.tint += ((p.id === hoverId && !rig.focusId ? 0.85 : 0) - p.tint) * k;
       for (const m of p.mats) {
         m.uniforms.uTintAmt.value = p.tint;
-        m.uniforms.uDim.value = sdim;
+        m.uniforms.uDim.value = p.id === 'lamp' ? Math.min(sdim, 0.6) : sdim; // the way back stays findable
       }
     }
+    const hush = shown * (night ? 1 - night.level * 0.72 : 1); // boards and screens go quiet under the sky
     for (const m of built.staticMats) m.uniforms.uDim.value = sdim;
     for (const m of robot.mats) m.uniforms.uDim.value = Math.max(lightsDim * 0.6, focusDim * 0.6);
     // lab monitors: brighten while hovered or focused, with the odd flicker
@@ -663,7 +678,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
       const d = p.id && hot.has(p.id) ? hot.get(p.id).dim : sdim;
       const tint = p.id && hot.has(p.id) ? hot.get(p.id).tint : 0;
       const gain = p.gain != null ? p.gain : 1 + tint * 0.18;
-      p.mesh.material.color.copy(p.base).multiplyScalar((1 - d * 0.75) * gain);
+      p.mesh.material.color.copy(p.base).multiplyScalar((1 - d * 0.75) * gain * hush);
     }
 
     // glows
@@ -675,6 +690,11 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
       }
       if (t < neonFlick.until) neonA = Math.random() < 0.5 ? 0.15 + Math.random() * 0.3 : 1;
       else neonA = 0.94 + Math.sin(t * 31) * 0.03 + Math.sin(t * 7.3) * 0.03;
+    }
+    if (draw.on) neonA = 0;
+    if (night) {
+      night.update(dt, t, !lampOn && !rig.focusId, reducedMotion);
+      neonA *= 1 - night.level * 0.86; // the sign steps back for the sky
     }
     anim.neonLit.material.opacity = neonA;
     anim.neonHalo.material.opacity = 0.32 * neonA;
@@ -690,7 +710,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
       if (L.k === 0) a = Math.sin(t * L.rate + L.phase) > -0.92 ? 1 : 0.15;
       else a = Math.sin(t * L.rate * 3.1 + L.phase) * Math.sin(t * L.rate * 1.7) > 0.25 ? 1 : 0.1;
       if (reducedMotion) a = L.k === 0 ? 1 : 0.5;
-      L.s.material.opacity = L.base * a;
+      L.s.material.opacity = L.base * a * shown;
     }
 
     // clocks (real time)
@@ -716,6 +736,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     // fan
     const fan = anim.fan;
     stepFan(fan, dt, t);
+    if (!reducedMotion) wind.update(dt, t, draw.on ? 1 : sdim);
 
     // canvases
     accMon += dt;
@@ -778,6 +799,51 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
       bubble.classList.toggle('is-away', proj.z > 1 || ax < -20 || ax > W + 20 || ay < 0 || ay > H + 40);
     }
   }
+
+  // ---- opening: the pencil draws the room -------------------------------------
+  const DRAW = 2.3; // seconds of sketching, then the lamp and the neon come on
+  const draw = { on: intro && !reducedMotion, t: -1, parts: [] };
+  if (draw.on) {
+    scene.updateMatrixWorld(true);
+    scene.traverse((o) => {
+      if (!o.isLineSegments2) return;
+      const g = o.geometry;
+      if (!g.boundingSphere) g.computeBoundingSphere();
+      const c = g.boundingSphere.center.clone().applyMatrix4(o.matrixWorld);
+      const big = g.boundingSphere.radius > 4; // the walls go first
+      draw.parts.push({ g, n: g.attributes.instanceStart.count, at: big ? 0 : 0.35 + ((c.x + 4.5) / 9) * 0.95, dur: big ? 1.3 : 0.95 });
+      g.instanceCount = 0;
+    });
+    lampK = 0;
+    setTimeout(() => playIntro(), 3500); // never stay blank if nobody calls
+  }
+  /** Start the opening. Returns how long it takes in ms (0 if there is none). */
+  function playIntro() {
+    if (!draw.on || disposed) return 0;
+    if (draw.t < 0) {
+      draw.t = 0;
+      draw.from = performance.now();
+    }
+    wake();
+    return Math.max(0, (DRAW - draw.t) * 1000);
+  }
+  function stepDraw() {
+    if (draw.t < 0) return;
+    draw.t = (performance.now() - draw.from) / 1000; // real time, so a slow machine still gets its room
+    const done = draw.t >= DRAW;
+    for (const p of draw.parts) {
+      const k = clamp((draw.t - p.at) / p.dur, 0, 1);
+      p.g.instanceCount = done || k >= 1 ? Infinity : Math.floor(p.n * k);
+    }
+    if (done) {
+      draw.on = false;
+      draw.parts.length = 0;
+      neonFlick.until = clock.t + 0.7; // stutters into life
+      onProp('lamp', 'on');
+    }
+  }
+  /** 0..1: how far the boards, posters and screens have faded in. */
+  const drawn = () => (draw.on ? clamp((draw.t - 1.2) / 1.0, 0, 1) : 1);
 
   function render() {
     renderer.render(scene, camera);
@@ -887,12 +953,24 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     neonOn = !!on;
     wake();
   }
+  let skyTimer = 0;
   function setLamp(on) {
     if (lampOn === !!on) return;
     lampOn = !!on;
     if (hoverId === 'lamp') labelIn.textContent = propText.lamp();
     onProp('lamp', lampOn ? 'on' : 'off');
-    if (!lampOn) say('Who turned the lamp off?', 2600);
+    clearTimeout(skyTimer);
+    if (!lampOn) {
+      if (!night) {
+        night = createSky(DATA.skills);
+        scene.add(night.group);
+      }
+      if (rig.panMax) rig.panT = 0;
+      if (!rig.focusId) {
+        say('Who turned the lamp off?', 1900);
+        skyTimer = setTimeout(() => !disposed && !lampOn && say('Oh. Look up. That is the toolbox, in stars.', 3600), 2300);
+      }
+    }
     wake();
   }
 
@@ -913,15 +991,14 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     return true;
   }
   function fanLanded() {
+    const fan = anim.fan;
     onProp('fan', 'down');
+    wind.puff();
     say('Incident. Fan down. On my way.', 2800);
     robot.lookAt(FAN_HEAD);
-    if (reducedMotion) setTimeout(() => !disposed && liftFan(), 1800);
-    else robot.goTo(FAN_HELP, () => liftFan());
-  }
-  function liftFan() {
-    anim.fan.mode = 'lifting';
-    wake();
+    fan.downAt = clock.t;
+    fan.helped = reducedMotion;
+    if (!reducedMotion) robot.goTo(FAN_HELP, () => (fan.helped = true));
   }
   function stepFan(fan, dt, t) {
     const up = fan.mode === 'up';
@@ -947,8 +1024,11 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
           fanLanded();
         }
       }
+    } else if (fan.mode === 'down') {
+      // stay down long enough to be seen, even if pod-01 is already next to it
+      if (fan.helped && t - fan.downAt > 2.4) fan.mode = 'lifting';
     } else if (fan.mode === 'lifting') {
-      fan.tilt = reducedMotion ? 0 : Math.max(0, fan.tilt - dt * (0.5 + 1.6 * Math.sin((Math.PI * fan.tilt) / DOWN)));
+      fan.tilt = reducedMotion ? 0 : Math.max(0, fan.tilt - dt * (0.35 + 1.1 * Math.sin((Math.PI * fan.tilt) / DOWN)));
       if (fan.tilt <= 0) {
         fan.mode = 'up';
         if (hoverId === 'fan') labelIn.textContent = propText.fan();
@@ -976,6 +1056,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
     disposed = true;
     stop();
     clearTimeout(bubbleTimer);
+    clearTimeout(skyTimer);
     ro && ro.disconnect();
     window.removeEventListener('resize', resize);
     document.removeEventListener('visibilitychange', onVis);
@@ -989,7 +1070,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
         }
       }
     });
-    for (const t of [...built.textures, ...robot.textures]) t.tex.dispose();
+    for (const t of [...built.textures, ...robot.textures, ...wind.textures, ...(night ? night.textures : [])]) t.tex.dispose();
     glowTex.dispose();
     poolTex.dispose();
     disposeFillMaterials();
@@ -1016,7 +1097,7 @@ export async function createRoom(container, { onSelect = () => {}, onHover = () 
   renderOnce();
   syncRunning();
   setTimeout(() => {
-    if (!disposed) say(`Hi, I'm ${DATA.person.mascot}. Click anything in the room.`, 4200);
+    if (!disposed && !intro) say(`Hi, I'm ${DATA.person.mascot}. Click anything in the room.`, 4200);
   }, 1100);
 
   return room;

@@ -720,7 +720,7 @@ export function createTerminal(ctx, mount) {
         t.html(`<div class="term-fetch"><pre class="t-art" aria-hidden="true">${esc(ART.join('\n'))}</pre><div class="t-info">${lines.map((l) => `<p>${l || '&nbsp;'}</p>`).join('')}</div></div>`);
       },
     },
-    lamp: toggleCmd('lamp', 'lamp', ['on', 'off'], (on) => (on ? 'lamp on. back to work.' : 'lamp off. pod-01 noticed.'), (r, on) => r.setLamp && r.setLamp(on)),
+    lamp: toggleCmd('lamp', 'lamp', ['on', 'off'], (on) => (on ? 'lamp on. back to work.' : 'lamp off. go back to the room and look up.'), (r, on) => r.setLamp && r.setLamp(on)),
     lights: toggleCmd('lights', 'lights', ['on', 'off'], (on) => (on ? 'lights on. pod-01 approves.' : 'lights off. just the lamp and the screens now.'), (r, on) => r.setLights && r.setLights(on)),
     neon: toggleCmd('neon', 'neon', ['on', 'off'], (on) => (on ? 'neon on. there he is.' : 'neon off. the sign was the best part.'), (r, on) => r.setNeon && r.setNeon(on)),
     fan: {

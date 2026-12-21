@@ -51,7 +51,7 @@
       // Room mode: fetch the 3D modules now instead of discovering them one import at a time.
       if (m === '3d') {
         var cdn = 'https://cdn.jsdelivr.net/npm/three@0.169.0/';
-        ['./js/room.js', './js/room/build.js', './js/room/sketch.js', './js/room/textures.js', './js/room/robot.js',
+        ['./js/room.js', './js/room/build.js', './js/room/sketch.js', './js/room/textures.js', './js/room/robot.js', './js/room/night.js',
           cdn + 'build/three.module.min.js', cdn + 'examples/jsm/utils/BufferGeometryUtils.js', cdn + 'examples/jsm/lines/LineSegments2.js',
           cdn + 'examples/jsm/lines/LineSegmentsGeometry.js', cdn + 'examples/jsm/lines/LineMaterial.js'].forEach(function (u) {
           var l = document.createElement('link');
@@ -103,7 +103,7 @@
       </div>
     </div>
     <div class="chrome-bottom">
-      <p id="hud-hint" class="hud-hint"><span class="hint-mouse">DRAG TO LOOK AROUND · SCROLL TO ZOOM · TAB TO WALK THE ROOM</span><span class="hint-touch">SWIPE · PINCH · TAP ANYTHING</span></p>
+      <p id="hud-hint" class="hud-hint"><span class="hint-mouse">CLICK ANYTHING, EVEN THE LAMP AND FAN · DRAG TO LOOK · SCROLL TO ZOOM</span><span class="hint-touch">SWIPE · PINCH · TAP THE LAMP, THE FAN, ANYTHING</span></p>
       <p class="hud-clocks" aria-live="off">PUNE <b id="clock-local">--:--</b> · UTC <b id="clock-utc">--:--</b></p>
       <nav class="hud-links" aria-label="Elsewhere">
         <a href="https://github.com/abhinyaay" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
