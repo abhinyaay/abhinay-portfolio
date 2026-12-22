@@ -179,7 +179,9 @@ async function setMode(mode, { persist = true } = {}) {
 function parseHash(h = location.hash) {
   if (!h || h === '#' || h === '#/') return { type: 'home' };
   if (!h.startsWith('#/')) return null; // ordinary in-page anchor (#about) → not a route
-  const id = decodeURIComponent(h.slice(2)).replace(/\/$/, '').toLowerCase();
+  let id;
+  try { id = decodeURIComponent(h.slice(2)).replace(/\/$/, '').toLowerCase(); }
+  catch (e) { return { type: 'home' }; } // mangled or truncated escape (#/%)
   if (id === '') return { type: 'home' };
   if (id === 'terminal') return { type: 'terminal' };
   if (SECTION_IDS.has(id)) return { type: 'section', id };
