@@ -1,7 +1,8 @@
 // Demo clips: every `figure.demo` with a <video> (page, panel clones, OnCallOS
 // windows). Silent, preload="none" clips that play on hover (mouse), when
-// focused from the keyboard, or when ≥60% in view on touch screens. Never under
-// prefers-reduced-motion: there the poster + caption tell the story.
+// focused from the keyboard, or when ≥60% in view on touch screens. Under
+// prefers-reduced-motion nothing starts on its own: a clip plays only when the
+// visitor clicks, taps or presses Enter/Space on it.
 //
 // Everything is delegated from `document`, and a MutationObserver enhances
 // figures as they appear (panel.js clones sections on every open), so nothing
@@ -44,9 +45,10 @@ export function createDemos() {
     return false;
   }
 
-  function play(fig) {
+  // userInitiated: an explicit press on the clip, which reduced motion allows
+  function play(fig, { userInitiated = false } = {}) {
     const v = videoOf(fig);
-    if (!v || suspended || reducedMotion() || !fig.isConnected || covered(fig)) return;
+    if (!v || suspended || (reducedMotion() && !userInitiated) || !fig.isConnected || covered(fig)) return;
     v.muted = true;
     v.playsInline = true;
     try {
@@ -64,7 +66,7 @@ export function createDemos() {
   function toggle(fig) {
     const v = videoOf(fig);
     if (!v) return;
-    if (v.paused || v.ended) play(fig); else pause(fig);
+    if (v.paused || v.ended) play(fig, { userInitiated: true }); else pause(fig);
   }
 
   function pauseAll(root = document) {
@@ -93,19 +95,11 @@ export function createDemos() {
     if (io) io.observe(v);
   }
 
-  // Keyboard/AT affordances exist only while clips can actually play. Attributes we add
-  // are listed in data-demo-a11y so they can be taken back (reduced motion switched on).
+  // Keyboard/AT affordances, reduced motion included (a press still plays the clip).
+  // Attributes we add are listed in data-demo-a11y.
   function a11y(fig) {
     const v = videoOf(fig);
-    const added = (fig.dataset.demoA11y || '').split(' ').filter(Boolean);
-    if (reducedMotion()) {
-      for (const a of added) fig.removeAttribute(a);
-      if (added.includes('role') && v) v.removeAttribute('aria-hidden');
-      delete fig.dataset.demoA11y;
-      fig.classList.remove('demo--live');
-      return;
-    }
-    if (added.length) return; // already done (or cloned from a figure that was)
+    if (fig.dataset.demoA11y) return; // already done (or cloned from a figure that was)
     const mine = [];
     const set = (a, val) => { if (!fig.hasAttribute(a)) { fig.setAttribute(a, val); mine.push(a); } };
     set('tabindex', '0');
@@ -153,6 +147,7 @@ export function createDemos() {
   }
 
   function pickVisible() {
+    if (reducedMotion()) return; // no auto-pick, and leave a clip the visitor started alone
     let best = null;
     let bestR = IN_VIEW - 0.001;
     for (const [v, r] of ratios) {
@@ -230,7 +225,7 @@ export function createDemos() {
   if (rm && rm.addEventListener) {
     rm.addEventListener('change', () => {
       if (rm.matches) pauseAll();
-      document.querySelectorAll(FIG).forEach((f) => { if (enhanced.has(f)) { a11y(f); sync(f); } });
+      else if (touchMode() && !suspended) pickVisible();
     });
   }
 

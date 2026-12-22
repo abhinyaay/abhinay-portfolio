@@ -395,7 +395,7 @@ export function createTerminal(ctx, mount) {
         if (!item || !item.demo) return t.print(`play: no clip called "${args[0]}". clips: ${clips.join(' · ')}`, 't-err');
         const secId = labItems.includes(item) ? 'lab' : item.id;
         if (reducedMotion()) {
-          t.print(`your system asks for reduced motion, so clips stay still. the poster and caption are there instead:`, 't-dim');
+          t.print(`your system asks for reduced motion, so clips don't start on their own. open the section and press the clip to play it:`, 't-dim');
           t.print(`"${item.demo.caption}"`);
           t.html(openSectionLink(secId, `open ${secId}`));
           return;
