@@ -12,5 +12,10 @@
       "source": "/demos/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }]
     }
+  ],
+  "rewrites": [
+    { "source": "/i/:id", "destination": "/api/pixel?e=:id" },
+    { "source": "/b/:id", "destination": "/api/banner?e=:id" },
+    { "source": "/go/:id", "destination": "/api/go?e=:id" }
   ]
 }
