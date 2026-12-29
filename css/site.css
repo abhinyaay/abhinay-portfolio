@@ -541,8 +541,8 @@ h2:focus-visible { outline: 1.5px dashed var(--accent); outline-offset: 4px; }
 }
 .sec-body .route-track { position: relative; }
 .sec-body .route-line {
-  position: absolute; top: 2px; left: 16.66%; right: 16.66%;
-  width: 66.68%; height: 20px; overflow: visible;
+  position: absolute; top: 2px; left: 25%; right: 25%;
+  width: 50%; height: 20px; overflow: visible;
 }
 .sec-body .route-line path {
   fill: none; stroke: var(--ink-2); stroke-width: 1.3px; stroke-dasharray: 5 5;
@@ -551,7 +551,7 @@ h2:focus-visible { outline: 1.5px dashed var(--accent); outline-offset: 4px; }
 .sec-body .route-line path.p2 { stroke: var(--ink-3); stroke-width: .9px; stroke-dasharray: none; opacity: .55; }
 .sec-body .route-stops {
   position: relative;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
   margin: 0; padding: 0; list-style: none; text-align: center;
 }
 .sec-body .stop { display: flex; flex-direction: column; align-items: center; min-width: 0; }
@@ -1017,10 +1017,11 @@ h2:focus-visible { outline: 1.5px dashed var(--accent); outline-offset: 4px; }
 @container secbody (min-width: 520px) {
   .sec-body .compose-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .sec-body .diplomas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sec-body .diploma:only-child { grid-column: 1 / -1; }
   .sec-body .runbook { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .sec-body .rb-step:not(:last-child)::after { display: none; }
   .sec-body .honours { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sec-body .hon:first-child { grid-column: 1 / -1; }
+  .sec-body .hon:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
   .sec-body .ticks--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; }
   .sec-body .tool-group { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 12px; align-items: start; padding: 16px 0 12px; }
   .sec-body .tool-group .sb-h { margin: 8px 0 0; }

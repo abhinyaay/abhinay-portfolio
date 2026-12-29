@@ -456,7 +456,7 @@ export function buildScene({ data, glowTex, poolTex }) {
     }
     sk.pop();
     addSketch(sk, { id: 'about' });
-    for (const c of ['Agra', 'Noida', 'Pune']) {
+    for (const c of ['Agra', 'Pune']) {
       const [u, v] = TX.mapCityUV(c);
       glow(HEX.accent, 0.09, [cx + (u - 0.5) * W, cy + (v - 0.5) * H, z + 0.01], { opacity: 0.9, kind: 'pin' });
     }
@@ -763,7 +763,7 @@ export function buildScene({ data, glowTex, poolTex }) {
   });
   {
     const eds = data.education || [];
-    const zs = [-1.68, -0.98];
+    const zs = eds.length > 1 ? [-1.68, -0.98] : [-1.33];
     eds.slice(0, 2).forEach((ed, i) => {
       const [pos, rot] = RIGHT(zs[i], 2.05, 0.02);
       rot[2] = i ? -0.018 : 0.015;
@@ -784,7 +784,7 @@ export function buildScene({ data, glowTex, poolTex }) {
       g.add(m);
       m.position.set(0, 0, 0.019);
     });
-    hit('education', [ROOM.x1 - 0.04, 2.05, -1.33], [0.1, 0.5, 1.3]);
+    hit('education', [ROOM.x1 - 0.04, 2.05, -1.33], [0.1, 0.5, eds.length > 1 ? 1.3 : 0.62]);
   }
 
   // ================================================================== CORKBOARD (projects)

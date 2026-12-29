@@ -14,7 +14,8 @@ const PR_QUERY = `author:${USER} type:pr is:merged -user:${USER}`;
 export const PR_URL = `https://github.com/search?q=${encodeURIComponent(PR_QUERY)}&type=pullrequests`;
 export const REPOS_URL = `https://github.com/${USER}?tab=repositories&type=source&sort=pushed`;
 const NOT_WORK = new Set(['abhinay-portfolio', 'portfolio-creative', USER]); // portfolios and the profile readme: counted, not shown
-const work = (repos) => repos.filter((r) => !NOT_WORK.has(r.name));
+const COURSE = /\bc-?dac\b/i; // course assignments: counted, not shown
+const work = (repos) => repos.filter((r) => !NOT_WORK.has(r.name) && !COURSE.test(`${r.name} ${r.text}`));
 
 const valid = (d) => !!d && Array.isArray(d.repos) && Array.isArray(d.prs) && Number.isFinite(d.at);
 
@@ -108,7 +109,7 @@ function view(d) {
 </li>`).join('')}</ul>
 <p class="gh-more">${a(REPOS_URL, `All ${d.repos.length} repos`)}</p>
 <h3 class="sb-h">Main language, by number of repos</h3>
-<ul class="gh-langs">${langs.map((l) => `<li title="${esc(l.names.join(', '))}"><span class="gh-lang">${esc(l.lang)}</span><span class="gh-bar" aria-hidden="true"><i style="width:${((l.names.length / most) * 100).toFixed(1)}%"></i></span><span class="gh-n">${l.names.length}</span></li>`).join('')}</ul>`;
+<ul class="gh-langs">${langs.map((l) => `<li title="${esc(l.names.filter((n) => !COURSE.test(n)).join(', '))}"><span class="gh-lang">${esc(l.lang)}</span><span class="gh-bar" aria-hidden="true"><i style="width:${((l.names.length / most) * 100).toFixed(1)}%"></i></span><span class="gh-n">${l.names.length}</span></li>`).join('')}</ul>`;
 }
 
 export function createGithub({ onUpdate } = {}) {

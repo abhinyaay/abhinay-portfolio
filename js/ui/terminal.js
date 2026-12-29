@@ -82,7 +82,7 @@ function files(d) {
     'skills.txt': ['# toolbox', '', wrap(d.skills.lede), '', ...d.skills.groups.map((g) => `${pad(g.name, groupW)}${wrap(g.items.join(' · '), 66, ' '.repeat(groupW)).trimStart()}`)].join('\n'),
     'experience.txt': [
       `# ${d.experience.role}`,
-      `${d.experience.company} · ${d.experience.where} · ${d.experience.when}`,
+      [d.experience.company, d.experience.where, d.experience.when].filter(Boolean).join(' · '),
       '',
       wrap(d.experience.lede),
       '',
@@ -337,7 +337,7 @@ export function createTerminal(ctx, mount) {
     now: { desc: "what I'm doing now", run: (a, t) => t.pre(FILES['now.txt']) },
     skills: { desc: 'the toolbox', run: (a, t) => t.pre(FILES['skills.txt']) },
     experience: {
-      desc: 'a year and a half on call',
+      desc: 'the day job',
       run(a, t) {
         t.pre(FILES['experience.txt']);
         t.html(`<span class="t-dim">see also:</span> ${openSectionLink('experience')} <span class="t-dim">·</span> <span class="t-cmd">journalctl</span>`);
@@ -635,15 +635,15 @@ export function createTerminal(ctx, mount) {
           '       Docs: man abhinay · ' + d.person.github.replace(/^https?:\/\//, ''),
           '   Main PID: 1 (abhinay)',
           '     CGroup: /pune.slice/oncall.service',
-          '             ├─ spring-boot (java 17)',
+          '             ├─ spring-boot (java 21)',
           '             ├─ asp.net core',
           '             ├─ fastapi (python)',
           '             ├─ react',
           '             └─ docker · kubernetes · jenkins · aws',
           '',
-          ...d.timeline.filter((x) => /Engineer|PG-DAC/.test(x.title)).flatMap((x) => [
-            `${pad(x.when, 9)}abhinay[1]: started ${x.title} @ ${x.org} (${x.place})`,
-            ...(x.end ? [`${pad(x.end, 9)}abhinay[1]: ${x.title} wrapped up`] : []),
+          ...d.timeline.filter((x) => /Engineer/.test(x.title)).flatMap((x) => [
+            `${pad(x.when, 9)}abhinay[1]: started ${x.title} @ ${x.org}${x.place ? ` (${x.place})` : ''}`,
+            ...(x.end && !x.now ? [`${pad(x.end, 9)}abhinay[1]: ${x.title} wrapped up`] : []),
           ]),
           `${pad('now', 9)}abhinay[1]: ${d.now.rows.find((r) => r[0] === 'Open to')?.[1] || 'listening.'}`,
         ].join('\n'));
@@ -653,16 +653,15 @@ export function createTerminal(ctx, mount) {
       desc: 'replay a night on call',
       async run(args, t) {
         const L = [
-          ['02:14:07', 'WARN', 'payments', 'online transaction failed, user retrying'],
-          ['02:14:09', 'INFO', 'abhinay', 'reading the logs…'],
-          ['02:14:31', 'INFO', 'abhinay', 'traced the failed transaction back to its cause'],
-          ['02:15:02', 'WARN', 'auth', 'login failures climbing'],
-          ['02:15:10', 'INFO', 'abhinay', 'checking background services… one is down'],
-          ['02:15:14', 'OK', 'auth', 'service back up, logins recovered'],
-          ['06:00:00', 'CRON', 'report-transfer.sh', 'reports copied between servers'],
-          ['06:05:00', 'CRON', 'healthcheck.sh', 'disk ok · memory ok · load ok'],
-          ['09:00:00', 'INFO', 'reports', 'payment success/failure report generated'],
-          ['09:00:01', 'INFO', 'pod-01', 'all quiet. the containers are up.'],
+          ['02:14:07', 'WARN', 'payments', 'webhook delivered twice, same payment id'],
+          ['02:14:07', 'OK', 'payments', 'idempotency key matched, charged once'],
+          ['02:15:02', 'WARN', 'outbox', 'notification failed, retrying with backoff'],
+          ['02:15:14', 'OK', 'outbox', 'delivered on retry'],
+          ['03:00:00', 'CRON', 'scheduler', 'job locked by ShedLock, one node runs it'],
+          ['06:05:00', 'WARN', 'requests', 'SLA breached, escalating to the next level'],
+          ['09:00:00', 'INFO', 'abhinay', 'pushed a fix. lint, tests, image scan, smoke test…'],
+          ['09:12:00', 'OK', 'deploy', 'all gates green, rolled out to ecs'],
+          ['09:12:01', 'INFO', 'pod-01', 'all quiet. the containers are up.'],
         ];
         t.print('-- replaying a typical night on call (dramatised, no real data) --', 't-dim');
         for (const [ts, lvl, who, msg] of L) {
@@ -715,7 +714,7 @@ export function createTerminal(ctx, mount) {
           ['Host', d.person.place],
           ['Role', d.person.role],
           ['Experience', d.about.facts.find((f) => f[0] === 'Experience')?.[1] || ''],
-          ['Last role', `${d.experience.role}, ${d.experience.company.replace(/ Pvt\. Ltd$/, '')}`],
+          ['Current role', `${d.experience.role}, ${d.experience.company}`],
           ['Schooling', d.about.facts.find((f) => f[0] === 'Schooling')?.[1] || ''],
           ['Builds with', 'Java/Spring Boot · Python · React'],
           ['Ships with', 'Docker · Kubernetes · Jenkins · AWS'],
