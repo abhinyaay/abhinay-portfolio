@@ -173,7 +173,6 @@ const INDIA = [
 ];
 const CITY = {
   Agra: [78.01, 27.18],
-  Noida: [77.39, 28.54],
   Pune: [73.86, 18.52],
 };
 export const MAP_SIZE = [720, 900];
@@ -245,15 +244,12 @@ export function mapTexture(stops) {
     ctx.globalAlpha = 0.95;
     ctx.beginPath();
     ctx.moveTo(...P.Agra);
-    ctx.quadraticCurveTo(P.Agra[0] + 18, P.Agra[1] - 22, ...P.Noida);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(...P.Noida);
-    ctx.quadraticCurveTo(P.Noida[0] - 150, P.Noida[1] + 70, ...P.Pune);
+    const bend = [P.Agra[0] - 130, P.Agra[1] + 50];
+    ctx.quadraticCurveTo(...bend, ...P.Pune);
     ctx.stroke();
     // arrow head near Pune
     ctx.setLineDash([]);
-    const a = Math.atan2(P.Pune[1] - (P.Noida[1] + 70), P.Pune[0] - (P.Noida[0] - 150));
+    const a = Math.atan2(P.Pune[1] - bend[1], P.Pune[0] - bend[0]);
     ctx.beginPath();
     ctx.moveTo(P.Pune[0] - Math.cos(a) * 14 + Math.cos(a - 0.5) * -14, P.Pune[1] - Math.sin(a) * 14 + Math.sin(a - 0.5) * -14);
     ctx.lineTo(P.Pune[0] - Math.cos(a) * 14, P.Pune[1] - Math.sin(a) * 14);
@@ -283,7 +279,6 @@ export function mapTexture(stops) {
     ctx.textAlign = 'left';
     ctx.fillText('Agra', P.Agra[0] + 16, P.Agra[1] + 26);
     ctx.textAlign = 'right';
-    ctx.fillText('Noida', P.Noida[0] - 14, P.Noida[1] - 12);
     ctx.fillText('Pune', P.Pune[0] - 16, P.Pune[1] + 12);
     ctx.font = `500 25px ${FONT.hand}`;
     ctx.fillStyle = HEX.ink2;
@@ -292,13 +287,12 @@ export function mapTexture(stops) {
     const note = (city) => (st.find((s) => s.city === city) || {}).what || '';
     ctx.fillText(note('Agra'), P.Agra[0] + 16, P.Agra[1] + 52);
     ctx.textAlign = 'right';
-    ctx.fillText(note('Noida'), P.Noida[0] - 14, P.Noida[1] - 46);
     ctx.fillText(note('Pune'), P.Pune[0] - 16, P.Pune[1] + 40);
     // caption
     ctx.textAlign = 'center';
     ctx.fillStyle = HEX.ink;
     ctx.font = `700 50px ${FONT.hand}`;
-    ctx.fillText('Agra → Noida → Pune', w / 2, h - 92);
+    ctx.fillText('Agra → Pune', w / 2, h - 92);
     ctx.font = `400 15px ${FONT.mono}`;
     ctx.fillStyle = HEX.ink3;
     ctx.fillText('THE ROUTE SO FAR', w / 2, h - 56);
@@ -313,7 +307,7 @@ export function monitorTexture() {
     ['p', 'whoami'],
     ['o', 'abhinay · full-stack & cloud engineer'],
     ['p', 'cat now.txt'],
-    ['o', 'pg-dac done. building. open to work.'],
+    ['o', 'building backends at socio tech.'],
     ['', ''],
     ['dim', "type 'help' to start"],
     ['cur', ''],
@@ -1045,7 +1039,7 @@ export function diplomaTexture(ed, seed = 1) {
     ctx.textAlign = 'center';
     ctx.fillStyle = HEX.ink2;
     ctx.font = `500 17px ${FONT.mono}`;
-    ctx.fillText((ed.short === 'C-DAC' ? 'C-DAC ACTS · ' + ed.place : 'AGRA COLLEGE · ' + ed.place).toUpperCase(), w / 2, 92);
+    ctx.fillText(('AGRA COLLEGE · ' + ed.place).toUpperCase(), w / 2, 92);
     ctx.fillStyle = HEX.ink;
     ctx.font = `400 64px ${FONT.serif}`;
     ctx.fillText(ed.degree === 'B.Tech' ? 'B.Tech CSE' : ed.degree, w / 2, 178);

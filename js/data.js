@@ -8,15 +8,13 @@ export const person = {
   handle: 'abhinyaay',
   role: 'Full-Stack & Cloud Engineer',
   place: 'Pune, India',
-  tagline: 'I keep systems up. Now I build them end to end.',
+  tagline: 'I build systems end to end, and keep them up.',
   intro:
-    'Application Support Engineer for 1.5 years, now a PG-DAC graduate from C-DAC ACTS Pune. ' +
-    'I build across Java/Spring Boot, Python and React, and ship with Docker, Kubernetes, Jenkins and AWS.',
+    'Software Engineer at Socio Tech. I build secure REST APIs in Java/Spring Boot and Python/FastAPI, ' +
+    'the React interfaces on top of them, and ship through Docker and CI/CD onto AWS.',
   summary:
-    'Computer Science graduate and PG-DAC trainee with 1.5 years of experience as an Application Support Engineer, ' +
-    'now focused on full-stack development, cloud infrastructure, and AI-integrated applications. Builds end-to-end ' +
-    'systems across Java/Spring Boot, Python, and React, with hands-on Linux automation, shell scripting, and ' +
-    'deployment via Docker, Kubernetes, Jenkins, and AWS.',
+    'Software developer working across Java 21 with Spring Boot, Python with FastAPI and React. Builds secure REST ' +
+    'APIs and the interfaces on top of them, models relational schemas, and ships through Docker and CI/CD onto AWS.',
   email: 'abhinyaay@gmail.com',
   linkedin: 'https://www.linkedin.com/in/abhinyaay',
   linkedinLabel: 'in/abhinyaay',
@@ -30,24 +28,23 @@ export const person = {
 // About: three short paragraphs in first person, built only from resume facts.
 export const about = {
   title: "Who's Abhinay",
-  kicker: 'Support engineer turned builder',
+  kicker: 'Software Engineer at Socio Tech',
   paragraphs: [
     'I studied Computer Science and Engineering at the Faculty of Engineering and Technology, Agra College (2020–2024), and walked out with a B.Tech, a Best Innovator award and a habit of organising things: hackathons, workshops, a fest with 2000+ people.',
-    'Then Noida. For a year and a half at Goumium IT Solutions I was the person production called: reading logs to trace failed online transactions, fixing login failures, writing shell scripts so report transfers and Linux health checks ran on their own.',
-    'In 2026 I went to C-DAC ACTS, Pune for the PG-DAC. I also build full-stack and AI-integrated apps: a social learning platform with live video calls, and a RAG system that answers questions from your PDFs.',
+    'Since August 2024 I have been a Software Engineer at Socio Tech, building backend services in Java and Python: 430+ REST endpoints, a PostgreSQL schema of 110 tables, recurring payments, and the pipeline that ships it all to AWS.',
+    'On the side I build full-stack and AI-integrated apps: a social learning platform with live video calls, and a RAG system that answers questions from your PDFs.',
   ],
   facts: [
     ['Based', 'Pune, India'],
-    ['Last role', 'Application Support Engineer, Goumium IT Solutions'],
-    ['Experience', '1.5 years in production support'],
-    ['Schooling', 'PG-DAC, C-DAC ACTS Pune · B.Tech CSE, Agra College'],
+    ['Current role', 'Software Engineer, Socio Tech'],
+    ['Experience', 'Backend services in Java and Python, since Aug 2024'],
+    ['Schooling', 'B.Tech CSE, Agra College'],
     ['Focus', 'Full-stack · cloud infrastructure · AI-integrated apps'],
     ['GitHub', 'github.com/abhinyaay'],
   ],
   map: [
     { city: 'Agra', what: 'B.Tech CSE, 2020–2024' },
-    { city: 'Noida', what: 'Goumium IT Solutions, 2024–2025' },
-    { city: 'Pune', what: 'C-DAC ACTS, PG-DAC, 2026' },
+    { city: 'Pune', what: 'Based here now' },
   ],
 };
 
@@ -55,7 +52,7 @@ export const now = {
   title: 'Right now',
   lede: 'Two clocks on the wall: Pune, where I am, and UTC, which is what the servers think it is.',
   rows: [
-    ['Just finished', 'PG-DAC (Post Graduate Diploma in Advanced Computing) at C-DAC ACTS, Pune. Feb – Aug 2026.'],
+    ['Working at', 'Socio Tech, as a Software Engineer. Backend services in Java and Python, since Aug 2024.'],
     ['Building', 'Full-stack apps on Spring Boot, ASP.NET Core, FastAPI and React.'],
     ['Shipping with', 'Docker Compose, Kubernetes, Jenkins pipelines and AWS.'],
     ['Building in public', 'Orbit Learn and FixGuard, both in the open, bugs and all.'],
@@ -81,26 +78,29 @@ export const skills = {
 };
 
 export const experience = {
-  title: 'On call',
-  company: 'Goumium IT Solutions Pvt. Ltd',
-  role: 'Application Support Engineer',
-  when: 'April 2024 – Sep 2025',
-  where: 'Noida, UP',
-  lede: 'A year and a half as the person production called. Logs first, then the fix, then a script so it never needs a person again.',
+  title: 'The day job',
+  company: 'Socio Tech',
+  role: 'Software Engineer',
+  when: 'Aug 2024 – Present',
+  where: '', // the resume gives no location for this one
+  lede: 'Backend services in Java and Python: the APIs, the schema under them, the payments going through them, and the pipeline that ships them.',
   bullets: [
-    'Resolved production issues and performed routine maintenance to ensure system stability and uptime.',
-    'Investigated online-transaction issues by analysing system logs, and fixed user login failures by verifying background services.',
-    'Developed shell scripts to automate report transfers between servers and run Linux system health checks, improving reliability.',
-    'Generated payment success/failure reports for actionable insights, and monitored application performance to diagnose and fix slow responses.',
-    'Implemented application changes per business requirements and handled database management, including account refreshes and cleanup of redundant data.',
+    'Built and maintained backend services across roughly 83,000 lines of production Java and 18,000 lines of Python, exposing 430+ REST endpoints over 63 controllers.',
+    'Designed secured APIs with request validation, a global exception handler and a stable error envelope, RS256 JWT auth using short-lived access tokens plus rotating refresh tokens, and role-based authorization across 6 roles with row-level data scoping.',
+    'Modelled and evolved a PostgreSQL schema of 110 tables and 106 JPA entities through 20 Flyway migrations, applying trigram search, whitelisted sort fields, capped pagination, optimistic versioning and row locks for safe concurrent writes.',
+    'Delivered modules for user management, subscriptions, billing, payments, resource allocation, attendance and service requests, including state machines, SLA breach flagging and 3-level automatic escalation.',
+    'Integrated a Razorpay recurring payment gateway with autopay mandates and UPI payment links, making payment and refund endpoints idempotent, alongside prorated invoicing, deposit ledgers and generated PDF receipts.',
+    'Raised reliability with 655 JUnit and 273 pytest tests, Testcontainers integration tests on real PostgreSQL and Redis, Playwright end-to-end runs, a transactional outbox for notifications with retry and backoff, and 29 ShedLock-guarded scheduled jobs.',
+    'Owned a GitHub Actions pipeline running Checkstyle, SpotBugs, Ruff, coverage gates, Dockerfile lint, Trivy image scanning and a full-stack smoke test before deploying to AWS ECS Fargate, backed by 65 Terraform files.',
+    'Containerised a 7-service Docker Compose stack behind an Nginx edge proxy, with Redis caching and an append-only audit log carrying correlation ids.',
   ],
   runbook: [
-    { step: 'Read the logs', note: 'Trace failed online transactions back to the cause.' },
-    { step: 'Check the services', note: 'Login failures usually meant a background service was down.' },
-    { step: 'Automate it', note: 'Shell + crontab for report transfers and health checks.' },
-    { step: 'Report it', note: 'Payment success/failure reports the business could act on.' },
+    { step: 'Model the data', note: '110 PostgreSQL tables, evolved through Flyway migrations.' },
+    { step: 'Secure the API', note: 'Validation, RS256 JWT, 6 roles with row-level scoping.' },
+    { step: 'Test it for real', note: 'JUnit, pytest, Playwright, and Testcontainers on real databases.' },
+    { step: 'Ship it', note: 'GitHub Actions gates, then AWS ECS Fargate.' },
   ],
-  tags: ['Linux', 'Shell', 'Crontab', 'SQL', 'Log analysis', 'Monitoring'],
+  tags: ['Java 21', 'Spring Boot', 'Python', 'PostgreSQL', 'Flyway', 'Redis', 'Razorpay', 'Testcontainers', 'GitHub Actions', 'Docker', 'AWS ECS', 'Terraform'],
 };
 
 export const projects = [
@@ -116,8 +116,10 @@ export const projects = [
     bullets: [
       'Built a full-stack social learning platform for tech students featuring a social feed, study groups, real-time chat, and AI-powered tools.',
       'Designed a dual-stack backend combining a Spring Boot (Java 17) core with three ASP.NET Core microservices for quizzes, notifications, and analytics.',
-      'Implemented real-time group chat and multi-party WebRTC video calls (STOMP/WebSocket signalling) with JWT + OAuth2 authentication, gamification (XP, leaderboards), and an admin moderation dashboard.',
+      'Implemented real-time group chat and multi-party WebRTC video calls using STOMP/WebSocket signalling, with a pre-join lobby and screen sharing.',
+      'Self-hosted a coturn TURN relay to ensure reliable video calls across varying network conditions.',
       'Integrated Google Gemini to power a document-aware AI assistant and auto-graded, AI-generated quizzes.',
+      'Implemented JWT + OAuth2 (Google/GitHub) authentication, gamification (XP, leaderboards), and an admin moderation dashboard.',
       'Containerised an 8-service stack (MySQL, Redis, Spring Boot, React, 3 .NET services) via Docker Compose and deployed to a cloud VM through a Jenkins CI/CD pipeline.',
     ],
     features: ['Social feed & study groups', 'Group chat + multi-party WebRTC calls', 'JWT + OAuth2 auth', 'XP & leaderboards', 'Gemini AI assistant & quizzes', 'Admin moderation dashboard'],
@@ -145,8 +147,10 @@ export const projects = [
     lede: 'Upload a pile of PDFs, ask a question in plain English, get an answer drawn only from what you uploaded.',
     bullets: [
       'Built a full-stack AI app enabling users to upload multiple PDFs and ask natural-language questions, answered using only the uploaded content.',
-      'Built a Retrieval-Augmented Generation (RAG) pipeline: extracted PDF text with PyMuPDF, chunked it via LangChain, generated embeddings using Sentence Transformers, and stored/queried them in ChromaDB.',
-      'Developed a FastAPI backend exposing REST endpoints for PDF upload and Q&A, with a React (Vite) frontend for document upload, listing, and chat.',
+      'Built a Retrieval-Augmented Generation (RAG) pipeline: extracted PDF text with PyMuPDF, chunked it via LangChain, and generated embeddings using Sentence Transformers.',
+      'Stored and queried embeddings in ChromaDB, retrieving the most relevant chunks before passing them to Google Gemini for answer generation.',
+      'Developed a FastAPI backend exposing REST endpoints for PDF upload, chunking, and Q&A.',
+      'Built a React (Vite) frontend with document upload, document list, and chat components.',
     ],
     pipeline: ['PDF', 'PyMuPDF', 'LangChain chunks', 'Sentence Transformers', 'ChromaDB', 'Answer'],
     demo: { video: './demos/intellidocs.mp4', poster: './demos/intellidocs.webp', caption: 'Asking four documents a question, and watching it refuse the fifth' },
@@ -245,22 +249,13 @@ export const timeline = [
   { when: '2022', title: 'Data Science & ML', org: 'Foundations', place: '', kind: 'track', text: 'First models: house-price prediction, a chatbot, facial-expression song suggestion, and diabetic retinopathy detection as a college mini-project.' },
   { when: '2023', title: 'Web development', org: 'Projects', place: '', kind: 'track', text: 'MERN stack, React apps and REST APIs, and a first real sense of what the word full-stack actually costs you.' },
   { when: '2023', title: 'Best Innovator 2023', org: 'Agra College', place: 'Agra', text: 'College award, alongside organising the Kalrav Hackathon and Kalrav Fest.' },
-  { when: 'Apr 2024', end: 'Sep 2025', title: 'Application Support Engineer', org: 'Goumium IT Solutions', place: 'Noida, UP', text: 'Production support, log analysis, shell automation, payment reports and database management.' },
   { when: '2024', title: 'Automation & backend', org: 'Projects', place: '', kind: 'track', text: 'A Django restaurant POS with live table management, a cold-email engine, document parsers and booking bots. Python quietly doing the boring work.' },
   { when: '2024', title: 'B.Tech complete', org: 'Agra College', place: 'Agra', text: 'Degree: 71.1% (Division I).' },
   { when: '2025', title: 'Full-stack & DevOps', org: 'Self-driven', place: '', kind: 'track', text: 'Spring Boot services, React clients, Docker images, Jenkins pipelines and AWS deploys. Lambda plus S3 plus CloudWatch changes how you think about servers.' },
-  { when: 'Feb 2026', end: 'Aug 2026', title: 'PG-DAC', org: 'C-DAC ACTS', place: 'Pune', text: 'Post Graduate Diploma in Advanced Computing.', now: true },
+  { when: 'Aug 2024', end: 'Present', title: 'Software Engineer', org: 'Socio Tech', place: '', text: 'Backend services in Java and Python: secured REST APIs, PostgreSQL, recurring payments, and CI/CD onto AWS.', now: true },
 ];
 
 export const education = [
-  {
-    short: 'C-DAC',
-    school: 'C-DAC Advanced Computing Training School (ACTS)',
-    place: 'Pune',
-    degree: 'PG-DAC',
-    degreeLong: 'Post Graduate Diploma in Advanced Computing',
-    when: 'Feb 2026 – Aug 2026',
-  },
   {
     short: 'AGRA',
     school: 'Faculty of Engineering and Technology, Agra College',
@@ -277,7 +272,8 @@ export const education = [
 export const honours = [
   { title: 'Winner', text: 'College awards including Best Innovator 2023 and Tech Leader 2022.', icon: 'trophy' },
   { title: 'Top Organizer, Kalrav Hackathon', text: 'Built a real-time student grievance redressal portal.', icon: 'flag' },
-  { title: 'Microsoft Student Ambassador', text: 'Organised 10+ technical workshops on GitHub, Azure, and Python.', stat: '10+', statLabel: 'workshops', icon: 'mic' },
+  { title: 'Microsoft Student Ambassador', text: 'Organised 10+ technical workshops on GitHub, Azure, Python, and other tools.', stat: '10+', statLabel: 'workshops', icon: 'mic' },
+  { title: 'College Website Revamp', text: 'Modernised the website UI/UX and built a no-code content management dashboard for administration.', icon: 'browser' },
   { title: 'Founder, Far-Fetchers Student Council', text: 'Led 15+ campus tech and cultural events.', stat: '15+', statLabel: 'events', icon: 'star' },
   { title: 'Organizer, Kalrav Fest', text: 'Successfully managed the annual college fest with 2000+ participants.', stat: '2000+', statLabel: 'participants', icon: 'ticket' },
 ];
@@ -293,7 +289,7 @@ export const sections = [
   { id: 'about', num: '01', title: "Who's Abhinay", nav: 'About', object: 'Neon sign + India map' },
   { id: 'now', num: '02', title: 'Right now', nav: 'Now', object: 'Wall clocks' },
   { id: 'skills', num: '03', title: 'The toolbox', nav: 'Skills', object: 'Pegboard of tools' },
-  { id: 'experience', num: '04', title: 'On call', nav: 'Experience', object: 'Server rack' },
+  { id: 'experience', num: '04', title: 'The day job', nav: 'Experience', object: 'Server rack' },
   { id: 'projects', num: '05', title: 'Projects', nav: 'Projects', object: 'Corkboard' },
   { id: 'orbitlearn', num: '06', title: 'Orbit Learn', nav: 'Orbit Learn', object: 'TV with a video call' },
   { id: 'intellidocs', num: '07', title: 'IntelliDocs', nav: 'IntelliDocs', object: 'Filing cabinet of PDFs' },

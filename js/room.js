@@ -42,7 +42,6 @@ function robotLines() {
   const P = DATA.projects || [];
   const ol = P.find((p) => p.id === 'orbitlearn');
   const svc = ol && ol.services ? ol.services.length : null;
-  const pg = (DATA.timeline || []).find((t) => t.title === 'PG-DAC');
   const exp = DATA.experience || {};
   const openTo = (DATA.now.rows || []).find((r) => r[0] === 'Open to');
   const labItems = (DATA.lab && DATA.lab.items) || [];
@@ -51,10 +50,9 @@ function robotLines() {
   const lines = [
     svc && `${svc} containers, all healthy.`,
     'Ask me about IntelliDocs.',
-    pg && pg.end && `PG-DAC done. ${pg.end}.`,
-    'Agra → Noida → Pune. Check the map.',
-    exp.when && `On call: ${exp.when}.`,
-    'Logs first, then the fix, then a script.',
+    'Agra → Pune. Check the map.',
+    exp.when && `${exp.company}: ${exp.when}.`,
+    'Tests first, then the pipeline, then production.',
     'The monitor is a real terminal. Try it.',
     ol && ol.note,
     openTo && `${openTo[1].replace(/\.$/, '')}.`,

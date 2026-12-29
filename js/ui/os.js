@@ -30,7 +30,7 @@ function resumeText(d, width = 74) {
   const rule = (t) => [t, '─'.repeat(t.length)];
   const p = d.person;
   const L = [p.name.toUpperCase(), `${p.role} · ${p.place}`, p.email, `${p.github.replace(/^https?:\/\//, '')} · ${p.linkedin.replace(/^https?:\/\/(www\.)?/, '')}`, '', ...rule('SUMMARY'), wrap(p.summary), ''];
-  L.push(...rule('EXPERIENCE'), `${d.experience.role}, ${d.experience.company}`, `${d.experience.when} · ${d.experience.where}`, ...d.experience.bullets.map((b) => wrap(`· ${b}`, '  ').replace(/^ {2}·/, '·')), '');
+  L.push(...rule('EXPERIENCE'), `${d.experience.role}, ${d.experience.company}`, [d.experience.when, d.experience.where].filter(Boolean).join(' · '), ...d.experience.bullets.map((b) => wrap(`· ${b}`, '  ').replace(/^ {2}·/, '·')), '');
   L.push(...rule('PROJECTS'));
   for (const pr of d.projects) L.push(`${pr.name}: ${pr.sub} (${pr.duration})`, `  ${pr.stack.join(' · ')}`, ...pr.bullets.map((b) => wrap(`· ${b}`, '  ').replace(/^ {2}·/, '·')), '');
   L.push(...rule('SKILLS'), ...d.skills.groups.map((g) => wrap(`${g.name}: ${g.items.join(', ')}`)), '');
