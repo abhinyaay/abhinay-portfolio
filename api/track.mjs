@@ -30,7 +30,9 @@ export function hashIp(req) {
 }
 
 export async function log(type, id, req) {
-  if (!HOOK || !id) return;
+  if (!HOOK) { console.log('TRACK: no TRACK_HOOK_URL set, skipping', type, id); return; }
+  if (!id)   { console.log('TRACK: no id, skipping'); return; }
+
   const ua = req.headers['user-agent'] || '';
   const body = JSON.stringify({
     type,                                   // 'open' or 'click'
@@ -41,17 +43,24 @@ export async function log(type, id, req) {
     ts: new Date().toISOString()
   });
 
+  // Apps Script cold starts routinely take 3 to 6 seconds, so these are
+  // generous. A slow image is harmless; a lost event is not.
+  const ms  = type === 'click' ? 4000 : 9000;
   const ctl = new AbortController();
-  const timeout = setTimeout(() => ctl.abort(), type === 'click' ? 1500 : 2500);
+  const timeout = setTimeout(() => ctl.abort(), ms);
+  const t0 = Date.now();
   try {
-    await fetch(HOOK, {
+    const r = await fetch(HOOK, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // avoids Apps Script CORS preflight
       body,
+      redirect: 'follow',
       signal: ctl.signal
     });
-  } catch (_) {
+    console.log(`TRACK ok ${type} ${id} status=${r.status} ${Date.now() - t0}ms`);
+  } catch (err) {
     // Never let a logging failure break the image or the redirect.
+    console.log(`TRACK FAIL ${type} ${id} after ${Date.now() - t0}ms: ${err && err.name}: ${err && err.message}`);
   } finally {
     clearTimeout(timeout);
   }
