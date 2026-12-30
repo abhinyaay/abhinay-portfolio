@@ -16,6 +16,7 @@
   "rewrites": [
     { "source": "/i/:id", "destination": "/api/pixel?e=:id" },
     { "source": "/b/:id", "destination": "/api/banner?e=:id" },
-    { "source": "/go/:id", "destination": "/api/go?e=:id" }
+    { "source": "/go/:id", "destination": "/api/go?e=:id" },
+    { "source": "/e", "destination": "/api/engage" }
   ]
 }
