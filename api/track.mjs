@@ -33,13 +33,19 @@ export async function log(type, id, req) {
   if (!HOOK) { console.log('TRACK: no TRACK_HOOK_URL set, skipping', type, id); return; }
   if (!id)   { console.log('TRACK: no id, skipping'); return; }
 
-  const ua = req.headers['user-agent'] || '';
+  const ua  = req.headers['user-agent'] || '';
+  const ref = req.headers['referer'] || req.headers['referrer'] || '';
   const body = JSON.stringify({
     type,                                   // 'open' or 'click'
     id,
     ua: ua.slice(0, 300),
     source: classify(ua),
     ipHash: hashIp(req),
+    // An image rendered inside a webmail compose window carries that
+    // webmail's referer. A genuine recipient open never does, because the
+    // mail provider's proxy fetches it server side. This is how we tell
+    // the sender looking at their own draft from a real open.
+    ref: ref.slice(0, 120),
     ts: new Date().toISOString()
   });
 
